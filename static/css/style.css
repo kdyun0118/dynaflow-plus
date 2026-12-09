@@ -95,11 +95,10 @@ p { margin: 0 0 14px; }
   display: flex; flex-wrap: wrap; justify-content: center;
   gap: 0.15em 1em;
 }
-.authors { font-size: 1.05rem; }
-.authors a { color: var(--ink); font-weight: 500; }
+.authors { font-size: 1.05rem; color: var(--ink); font-weight: 500; }
+.authors a { color: var(--ink); }
 .affiliations { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
 sup { font-size: 0.68em; }
-.todo { color: #b0b4ba; font-style: italic; }
 
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 26px 0 26px; }
 .btn {

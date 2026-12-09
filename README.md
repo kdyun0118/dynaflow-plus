@@ -50,7 +50,7 @@ Add `data-poster="static/images/xxx.jpg"` to a slot to show a still frame while 
 
 ## Before going public
 
-- [ ] Author list and affiliations (`index.html`, header)
+- [x] Author list and affiliations (`index.html`, header)
 - [ ] Paper / arXiv / Video / Code links: set `href`, remove `disabled` and `data-tooltip`
 - [ ] BibTeX with the arXiv id
 - [ ] Add the paper to the personal site's `_data/publications.yml` with `project_page: https://kdyun0118.github.io/dynaflow-plus/`
