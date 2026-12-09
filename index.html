@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DynaFlow+: Unifying Humanoid Motion Tracking and Generation via Dynamics-Embedded Flow Matching</title>
+  <meta name="description" content="One policy, one training stage: motion tracking and generation as two regimes of a single dynamics-embedded flow matching objective." />
+
+  <!-- Link previews (X, Slack, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DynaFlow+: Unifying Humanoid Motion Tracking and Generation" />
+  <meta property="og:description" content="One policy, one training stage: motion tracking and generation as two regimes of a single dynamics-embedded flow matching objective." />
+  <meta property="og:url" content="https://kdyun0118.github.io/dynaflow-plus/" />
+  <meta property="og:image" content="https://kdyun0118.github.io/dynaflow-plus/static/images/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-normalize@3.0.1/modern-normalize.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.19.0/tabler-icons-outline.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+
+  <link rel="stylesheet" href="static/css/style.css" />
+</head>
+<body>
+
+<!-- ============================== HEADER ============================== -->
+<header class="hero container">
+  <h1 class="title">
+    <span class="brand">DynaFlow+</span>
+    <span class="subtitle">Unifying Humanoid Motion Tracking and Generation<br class="br-wide" /> via Dynamics-Embedded Flow Matching</span>
+  </h1>
+
+  <!-- TODO: fill in the full author list and affiliations -->
+  <div class="authors">
+    <div><a href="https://kdyun0118.github.io/">Dongyun Kang</a><sup>1</sup></div>
+    <div class="todo">Co-Author<sup>1</sup></div>
+    <div class="todo">Co-Author<sup>1</sup></div>
+  </div>
+  <div class="affiliations">
+    <div><sup>1</sup>KAIST</div>
+  </div>
+
+  <div class="links">
+    <!-- TODO: replace href="#" and remove "disabled" once links are live -->
+    <a class="btn disabled" href="#" data-tooltip="Coming soon"><i class="ti ti-file-type-pdf"></i>Paper</a>
+    <a class="btn disabled" href="#" data-tooltip="Coming soon"><i class="ti ti-article"></i>arXiv</a>
+    <a class="btn disabled" href="#" data-tooltip="Coming soon"><i class="ti ti-brand-youtube"></i>Video</a>
+    <a class="btn disabled" href="#" data-tooltip="Coming soon"><i class="ti ti-brand-github"></i>Code</a>
+  </div>
+
+  <p class="tldr">
+    <strong>TL;DR</strong> Motion tracking and motion generation are two regimes of <em>one</em>
+    dynamics-embedded flow matching objective. A single humanoid policy, trained in a single stage,
+    tracks full-body references, follows sparse keypoints, generates motion unconditionally,
+    and transfers to a real Unitree G1.
+  </p>
+</header>
+
+<!-- ============================== TEASER ============================== -->
+<section class="container wide">
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/teaser.mp4"
+       data-label="Teaser montage (15–20 s): real-world teleop → tracking → generation → terrain"></div>
+
+  <div class="stats">
+    <div class="stat"><span class="num">1</span><span class="cap">policy, one training stage,<br />no planner, no expert</span></div>
+    <div class="stat"><span class="num">99.85<small>%</small></span><span class="cap">tracking success<br />on BONES-SEED</span></div>
+    <div class="stat"><span class="num">14.0<small>mm</small></span><span class="cap">MPJPE, lowest among<br />7 dedicated trackers</span></div>
+    <div class="stat"><span class="num">2<small>days</small></span><span class="cap">of training on<br />a single GPU</span></div>
+  </div>
+</section>
+
+<!-- ============================== ABSTRACT ============================== -->
+<section class="container" id="abstract">
+  <h2>Abstract</h2>
+  <p>
+    While motion tracking has advanced humanoid whole-body control, versatile control further requires generative
+    capabilities to produce behaviors from sparse or even absent specifications. Existing methods build these
+    capabilities through fragmented, multi-stage designs, such as hierarchical planner&ndash;tracker pipelines or
+    expert&ndash;student distillation, which introduce planning&ndash;execution or expert&ndash;student gaps that
+    require additional alignment stages to mitigate. Our key insight is that embedding differentiable dynamics into
+    flow matching allows motion tracking and generation to be learned jointly from the outset, rather than acquiring
+    generative capabilities on top of a pretrained tracker. By formulating motion tracking as endpoint reconstruction,
+    we learn a unified generative control policy directly from state-only motion demonstrations. In this formulation,
+    flow time bridges tracking and generation and keypoint masking enables sparse conditioning, while value
+    bootstrapping and window continuation scale training to large datasets. Trained in a single stage, our policy
+    outperforms existing baselines in both motion tracking and sparse control, produces diverse unconditional motions
+    robust to perturbations, and transfers to real-world VR teleoperation without fine-tuning.
+  </p>
+</section>
+
+<!-- ============================== KEY IDEA: FLOW TIME ============================== -->
+<section class="container" id="flow-time">
+  <h2>Flow Time Bridges Generation and Tracking</h2>
+  <p>
+    The policy outputs actions whose physical rollout reconstructs the reference motion. The flow time \(t\) only
+    controls how much of that reference the policy sees through the noisy input
+    \(X_t = (1-t)X_0 + t\,S^{\mathrm{ref}}\). Near \(t = 1\) the policy <span class="kw trk">tracks</span>;
+    from \(t = 0\) it <span class="kw gen">generates</span>. Drag the slider to change the initial flow time
+    \(t_0\) for the same reference motion.
+  </p>
+
+  <div class="flowtime">
+    <div class="flowtime-stage zoomable" style="--ar: 16/9">
+      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowtime_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowtime_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowtime_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowtime_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowtime_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
+    </div>
+
+    <div class="flowtime-control">
+      <span class="end gen">Generation<br /><small>\(t_0 = 0\)</small></span>
+      <div class="slider-wrap">
+        <input type="range" id="flowtime-slider" min="0" max="4" step="1" value="0" aria-label="Initial flow time" />
+        <div class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>
+      </div>
+      <span class="end trk">Tracking<br /><small>\(t_0 \to 1\)</small></span>
+    </div>
+    <p class="flowtime-caption" id="flowtime-caption"></p>
+  </div>
+</section>
+
+<!-- ============================== CONTROL INTERFACE ============================== -->
+<section class="container" id="interface">
+  <h2>One Policy, Many Control Modes</h2>
+  <p>
+    Sparse task specifications enter through keypoint targets with a per-site mask \(m\). Each site is dropped
+    independently during training, so at deployment the same checkpoint is steered by two inputs only:
+    the initial flow time \(t_0\) and the mask \(m\). Pick a mode below.
+  </p>
+
+  <div class="kp-panel">
+    <div class="kp-side">
+      <div class="kp-buttons" role="tablist">
+        <button class="kp-btn is-active" data-mode="full">Full-body tracking</button>
+        <button class="kp-btn" data-mode="vr6">6-point (VR)</button>
+        <button class="kp-btn" data-mode="kp5">5-point</button>
+        <button class="kp-btn" data-mode="kp3">3-point</button>
+        <button class="kp-btn" data-mode="kp1">1-point</button>
+        <button class="kp-btn" data-mode="none">Unconditional</button>
+      </div>
+
+      <svg class="kp-figure" id="kp-figure" viewBox="0 0 200 300" aria-hidden="true">
+        <g class="bones">
+          <line x1="100" y1="62" x2="100" y2="150" />
+          <line x1="78" y1="74" x2="122" y2="74" />
+          <line x1="78" y1="74" x2="68" y2="112" /><line x1="68" y1="112" x2="60" y2="148" />
+          <line x1="122" y1="74" x2="132" y2="112" /><line x1="132" y1="112" x2="140" y2="148" />
+          <line x1="86" y1="152" x2="114" y2="152" />
+          <line x1="86" y1="152" x2="84" y2="210" /><line x1="84" y1="210" x2="82" y2="266" />
+          <line x1="114" y1="152" x2="116" y2="210" /><line x1="116" y1="210" x2="118" y2="266" />
+        </g>
+        <circle class="head-shape" cx="100" cy="40" r="17" />
+        <g class="joints">
+          <circle cx="78" cy="74" r="4" /><circle cx="122" cy="74" r="4" />
+          <circle cx="68" cy="112" r="4" /><circle cx="132" cy="112" r="4" />
+          <circle cx="84" cy="210" r="4" /><circle cx="116" cy="210" r="4" />
+        </g>
+        <g class="sites">
+          <circle data-site="head" cx="100" cy="40" r="8" />
+          <circle data-site="pelvis" cx="100" cy="152" r="8" />
+          <circle data-site="lhand" cx="60" cy="148" r="8" />
+          <circle data-site="rhand" cx="140" cy="148" r="8" />
+          <circle data-site="lfoot" cx="82" cy="266" r="8" />
+          <circle data-site="rfoot" cx="118" cy="266" r="8" />
+        </g>
+      </svg>
+
+      <dl class="kp-readout">
+        <div><dt>\(t_0\)</dt><dd id="kp-t0"></dd></div>
+        <div><dt>mask \(m\)</dt><dd id="kp-mask"></dd></div>
+      </dl>
+      <p class="kp-desc" id="kp-desc"></p>
+    </div>
+
+    <div class="kp-video zoomable">
+      <div class="vslot" id="kp-slot" style="--ar: 4/3" data-src="static/videos/interface_full.mp4" data-label="Full-body tracking"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section class="container" id="method">
+  <h2>Method</h2>
+  <figure class="figure wide-figure">
+    <img src="static/images/overview.webp" alt="Overview of DynaFlow+" loading="lazy" />
+    <figcaption>
+      A single policy jointly acquires motor skills (tracking as \(t \to 1\)) and a generative behavior prior
+      (generation from \(t = 0\)) in one stage. Long-horizon value bootstrapping and closed-loop window continuation
+      scale this formulation to large-scale humanoid control.
+    </figcaption>
+  </figure>
+
+  <h3>Motion tracking as endpoint reconstruction</h3>
+  <p>
+    Following <a href="https://sowoolee.github.io/dynaflow/">DynaFlow</a>, an action-chunking policy
+    \(\pi_\theta\) outputs \(H\) actions that are rolled out through differentiable dynamics \(\mathcal{F}\);
+    the resulting states form the endpoint prediction \(\hat{X}_1\). With the endpoint target set to a reference
+    segment, the flow matching loss becomes a physics-based tracking loss:
+  </p>
+  <div class="equation">
+    \[ \hat{X}_1 = \mathcal{F}\big(s,\ \pi_\theta(X_t, s, c, t)\big), \qquad
+       \mathcal{L} = \mathbb{E}_{t, X_0}\Big[\big\|\hat{X}_1 - S^{\mathrm{ref}}\big\|_W^2\Big]. \]
+  </div>
+  <p>
+    The supervision is identical at every flow time, so tracking and generation are not separate tasks but two
+    regimes of the same objective, learned jointly by sampling \(t \sim \mathcal{U}(0, 1)\). Every generated motion
+    is executable by construction, and the policy directly outputs the actions that realize it.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-target"></i></div>
+      <h4>Keypoint masking</h4>
+      <p>
+        Targets for pelvis, head, hands, and feet enter through a condition \(c = (m \odot y,\, m)\).
+        Each site is masked independently, so one policy handles any subset of targets, including none.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-chart-line"></i></div>
+      <h4>Value bootstrapping</h4>
+      <p>
+        Four consecutive chunks are rolled out and the tail is bootstrapped with a learned value through a
+        \(\lambda\)-return, giving foresight beyond the short execution horizon.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="ti ti-repeat"></i></div>
+      <h4>Window continuation</h4>
+      <p>
+        Each rollout starts from where the previous one ended, so training matches the on-policy state
+        distribution and the policy learns to recover from its own deviations.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== RESULTS: TRACKING ============================== -->
+<section class="container" id="tracking">
+  <h2>Large-Scale Motion Tracking</h2>
+  <p>
+    Evaluated on 32,446 clips (65.9 h) of BONES-SEED and on LAFAN1, which our policy never sees during training.
+  </p>
+
+  <div class="row-caption">BONES-SEED</div>
+  <div class="carousel">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_01.mp4" data-label="BONES-SEED tracking #1"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_02.mp4" data-label="BONES-SEED tracking #2"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_03.mp4" data-label="BONES-SEED tracking #3"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_04.mp4" data-label="BONES-SEED tracking #4"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_05.mp4" data-label="BONES-SEED tracking #5"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_06.mp4" data-label="BONES-SEED tracking #6"></div>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <div class="row-caption">LAFAN1 <span class="tag">unseen</span></div>
+  <div class="carousel">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_01.mp4" data-label="LAFAN1 tracking #1"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_02.mp4" data-label="LAFAN1 tracking #2"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_03.mp4" data-label="LAFAN1 tracking #3"></div>
+      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_04.mp4" data-label="LAFAN1 tracking #4"></div>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <div class="table-wrap">
+    <table class="results">
+      <thead>
+        <tr><th rowspan="2" class="l">Method</th><th rowspan="2">Root</th><th colspan="3">BONES-SEED</th><th colspan="3">LAFAN1</th></tr>
+        <tr><th>SR ↑</th><th>MPJPE ↓</th><th>G-MPJPE ↓</th><th>SR ↑</th><th>MPJPE ↓</th><th>G-MPJPE ↓</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">SONIC</td><td>✗</td><td class="seen">99.69</td><td class="seen">25.2</td><td class="seen">145.1</td><td><u>67.5</u></td><td><u>35.6</u></td><td>1938.6</td></tr>
+        <tr><td class="l">ScaleBFM-local</td><td>✗</td><td class="seen"><u>99.84</u></td><td class="seen">28.7</td><td class="seen">173.9</td><td class="seen"><b>77.5</b></td><td class="seen">36.2</td><td class="seen">1575.7</td></tr>
+        <tr><td class="l">ScaleBFM-global</td><td>✓</td><td class="seen">99.79</td><td class="seen">26.7</td><td class="seen"><u>52.5</u></td><td class="seen">45.0</td><td class="seen">37.3</td><td class="seen"><u>104.4</u></td></tr>
+        <tr><td class="l">Humanoid-GPT</td><td>✓</td><td>96.27</td><td>32.8</td><td>344.6</td><td class="seen">57.5</td><td class="seen">90.2</td><td class="seen">2485.6</td></tr>
+        <tr><td class="l">SuperMimic</td><td>✗</td><td class="seen">99.81</td><td class="seen"><u>21.0</u></td><td class="seen">138.3</td><td>65.0</td><td>36.6</td><td>1551.1</td></tr>
+        <tr><td class="l">ProtoMotions</td><td>✗</td><td class="seen">95.61</td><td class="seen">48.5</td><td class="seen">508.9</td><td>7.5</td><td>62.5</td><td>1997.8</td></tr>
+        <tr><td class="l">TWIST2</td><td>✗</td><td>91.41</td><td>108.2</td><td>822.5</td><td>5.0</td><td>184.5</td><td>4046.2</td></tr>
+        <tr class="ours"><td class="l">DynaFlow+ (ours)</td><td>✓</td><td class="seen"><b>99.85</b></td><td class="seen"><b>14.0</b></td><td class="seen"><b>30.1</b></td><td><u>67.5</u></td><td><b>30.5</b></td><td><b>85.2</b></td></tr>
+        <tr class="ablation"><td class="l">&ensp;w/o value bootstrapping</td><td>✓</td><td class="seen">97.58</td><td class="seen">19.0</td><td class="seen">449.7</td><td>17.5</td><td>37.1</td><td>563.3</td></tr>
+        <tr class="ablation"><td class="l">&ensp;w/o window continuation</td><td>✓</td><td class="seen">33.90</td><td class="seen">81.6</td><td class="seen">202.5</td><td>0.0</td><td>112.2</td><td>266.0</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">SR in %, errors in mm. Shaded cells: dataset included in that method's training data. Root: whether the controller observes its world-frame root position.</p>
+  </div>
+</section>
+
+<!-- ============================== RESULTS: UNCONDITIONAL ============================== -->
+<section class="container" id="unconditional">
+  <h2>Unconditional Motion Generation</h2>
+  <p>
+    With every keypoint masked, the policy integrates the learned flow from Gaussian noise. Rollouts below start
+    from the same standing pose and differ only in their random seed.
+  </p>
+
+  <div class="grid g3 zoomable">
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_01.mp4" data-label="Unconditional, seed 1"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_02.mp4" data-label="Unconditional, seed 2"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_03.mp4" data-label="Unconditional, seed 3"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_04.mp4" data-label="Unconditional, seed 4"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_05.mp4" data-label="Unconditional, seed 5"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_06.mp4" data-label="Unconditional, seed 6"></div>
+  </div>
+
+  <h3>Robust to pushes</h3>
+  <p>
+    A 3&nbsp;m/s horizontal push hits the pelvis at 4&nbsp;s. Our policy survives <b>99.8%</b> of perturbed rollouts and
+    recovers with motions that stay close to the dataset, while the baselines fall in more than half.
+  </p>
+  <div class="grid g3 zoomable">
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_push_01.mp4" data-label="Push recovery #1"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_push_02.mp4" data-label="Push recovery #2"></div>
+    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_push_03.mp4" data-label="Push recovery #3"></div>
+  </div>
+
+  <figure class="figure narrow-figure">
+    <img src="static/images/coverage_density.svg" alt="Coverage-density plots for unconditional generation" loading="lazy" />
+    <figcaption>
+      Coverage and density of 100,000 generated poses against BONES-SEED, under nominal (left) and perturbed (right)
+      conditions. Numbers next to each point indicate the number of sampling steps.
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============================== RESULTS: SPARSE ============================== -->
+<section class="container" id="sparse">
+  <h2>Sparse Keypoint Control without Cross-Stage Gaps</h2>
+  <p>
+    Sparse targets leave most of the body unspecified. Hierarchical pipelines resolve the missing degrees of freedom
+    in a kinematic planner that never sees the robot, and distilled students inherit covariate shift from their expert.
+    Our policy observes both the sparse task and the physics at once.
+  </p>
+
+  <div class="seg" id="sparse-tabs" role="tablist">
+    <button class="seg-btn is-active" data-level="5">5-point</button>
+    <button class="seg-btn" data-level="3">3-point</button>
+    <button class="seg-btn" data-level="1">1-point</button>
+  </div>
+  <p class="seg-hint" id="sparse-hint">Pelvis, both hands, and both feet</p>
+
+  <div class="grid g4 compare zoomable">
+    <div>
+      <div class="vslot" data-sync="sparse" data-method="ours" style="--ar: 3/4" data-src="static/videos/sparse5pt_ours.mp4" data-label="Ours, 5-point"></div>
+      <div class="cmp-label c-ours">DynaFlow+ (ours)</div>
+    </div>
+    <div>
+      <div class="vslot" data-sync="sparse" data-method="ardy_open" style="--ar: 3/4" data-src="static/videos/sparse5pt_ardy_open.mp4" data-label="ARDY+SONIC (open), 5-point"></div>
+      <div class="cmp-label c-open">ARDY+SONIC (open-loop)</div>
+    </div>
+    <div>
+      <div class="vslot" data-sync="sparse" data-method="ardy_closed" style="--ar: 3/4" data-src="static/videos/sparse5pt_ardy_closed.mp4" data-label="ARDY+SONIC (closed), 5-point"></div>
+      <div class="cmp-label c-closed">ARDY+SONIC (closed-loop)</div>
+    </div>
+    <div>
+      <div class="vslot" data-sync="sparse" data-method="maskedmimic" style="--ar: 3/4" data-src="static/videos/sparse5pt_maskedmimic.mp4" data-label="MaskedMimic (DAgger), 5-point"></div>
+      <div class="cmp-label c-mm">MaskedMimic (DAgger)</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="results">
+      <thead>
+        <tr><th rowspan="2" class="l">Method</th><th colspan="3">5-point</th><th colspan="3">3-point</th><th colspan="2">1-point</th></tr>
+        <tr><th>SR ↑</th><th>MPKPE ↓</th><th>G-MPKPE ↓</th><th>SR ↑</th><th>MPKPE ↓</th><th>G-MPKPE ↓</th><th>SR ↑</th><th>G-MPKPE ↓</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l"><span class="sq c-open"></span>ARDY+SONIC (open)</td><td>98.51</td><td>48.6</td><td>183.4</td><td>95.11</td><td>52.0</td><td>292.6</td><td>93.65</td><td>263.7</td></tr>
+        <tr><td class="l"><span class="sq c-closed"></span>ARDY+SONIC (closed)</td><td>99.20</td><td>54.8</td><td>96.6</td><td>97.42</td><td>55.9</td><td>102.9</td><td>96.02</td><td>86.9</td></tr>
+        <tr><td class="l">MaskedMimic (BC)</td><td>90.15</td><td>127.3</td><td>308.3</td><td>89.02</td><td>141.8</td><td>305.8</td><td>91.95</td><td>339.2</td></tr>
+        <tr><td class="l">MaskedMimic (DAgger)</td><td>99.43</td><td>56.7</td><td>147.0</td><td>99.28</td><td>64.0</td><td>169.6</td><td>98.20</td><td>162.4</td></tr>
+        <tr><td class="l">ScaleBFM-local</td><td>99.83</td><td>43.8</td><td>170.0</td><td>99.57</td><td><u>34.5</u></td><td>240.1</td><td>98.34</td><td>336.0</td></tr>
+        <tr><td class="l">ScaleBFM-global</td><td><u>99.84</u></td><td><u>39.9</u></td><td><u>49.7</u></td><td><u>99.79</u></td><td>35.5</td><td><u>58.1</u></td><td><u>99.64</u></td><td><u>54.1</u></td></tr>
+        <tr class="ours"><td class="l"><span class="sq c-ours"></span>DynaFlow+ (ours)</td><td><b>99.85</b></td><td><b>33.2</b></td><td><b>38.2</b></td><td><b>99.85</b></td><td><b>29.0</b></td><td><b>35.8</b></td><td><b>99.78</b></td><td><b>25.2</b></td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">10% subset of BONES-SEED. SR in %, errors in mm. MPKPE is pelvis-relative and thus undefined for 1-point conditioning.</p>
+  </div>
+
+  <div class="split">
+    <figure class="figure">
+      <img src="static/images/error_decomposition.svg" alt="Error decomposition of ARDY+SONIC" loading="lazy" />
+    </figure>
+    <div>
+      <h3>Where the error comes from</h3>
+      <p>
+        We split the 5-point error of ARDY+SONIC into <b>planning</b> (target vs. plan), <b>execution</b>
+        (plan vs. robot), and <b>final</b> (target vs. robot). Open-loop, the plan matches the targets but the tracker
+        must absorb every deviation. Closed-loop, the tracker follows the plan, but replanning from a deviated state
+        moves the error into the plan. Either way, the error appears at the interface between the modules.
+        Without such an interface, DynaFlow+ reaches lower final error than both modes.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REAL WORLD ============================== -->
+<section class="container" id="real-world">
+  <h2>Real-World Teleoperation</h2>
+  <p>
+    A PICO VR system streams the operator's head, pelvis, hand, and foot poses as 6-point targets to a Unitree G1.
+    The policy runs at 50&nbsp;Hz with no real-world fine-tuning.
+  </p>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/real_teleop.mp4" data-label="Real-world VR teleoperation (main clip)"></div>
+  <div class="grid g4 zoomable" style="margin-top: 14px">
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_walk.mp4" data-label="Walking"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_squat.mp4" data-label="Squatting"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_lunge.mp4" data-label="Lunging"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_wave.mp4" data-label="Waving"></div>
+  </div>
+</section>
+
+<!-- ============================== TERRAIN ============================== -->
+<section class="container" id="terrain">
+  <h2>Terrain-Aware Locomotion</h2>
+  <p>
+    Swapping the keypoint condition for egocentric depth and training on terrain-paired parkour motions with the
+    same objective yields a policy that traverses complex terrain without any motion reference.
+  </p>
+  <div class="grid g3 zoomable">
+    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain_01.mp4" data-label="Terrain traversal #1"></div>
+    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain_02.mp4" data-label="Terrain traversal #2"></div>
+    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain_03.mp4" data-label="Terrain traversal #3"></div>
+  </div>
+</section>
+
+<!-- ============================== CITATION ============================== -->
+<section class="container" id="citation">
+  <h2>Citation</h2>
+  <div class="bibtex">
+    <button class="copy-btn" id="copy-bibtex"><i class="ti ti-copy"></i><span>Copy</span></button>
+<pre id="bibtex-text">@article{kang2026dynaflowplus,
+  title   = {DynaFlow+: Unifying Humanoid Motion Tracking and Generation
+             via Dynamics-Embedded Flow Matching},
+  author  = {Kang, Dongyun and others},
+  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+
+<footer class="container footer">
+  <p>Page layout inspired by project pages from <a href="https://seohong.me/">Seohong Park</a> and <a href="https://hongsukchoi.github.io/fpo-control/">FPO++</a>.</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close"><i class="ti ti-x"></i></button>
+    <video id="lightbox-video" muted loop playsinline controls></video>
+  </div>
+</div>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
