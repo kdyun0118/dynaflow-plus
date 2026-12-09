@@ -279,6 +279,11 @@
     <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
   </div>
 
+  <div class="legend">
+    <span><i class="dot ref"></i>Reference motion</span>
+    <span><i class="dot fall"></i>Fallen</span>
+  </div>
+
   <div class="table-wrap">
     <table class="results">
       <thead>
@@ -306,29 +311,31 @@
 <section class="container" id="unconditional">
   <h2>Unconditional Motion Generation</h2>
   <p>
-    With every keypoint masked, the policy integrates the learned flow from Gaussian noise. Rollouts below start
-    from the same standing pose and differ only in their random seed.
+    With every keypoint masked, the policy integrates the learned flow from Gaussian noise. The eight robots below
+    start from the same standing pose and differ only in their random seed.
   </p>
 
-  <div class="grid g3 zoomable">
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_01.mp4" data-label="Unconditional, seed 1"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_02.mp4" data-label="Unconditional, seed 2"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_03.mp4" data-label="Unconditional, seed 3"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_04.mp4" data-label="Unconditional, seed 4"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_05.mp4" data-label="Unconditional, seed 5"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_seed_06.mp4" data-label="Unconditional, seed 6"></div>
-  </div>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/uncond_crowd.mp4" data-label="Eight unconditional rollouts from the same start"></div>
+  <p class="table-note">The first 8 of 1,000 evaluation rollouts, not selected.</p>
 
   <h3>Robust to pushes</h3>
   <p>
     A 3&nbsp;m/s horizontal push hits the pelvis at 4&nbsp;s. Our policy survives <b>99.8%</b> of perturbed rollouts and
     recovers with motions that stay close to the dataset, while the baselines fall in more than half.
   </p>
-  <div class="grid g3 zoomable">
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_push_01.mp4" data-label="Push recovery #1"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_push_02.mp4" data-label="Push recovery #2"></div>
-    <div class="vslot" style="--ar: 1/1" data-src="static/videos/uncond_push_03.mp4" data-label="Push recovery #3"></div>
+  <div class="push-matrix">
+    <div class="push-labels">
+      <div class="c-ours"><b>DynaFlow+ (ours)</b><span>0.2% down</span></div>
+      <div class="c-open"><b>ARDY+SONIC</b><small>open-loop</small><span>51.0% down</span></div>
+      <div class="c-diff"><b>Latent diffusion</b><small>distilled from SONIC</small><span>57.8% down</span></div>
+    </div>
+    <div class="vslot zoomable" style="--ar: 1278/720" data-src="static/videos/uncond_push_matrix.mp4" data-label="Pushed rollouts: one row per method"></div>
   </div>
+  <p class="table-note">
+    Each row shows the first 6 of that method's 1,000 rollouts, not selected; each tile follows its own robot and
+    turns red once it has fallen. "Down" is the share of all 1,000 rollouts lying on the ground at the end.
+    Videos start 2&nbsp;s before the push.
+  </p>
 
   <figure class="figure narrow-figure">
     <img src="static/images/coverage_density.svg" alt="Coverage-density plots for unconditional generation" loading="lazy" />
@@ -373,6 +380,15 @@
       <div class="cmp-label c-mm">MaskedMimic (DAgger)</div>
     </div>
   </div>
+  <div class="legend">
+    <span><i class="dot kp"></i>Keypoint targets</span>
+    <span><i class="dot plan"></i>ARDY's plan, which SONIC tracks</span>
+    <span><i class="dot fall"></i>Fallen</span>
+  </div>
+  <p class="table-note">
+    One BONES-SEED clip at all three levels, chosen because the baselines drift far from the targets on it
+    (none of the four methods falls). Averages over the whole benchmark are in the table below.
+  </p>
 
   <div class="table-wrap">
     <table class="results">

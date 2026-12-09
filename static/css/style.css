@@ -16,6 +16,7 @@
   --c-open: #f47230;
   --c-closed: #00b894;
   --c-mm: #8a8f98;
+  --c-diff: #8b5a3c;
 
   --ink: #1d2126;
   --text: #3c4148;
@@ -357,6 +358,7 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
 .c-open { color: var(--c-open); border-color: var(--c-open); }
 .c-closed { color: var(--c-closed); border-color: var(--c-closed); }
 .c-mm { color: var(--c-mm); border-color: var(--c-mm); }
+.c-diff { color: var(--c-diff); border-color: var(--c-diff); }
 
 .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; margin-top: 18px; }
 .split h3 { margin-top: 0; }
@@ -448,4 +450,34 @@ table.results {
   .car-btn { display: none; }
   .flowtime-control { gap: 10px; }
   .flowtime-control .end { font-size: 0.8rem; }
+}
+
+/* ------------------------------ Video legend ------------------------------ */
+.legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px;
+  font-size: 0.82rem; color: var(--muted); margin-top: 14px;
+}
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.legend .dot.kp { background: #ffb81f; }
+.legend .dot.plan { background: rgba(143, 107, 217, 0.6); border-radius: 3px; }
+.legend .dot.fall { background: #e64f45; border-radius: 3px; }
+.legend .dot.ref { background: rgba(60, 108, 192, 0.35); border-radius: 3px; }
+
+/* ------------------------------ Push matrix: row labels beside one video ------------------------------ */
+.push-matrix { display: grid; grid-template-columns: 150px 1fr; gap: 12px; margin-top: 18px; }
+.push-labels { display: flex; flex-direction: column; justify-content: space-between; }
+.push-labels > div {
+  height: 32.78%;  /* 236 of the video's 720 px per row */
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right;
+  padding-right: 10px; border-right: 3px solid; line-height: 1.25;
+}
+.push-labels b { font-size: 0.9rem; }
+.push-labels small { font-size: 0.75rem; color: var(--muted); }
+.push-labels span { font-size: 0.8rem; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .push-matrix { grid-template-columns: 92px 1fr; gap: 8px; }
+  .push-labels b { font-size: 0.74rem; }
+  .push-labels small { display: none; }
+  .push-labels span { font-size: 0.7rem; }
 }

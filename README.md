@@ -33,17 +33,20 @@ Clips loop, so trim them to a clean loop of roughly 5–15 s.
 
 ### Slots
 
-| Section | File(s) | Aspect | Notes |
+| Section | File(s) | Aspect | Source |
 |---|---|---|---|
-| Teaser | `teaser.mp4` | 16:9 | 15–20 s montage |
-| Flow time | `flowtime_t000.mp4`, `_t025`, `_t050`, `_t075`, `_t100` | 16:9 | **Same reference, same camera, same length**; only t₀ differs. Played in sync. |
-| Control modes | `interface_full.mp4`, `interface_vr6`, `interface_kp5`, `interface_kp3`, `interface_kp1`, `interface_none` | 4:3 | One clip per mode; show the target keypoints in the render if possible |
-| Tracking | `tracking_bones_01`–`06`, `tracking_lafan_01`–`04` | 1:1 | Robot + reference ghost |
-| Unconditional | `uncond_seed_01`–`06` | 1:1 | Same start pose, different seeds |
-| Push recovery | `uncond_push_01`–`03` | 1:1 | 3 m/s push at 4 s |
-| Sparse comparison | `sparse{5,3,1}pt_{ours,ardy_open,ardy_closed,maskedmimic}.mp4` | 3:4 | 12 clips; the 4 clips of one level play in sync, so use the same target and length |
-| Real world | `real_teleop.mp4` (16:9), `real_walk`, `real_squat`, `real_lunge`, `real_wave` (9:16) | | |
-| Terrain | `terrain_01`–`03` | 4:3 | |
+| Teaser | `teaser.mp4` | 16:9 | to do: 15–20 s montage |
+| Flow time | `flowtime_t000.mp4`, `_t025`, `_t050`, `_t075`, `_t100` | 16:9 | MimicBench `page/simulate.py` + `render.py` (same reference, only t₀ differs; played in sync) |
+| Control modes | `interface_full.mp4`, `interface_vr6`, `interface_kp5`, `interface_kp3`, `interface_kp1`, `interface_none` | 4:3 | MimicBench `page/simulate.py` + `render.py` (one clip, every mode) |
+| Tracking | `tracking_bones_01`–`06`, `tracking_lafan_01`–`04` | 1:1 | MimicBench results, `render.py clip` (reference ghost beside the robot) |
+| Unconditional | `uncond_crowd.mp4` | 16:9 | MimicBench `uncond_generation`, `render.py crowd` |
+| Push recovery | `uncond_push_matrix.mp4` | 1278:720 | MimicBench `uncond_push3p0`, `render.py matrix` (rows: Ours, ARDY+SONIC open, latent diffusion) |
+| Sparse comparison | `sparse{5,3,1}pt_{ours,ardy_open,ardy_closed,maskedmimic}.mp4` | 3:4 | MimicBench keypoint results, `render.py clip` (episode 594 of mini10; played in sync) |
+| Real world | `real_teleop.mp4` (16:9), `real_walk`, `real_squat`, `real_lunge`, `real_wave` (9:16) | | to do: hardware footage |
+| Terrain | `terrain_01`–`03` | 4:3 | to do: depth-conditioned policy |
+
+The simulation videos are rendered by `page/render.py` in the MimicBench repo (server7, `Shared/MimicBench/page/`),
+from stored rollouts or from `page/simulate.py` runs; the exact commands are in `page/README.md` there.
 
 Aspect ratios are set per slot with `style="--ar: 16/9"` in `index.html`; videos are center-cropped to fill.
 Add `data-poster="static/images/xxx.jpg"` to a slot to show a still frame while it loads.
