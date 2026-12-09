@@ -125,11 +125,11 @@
     const ftSlots = Array.from(document.querySelectorAll(".flowtime-stage .vslot"));
     const ftCaption = document.getElementById("flowtime-caption");
     const captions = [
-      " t₀ = 0 — starting from pure noise, the policy generates a motion of its own.",
-      " t₀ = 0.25 — a faint trace of the reference enters through Xₜ.",
-      " t₀ = 0.5 — half noise, half reference.",
-      " t₀ = 0.75 — the reference dominates; the policy fills in the rest.",
-      " t₀ ≈ 1 — the full reference is visible and the policy tracks it.",
+      "t\u2080 = 0: pure noise in. The policy ignores the reference and generates a motion of its own (MPJPE 114 mm).",
+      "t\u2080 = 0.25: a faint trace of the reference enters through X\u209c, not yet enough to follow it (125 mm).",
+      "t\u2080 = 0.5: half noise, half reference. The arms start to follow (80 mm).",
+      "t\u2080 = 0.75: the reference dominates; the leg lift appears (52 mm).",
+      "t\u2080 = 0.95: the reference is all but given, and the policy tracks it (29 mm).",
     ];
     const gen = [0x54, 0xa8, 0x90];
     const trk = [0x3c, 0x6c, 0xc0];

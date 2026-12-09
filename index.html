@@ -122,11 +122,17 @@
       <span class="end gen">Generation<br /><small>\(t_0 = 0\)</small></span>
       <div class="slider-wrap">
         <input type="range" id="flowtime-slider" min="0" max="4" step="1" value="0" aria-label="Initial flow time" />
-        <div class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div>
+        <div class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>0.95</span></div>
       </div>
       <span class="end trk">Tracking<br /><small>\(t_0 \to 1\)</small></span>
     </div>
     <p class="flowtime-caption" id="flowtime-caption"></p>
+    <div class="legend">
+      <span><i class="dot ref"></i>Reference motion, drawn beside the robot</span>
+    </div>
+    <p class="table-note" style="text-align: center">
+      One BONES-SEED clip, no keypoints, Euler steps from t₀ to 1. MPJPE: mean body position error to the reference.
+    </p>
   </div>
 </section>
 
@@ -185,6 +191,11 @@
 
     <div class="kp-video zoomable">
       <div class="vslot" id="kp-slot" style="--ar: 4/3" data-src="static/videos/interface_full.mp4" data-label="Full-body tracking"></div>
+      <div class="legend">
+        <span><i class="dot kp"></i>Keypoint targets the policy sees</span>
+        <span><i class="dot ref"></i>Source motion, for comparison</span>
+      </div>
+      <p class="table-note" style="text-align: center">The same clip and checkpoint in every mode. Only full-body tracking reveals the blue motion to the policy.</p>
     </div>
   </div>
 </section>
