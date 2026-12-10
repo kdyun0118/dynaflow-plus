@@ -124,12 +124,20 @@
   if (ftSlider) {
     const ftSlots = Array.from(document.querySelectorAll(".flowtime-stage .vslot"));
     const ftCaption = document.getElementById("flowtime-caption");
+    const ftMotion = document.getElementById("flowtime-motion");
+    // MPJPE (mm) to the reference at t0 = 0, 0.25, 0.5, 0.75, 0.95, per clip (one rollout each)
+    const mpjpe = {
+      "924": [114, 125, 80, 52, 29],
+      "864": [78, 85, 56, 41, 28],
+      "923": [115, 105, 83, 59, 40],
+      "71": [188, 206, 63, 45, 29],
+    };
     const captions = [
-      "t\u2080 = 0: pure noise in. The policy ignores the reference and generates a motion of its own (MPJPE 114 mm).",
-      "t\u2080 = 0.25: a faint trace of the reference enters through X\u209c, not yet enough to follow it (125 mm).",
-      "t\u2080 = 0.5: half noise, half reference. The arms start to follow (80 mm).",
-      "t\u2080 = 0.75: the reference dominates; the leg lift appears (52 mm).",
-      "t\u2080 = 0.95: the reference is all but given, and the policy tracks it (29 mm).",
+      "t\u2080 = 0: pure noise in. The policy sees nothing of the reference and generates a motion of its own ({} mm from the reference).",
+      "t\u2080 = 0.25: a faint trace of the reference enters through X\u209c, not yet enough to follow it ({} mm).",
+      "t\u2080 = 0.5: half noise, half reference. The motion starts to follow the reference ({} mm).",
+      "t\u2080 = 0.75: the reference dominates ({} mm).",
+      "t\u2080 = 0.95: the reference is all but given, and the policy tracks it ({} mm).",
     ];
     const gen = [0x54, 0xa8, 0x90];
     const trk = [0x3c, 0x6c, 0xc0];
@@ -137,12 +145,19 @@
     function updateFlowTime() {
       const i = Number(ftSlider.value);
       ftSlots.forEach(function (s) { s.classList.toggle("is-active", Number(s.dataset.step) === i); });
-      ftCaption.textContent = captions[i];
+      ftCaption.textContent = captions[i].replace("{}", mpjpe[ftMotion.value][i]);
       const a = i / 4;
       const c = gen.map(function (g, k) { return Math.round(g + (trk[k] - g) * a); });
       ftSlider.style.setProperty("--thumb", "rgb(" + c.join(",") + ")");
     }
     ftSlider.addEventListener("input", updateFlowTime);
+    ftMotion.addEventListener("change", function () {
+      const ids = ["000", "025", "050", "075", "100"];
+      ftSlots.forEach(function (s) {
+        setSrc(s, "static/videos/flowtime_" + ftMotion.value + "_t" + ids[Number(s.dataset.step)] + ".mp4");
+      });
+      updateFlowTime();
+    });
     updateFlowTime();
   }
 

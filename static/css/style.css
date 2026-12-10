@@ -206,6 +206,20 @@ sup { font-size: 0.68em; }
   border-radius: var(--radius);
   overflow: hidden;
 }
+.flowtime-pick {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-bottom: 14px; font-size: 0.95rem;
+}
+.flowtime-pick label { font-weight: 600; color: var(--muted); }
+.flowtime-pick select {
+  font: inherit; font-weight: 600; color: var(--ink);
+  padding: 6px 34px 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.15); background-color: #fff; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+.flowtime-pick select:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2); }
 .vslot.stacked {
   position: absolute; inset: 0;
   aspect-ratio: auto;

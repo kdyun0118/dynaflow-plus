@@ -106,16 +106,25 @@
     controls how much of that reference the policy sees through the noisy input
     \(X_t = (1-t)X_0 + t\,S^{\mathrm{ref}}\). Near \(t = 1\) the policy <span class="kw trk">tracks</span>;
     from \(t = 0\) it <span class="kw gen">generates</span>. Drag the slider to change the initial flow time
-    \(t_0\) for the same reference motion.
+    \(t_0\) for the same reference motion, and pick another motion from the menu.
   </p>
 
   <div class="flowtime">
+    <div class="flowtime-pick">
+      <label for="flowtime-motion">Reference motion</label>
+      <select id="flowtime-motion">
+        <option value="924" selected>Leg-lift dance</option>
+        <option value="864">Kick dance</option>
+        <option value="923">Arm dance</option>
+        <option value="71">Jog</option>
+      </select>
+    </div>
     <div class="flowtime-stage zoomable" style="--ar: 16/9">
-      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowtime_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowtime_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowtime_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowtime_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowtime_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
+      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowtime_924_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowtime_924_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowtime_924_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowtime_924_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowtime_924_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
     </div>
 
     <div class="flowtime-control">
@@ -131,7 +140,7 @@
       <span><i class="dot ref"></i>Reference motion, drawn beside the robot</span>
     </div>
     <p class="table-note" style="text-align: center">
-      One BONES-SEED clip, no keypoints, Euler steps from t₀ to 1. MPJPE: mean body position error to the reference.
+      Four BONES-SEED clips, one rollout per clip and t₀, no keypoints, Euler steps from t₀ to 1. MPJPE: mean body position error to the reference.
     </p>
   </div>
 </section>
