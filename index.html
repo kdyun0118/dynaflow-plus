@@ -118,13 +118,17 @@
         <option value="923">Arm dance</option>
         <option value="71">Jog</option>
       </select>
+      <span class="flowtime-n" id="flowtime-n" role="tablist" aria-label="Samples shown">
+        <button class="seg-btn is-active" data-n="6" type="button">6 samples</button>
+        <button class="seg-btn" data-n="1" type="button">1 sample</button>
+      </span>
     </div>
     <div class="flowtime-stage zoomable" style="--ar: 16/9">
-      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowtime_924_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowtime_924_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowtime_924_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowtime_924_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowtime_924_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
+      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowsamples_924_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowsamples_924_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowsamples_924_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowsamples_924_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowsamples_924_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
     </div>
 
     <div class="flowtime-control">
@@ -138,9 +142,11 @@
     <p class="flowtime-caption" id="flowtime-caption"></p>
     <div class="legend">
       <span><i class="dot ref"></i>Reference motion, drawn beside the robot</span>
+      <span id="flowtime-samples-legend"><i class="dot smp"></i>Six samples (seeds 0–5), overlaid: where they agree they look solid</span>
     </div>
     <p class="table-note" style="text-align: center">
-      Four BONES-SEED clips, one rollout per clip and t₀, no keypoints, Euler steps from t₀ to 1. MPJPE: mean body position error to the reference.
+      Four BONES-SEED clips from the same start state, no keypoints, Euler steps from t₀ to 1. MPJPE: mean body position error
+      to the reference. Spread: mean distance between the samples' bodies in the world frame.
     </p>
   </div>
 </section>

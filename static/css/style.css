@@ -219,6 +219,8 @@ sup { font-size: 0.68em; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 12px center;
 }
+.flowtime-pick { flex-wrap: wrap; }
+.flowtime-n { display: inline-flex; gap: 6px; margin-left: 10px; }
 .flowtime-pick select:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2); }
 .vslot.stacked {
   position: absolute; inset: 0;
@@ -476,6 +478,8 @@ table.results {
 .legend .dot.kp { background: #ffb81f; }
 .legend .dot.plan { background: rgba(143, 107, 217, 0.6); border-radius: 3px; }
 .legend .dot.fall { background: #e64f45; border-radius: 3px; }
+.legend [hidden] { display: none; }
+.legend .dot.smp { background: rgba(56, 61, 71, 0.55); border-radius: 3px; }
 .legend .dot.ref { background: rgba(60, 108, 192, 0.35); border-radius: 3px; }
 
 /* ------------------------------ Push matrix: row labels beside one video ------------------------------ */

@@ -125,38 +125,59 @@
     const ftSlots = Array.from(document.querySelectorAll(".flowtime-stage .vslot"));
     const ftCaption = document.getElementById("flowtime-caption");
     const ftMotion = document.getElementById("flowtime-motion");
-    // MPJPE (mm) to the reference at t0 = 0, 0.25, 0.5, 0.75, 0.95, per clip (one rollout each)
-    const mpjpe = {
-      "924": [114, 125, 80, 52, 29],
-      "864": [78, 85, 56, 41, 28],
-      "923": [115, 105, 83, 59, 40],
-      "71": [188, 206, 63, 45, 29],
+    const ftN = document.getElementById("flowtime-n");
+    const ftLegend = document.getElementById("flowtime-samples-legend");
+    let nSamples = "6";
+    // per clip, at t0 = 0, 0.25, 0.5, 0.75, 0.95 (mm). one: MPJPE of seed 0;
+    // six: MPJPE averaged over seeds 0-5, and their spread (mean pairwise body distance, world frame)
+    const stats = {
+      "924": { one: [114, 125, 80, 52, 29], six: [113, 107, 80, 51, 31], spread: [165, 272, 161, 128, 56] },
+      "864": { one: [78, 85, 56, 41, 28], six: [76, 81, 60, 42, 29], spread: [310, 258, 136, 92, 28] },
+      "923": { one: [115, 105, 83, 59, 40], six: [109, 109, 86, 57, 38], spread: [105, 305, 144, 113, 48] },
+      "71": { one: [188, 206, 63, 45, 29], six: [187, 166, 65, 44, 28], spread: [1482, 1065, 443, 172, 42] },
     };
     const captions = [
-      "t\u2080 = 0: pure noise in. The policy sees nothing of the reference and generates a motion of its own ({} mm from the reference).",
-      "t\u2080 = 0.25: a faint trace of the reference enters through X\u209c, not yet enough to follow it ({} mm).",
-      "t\u2080 = 0.5: half noise, half reference. The motion starts to follow the reference ({} mm).",
-      "t\u2080 = 0.75: the reference dominates ({} mm).",
-      "t\u2080 = 0.95: the reference is all but given, and the policy tracks it ({} mm).",
+      "t\u2080 = 0: pure noise in. The policy sees nothing of the reference and generates motion of its own",
+      "t\u2080 = 0.25: a faint trace of the reference enters through X\u209c, not yet enough to follow it",
+      "t\u2080 = 0.5: half noise, half reference. The motion starts to follow the reference",
+      "t\u2080 = 0.75: the reference dominates",
+      "t\u2080 = 0.95: the reference is all but given, and the policy tracks it",
     ];
+    function mm(v) { return v >= 1000 ? (v / 1000).toFixed(1) + " m" : v + " mm"; }
+    function ftCaptionText(i) {
+      const st = stats[ftMotion.value];
+      if (nSamples === "1") return captions[i] + " (MPJPE " + mm(st.one[i]) + ").";
+      return captions[i] + " (MPJPE " + mm(st.six[i]) + ", spread " + mm(st.spread[i]) + ").";
+    }
     const gen = [0x54, 0xa8, 0x90];
     const trk = [0x3c, 0x6c, 0xc0];
 
     function updateFlowTime() {
       const i = Number(ftSlider.value);
       ftSlots.forEach(function (s) { s.classList.toggle("is-active", Number(s.dataset.step) === i); });
-      ftCaption.textContent = captions[i].replace("{}", mpjpe[ftMotion.value][i]);
+      ftCaption.textContent = ftCaptionText(i);
       const a = i / 4;
       const c = gen.map(function (g, k) { return Math.round(g + (trk[k] - g) * a); });
       ftSlider.style.setProperty("--thumb", "rgb(" + c.join(",") + ")");
     }
     ftSlider.addEventListener("input", updateFlowTime);
-    ftMotion.addEventListener("change", function () {
+    function loadFlowTime() {
       const ids = ["000", "025", "050", "075", "100"];
+      const kind = nSamples === "1" ? "flowtime_" : "flowsamples_";
       ftSlots.forEach(function (s) {
-        setSrc(s, "static/videos/flowtime_" + ftMotion.value + "_t" + ids[Number(s.dataset.step)] + ".mp4");
+        setSrc(s, "static/videos/" + kind + ftMotion.value + "_t" + ids[Number(s.dataset.step)] + ".mp4");
       });
+      ftLegend.hidden = nSamples === "1";
       updateFlowTime();
+    }
+    ftMotion.addEventListener("change", loadFlowTime);
+    ftN.querySelectorAll(".seg-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.n === nSamples) return;
+        nSamples = b.dataset.n;
+        ftN.querySelectorAll(".seg-btn").forEach(function (o) { o.classList.toggle("is-active", o === b); });
+        loadFlowTime();
+      });
     });
     updateFlowTime();
   }

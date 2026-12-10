@@ -37,6 +37,7 @@ Clips loop, so trim them to a clean loop of roughly 5–15 s.
 |---|---|---|---|
 | Teaser | `teaser.mp4` | 16:9 | to do: 15–20 s montage |
 | Flow time | `flowtime_<ep>_t000.mp4`, `_t025`, `_t050`, `_t075`, `_t100` for ep 924, 864, 923, 71 (dropdown) | 16:9 | MimicBench `page/simulate.py` + `render.py` (same reference, only t₀ differs; played in sync) |
+| Flow time, 6 samples (default) | `flowsamples_<ep>_t000.mp4` … `_t100` for the same 4 clips | 16:9 | `render.py samples`: seeds 0–5 overlaid, translucent; reference beside |
 | Control modes | `interface_full.mp4`, `interface_vr6`, `interface_kp5`, `interface_kp3`, `interface_kp1`, `interface_none` | 4:3 | MimicBench `page/simulate.py` + `render.py` (one clip, every mode) |
 | Tracking | `tracking_bones_01`–`06`, `tracking_lafan_01`–`04` | 1:1 | MimicBench results, `render.py clip` (reference ghost beside the robot) |
 | Unconditional | `uncond_crowd.mp4` | 16:9 | MimicBench `uncond_generation`, `render.py crowd` |
