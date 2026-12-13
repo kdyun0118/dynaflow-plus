@@ -314,41 +314,39 @@ main.js skips both while they are absent.
 <!-- ============================== RESULTS: TRACKING ============================== -->
 <section class="container" id="tracking">
   <h2>Large-Scale Motion Tracking</h2>
-  <p>
-    Evaluated on 32,446 clips (65.9 h) of BONES-SEED and on LAFAN1, which our policy never sees during training.
+  <div class="row-caption">Diverse motor skills <span class="tag">BONES-SEED</span></div>
+  <div class="carousel bleed">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_flip360.mp4" data-label="Flip (360°)"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_getup_prone.mp4" data-label="Get up from prone"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_dance.mp4" data-label="Dance"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_high_jump_turn.mp4" data-label="High jump with yaw turn"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_flip090.mp4" data-label="Flip (90°)"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_one_leg_hop.mp4" data-label="One-leg hop"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_flip180.mp4" data-label="Flip (180°)"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_hero_landing.mp4" data-label="Hero landing"></div>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <div class="row-caption">Generalization to unseen motions <span class="tag">LAFAN1</span></div>
+  <div class="carousel bleed">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_sprint.mp4" data-label="Sprint"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_getup.mp4" data-label="Fall and get up"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_dance.mp4" data-label="Dance"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_fight.mp4" data-label="Fight and sports"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_hop.mp4" data-label="Hopping turns"></div>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <div class="row-caption table-title">Quantitative comparison</div>
+  <p class="table-lead">
+    Evaluated on a random 25% subset of BONES-SEED (32,446 clips, 65.9 h) and on LAFAN1, which our policy never sees during training.
   </p>
-
-  <div class="row-caption">BONES-SEED</div>
-  <div class="carousel">
-    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
-    <div class="car-track zoomable">
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_01.mp4" data-label="BONES-SEED tracking #1"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_02.mp4" data-label="BONES-SEED tracking #2"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_03.mp4" data-label="BONES-SEED tracking #3"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_04.mp4" data-label="BONES-SEED tracking #4"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_05.mp4" data-label="BONES-SEED tracking #5"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_bones_06.mp4" data-label="BONES-SEED tracking #6"></div>
-    </div>
-    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
-  </div>
-
-  <div class="row-caption">LAFAN1 <span class="tag">unseen</span></div>
-  <div class="carousel">
-    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
-    <div class="car-track zoomable">
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_01.mp4" data-label="LAFAN1 tracking #1"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_02.mp4" data-label="LAFAN1 tracking #2"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_03.mp4" data-label="LAFAN1 tracking #3"></div>
-      <div class="vslot" style="--ar: 1/1" data-src="static/videos/tracking_lafan_04.mp4" data-label="LAFAN1 tracking #4"></div>
-    </div>
-    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
-  </div>
-
-  <div class="legend">
-    <span><i class="dot ref"></i>Reference motion</span>
-    <span><i class="dot fall"></i>Fallen</span>
-  </div>
-
   <div class="table-wrap">
     <table class="results">
       <thead>

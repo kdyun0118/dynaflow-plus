@@ -173,6 +173,14 @@ sup { font-size: 0.68em; }
 }
 .vslot.is-loaded .vslot-ph { display: none; }
 
+/* data-caption: a small label over the video's top-left corner */
+.vslot-cap {
+  position: absolute; top: 10px; left: 12px;
+  font-size: 0.8rem; font-weight: 600; color: var(--ink);
+  pointer-events: none; display: none;
+}
+.vslot.is-loaded .vslot-cap { display: block; }
+
 .zoomable .vslot.is-loaded,
 .vslot.zoomable.is-loaded { cursor: zoom-in; }
 
@@ -334,7 +342,8 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
 .g3 { grid-template-columns: repeat(3, 1fr); }
 .g4 { grid-template-columns: repeat(4, 1fr); }
 
-.row-caption { font-weight: 650; color: var(--ink); margin: 26px 0 4px; }
+.row-caption { font-size: 1.25rem; font-weight: 650; color: var(--ink); margin: 32px 0 8px; }
+.row-caption .tag { vertical-align: 0.15em; }
 .tag {
   display: inline-block; vertical-align: 2px; margin-left: 6px;
   font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
@@ -361,6 +370,13 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
 .car-btn.prev { left: -14px; }
 .car-btn.next { right: -14px; }
 .car-btn[disabled] { opacity: 0; pointer-events: none; }
+/* .bleed: wider than the text column, centred on it (big tiles, three in view) */
+.carousel.bleed {
+  width: min(1180px, calc(100vw - 48px));
+  left: 50%; transform: translateX(-50%);
+}
+.carousel.bleed .car-track { gap: 16px; }
+.carousel.bleed .car-track > .vslot { flex-basis: calc((100% - 32px) / 3); }
 
 /* ------------------------------ Comparison ------------------------------ */
 .seg { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
@@ -382,12 +398,16 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
 
 /* ------------------------------ Tables ------------------------------ */
 .table-wrap { overflow-x: auto; margin: 26px 0 8px; }
+.row-caption.table-title { margin-top: 40px; }
+.table-lead { margin: 40px 0 0; }
+.table-title + .table-lead { margin-top: 4px; }
+.table-lead + .table-wrap { margin-top: 12px; }
 table.results {
-  width: 100%; border-collapse: collapse;
-  font-size: 0.86rem; font-variant-numeric: tabular-nums;
+  width: auto; margin: 0 auto; border-collapse: collapse;
+  font-size: 0.78rem; font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.results th, .results td { padding: 6px 9px; text-align: center; }
+.results th, .results td { padding: 4px 8px; text-align: center; }
 .results .l { text-align: left; }
 .results thead tr:first-child th { border-top: 1.5px solid var(--ink); }
 .results thead tr:last-child th { border-bottom: 1px solid var(--ink); font-weight: 550; color: var(--muted); font-size: 0.8rem; }
@@ -464,7 +484,8 @@ table.results {
   .split { grid-template-columns: 1fr; }
   .g4 { grid-template-columns: repeat(2, 1fr); }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .car-track > .vslot { flex-basis: calc((100% - 12px) / 2); }
+  .car-track > .vslot,
+  .carousel.bleed .car-track > .vslot { flex-basis: calc((100% - 16px) / 2); }
   .car-btn.prev { left: 4px; }
   .car-btn.next { right: 4px; }
 }
@@ -472,7 +493,8 @@ table.results {
   body { font-size: 15.5px; }
   .br-wide { display: none; }
   .g3 { grid-template-columns: 1fr 1fr; }
-  .car-track > .vslot { flex-basis: 85%; }
+  .car-track > .vslot,
+  .carousel.bleed .car-track > .vslot { flex-basis: 85%; }
   .car-btn { display: none; }
   .flowtime-control { gap: 10px; }
   .flowtime-control .end { font-size: 0.8rem; }
@@ -490,7 +512,7 @@ table.results {
 .legend .dot.fall { background: #e64f45; border-radius: 3px; }
 .legend [hidden] { display: none; }
 .legend .dot.smp { background: rgba(56, 61, 71, 0.55); border-radius: 3px; }
-.legend .dot.ref { background: rgba(60, 108, 192, 0.35); border-radius: 3px; }
+.legend .dot.ref { background: rgba(103, 161, 230, 0.55); border-radius: 3px; }
 
 /* ------------------------------ Push matrix: row labels beside one video ------------------------------ */
 .push-matrix { display: grid; grid-template-columns: 150px 1fr; gap: 12px; margin-top: 18px; }

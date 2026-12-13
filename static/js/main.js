@@ -78,6 +78,7 @@
 
     const ph = el("div", "vslot-ph");
     slot.append(v, ph);
+    if (slot.dataset.caption) slot.append(el("span", "vslot-cap", slot.dataset.caption));
     slot._v = v;
     slot._ph = ph;
     renderPlaceholder(slot);
