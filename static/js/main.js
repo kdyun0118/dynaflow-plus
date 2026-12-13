@@ -280,8 +280,14 @@
       prev.disabled = track.scrollLeft <= 4;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
     }
-    prev.addEventListener("click", function () { track.scrollBy({ left: -track.clientWidth * 0.9 }); });
-    next.addEventListener("click", function () { track.scrollBy({ left: track.clientWidth * 0.9 }); });
+    // one clip per click: a slot's width plus the gap between slots
+    function step() {
+      const first = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+    }
+    prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
