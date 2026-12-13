@@ -404,6 +404,16 @@ table.results {
 .results tr.ablation td { color: var(--muted); font-size: 0.82rem; }
 .results b { color: var(--ink); }
 .sq { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; background: currentColor; vertical-align: 0; }
+.capability th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+.capability thead tr:first-child th { border-bottom: 1px solid var(--ink); }
+.capability th small { font-weight: 450; color: var(--muted); font-size: 0.74rem; }
+.capability td { font-size: 1.05rem; }
+.capability td.l { font-size: 0.9rem; white-space: normal; line-height: 1.3; }
+.capability .ex { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+.capability tbody tr:not(.ours) td { border-bottom: 1px solid #e6e8eb; }
+.capability .yes { color: var(--c-ours); }
+.capability .no { color: #c3c8cf; }
+.capability tr.ours .yes { color: var(--c-ours); }
 .table-note { font-size: 0.8rem; color: var(--muted); margin-top: 8px; white-space: normal; }
 
 /* ------------------------------ Citation ------------------------------ */

@@ -280,6 +280,36 @@ main.js skips both while they are absent.
   </div>
 </section>
 
+<!-- ============================== AT A GLANCE ============================== -->
+<section class="container" id="at-a-glance">
+  <h2>One Policy, Every Mode</h2>
+  <p>
+    Prior humanoid controllers each cover part of this list, or reach it by stacking models and training stages.
+    DynaFlow+ does all of it with one policy trained once.
+  </p>
+  <div class="table-wrap">
+    <table class="results capability">
+      <thead>
+        <tr>
+          <th class="l">Approach</th>
+          <th>Full-body<br />tracking</th>
+          <th>Sparse keypoint<br />control</th>
+          <th>Unconditional<br />generation</th>
+          <th>One policy<br /><small>no separate planner</small></th>
+          <th>One training stage<br /><small>no pretrained expert</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">Universal motion trackers<span class="ex">SONIC, SuperMimic, TWIST2, Humanoid-GPT</span></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-minus no" aria-label="no"></i></td><td><i class="ti ti-minus no" aria-label="no"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td></tr>
+        <tr><td class="l">Tracker + kinematic planner or skill prior<span class="ex">ARDY+SONIC, GPC</span></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-minus no" aria-label="no"></i></td><td><i class="ti ti-minus no" aria-label="no"></i></td></tr>
+        <tr><td class="l">Distilled generative students<span class="ex">MaskedMimic, BeyondMimic</span></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-minus no" aria-label="no"></i></td></tr>
+        <tr><td class="l">Masked-mode RL tracker<span class="ex">ScaleBFM</span></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-minus no" aria-label="no"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td></tr>
+        <tr class="ours"><td class="l">DynaFlow+ (ours)</td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td><td><i class="ti ti-check yes" aria-label="yes"></i></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <!-- ============================== RESULTS: TRACKING ============================== -->
 <section class="container" id="tracking">
   <h2>Large-Scale Motion Tracking</h2>
