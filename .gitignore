@@ -2,3 +2,5 @@
 .DS_Store
 *.mov
 *_raw.mp4
+NOTES.md
+static/tmp/
