@@ -314,7 +314,7 @@ main.js skips both while they are absent.
 <!-- ============================== RESULTS: TRACKING ============================== -->
 <section class="container" id="tracking">
   <h2>Large-Scale Motion Tracking</h2>
-  <div class="row-caption">Diverse motor skills <span class="tag">BONES-SEED</span></div>
+  <div class="row-caption">Versatile motor skills</div>
   <div class="carousel bleed">
     <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
     <div class="car-track zoomable">
@@ -330,7 +330,7 @@ main.js skips both while they are absent.
     <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
   </div>
 
-  <div class="row-caption">Generalization to unseen motions <span class="tag">LAFAN1</span></div>
+  <div class="row-caption">Generalization to unseen motions</div>
   <div class="carousel bleed">
     <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
     <div class="car-track zoomable">
@@ -373,13 +373,12 @@ main.js skips both while they are absent.
 <!-- ============================== RESULTS: UNCONDITIONAL ============================== -->
 <section class="container" id="unconditional">
   <h2>Unconditional Motion Generation</h2>
-  <p>
-    With every keypoint masked, the policy integrates the learned flow from Gaussian noise. The eight robots below
-    start from the same standing pose and differ only in their random seed.
-  </p>
 
-  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/uncond_crowd.mp4" data-label="Eight unconditional rollouts from the same start"></div>
-  <p class="table-note">The first 8 of 1,000 evaluation rollouts, not selected.</p>
+  <h3>Diverse motions without any reference</h3>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/uncond_overlay.mp4" data-label="Unconditional rollouts from the same pose, one color per seed"></div>
+  <p class="table-note">
+    Every rollout starts from the same pose and differs only in its random seed, drawn in its own color.
+  </p>
 
   <h3>Robust to pushes</h3>
   <p>
@@ -400,6 +399,7 @@ main.js skips both while they are absent.
     Videos start 2&nbsp;s before the push.
   </p>
 
+  <!-- coverage-density plot, hidden for now: restore by removing this comment wrapper
   <figure class="figure narrow-figure">
     <img src="static/images/coverage_density.svg" alt="Coverage-density plots for unconditional generation" loading="lazy" />
     <figcaption>
@@ -407,41 +407,83 @@ main.js skips both while they are absent.
       conditions. Numbers next to each point indicate the number of sampling steps.
     </figcaption>
   </figure>
+  -->
 </section>
 
 <!-- ============================== RESULTS: SPARSE ============================== -->
 <section class="container" id="sparse">
-  <h2>Sparse Keypoint Control without Cross-Stage Gaps</h2>
+  <h2>Sparse Keypoint-Conditioned Generation</h2>
+  <div class="row-caption">Whole-body motion from partial specifications</div>
+  <div class="carousel bleed">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_jogspin_1pt.mp4" data-label="Jog with a spin from the pelvis alone"></div><figcaption>1-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_boxing_3pt.mp4" data-label="Shadow boxing from the pelvis and hands"></div><figcaption>3-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_dance_5pt.mp4" data-label="Dance from the pelvis, hands, and feet"></div><figcaption>5-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_getup_3pt.mp4" data-label="Fall and get up from the pelvis and hands"></div><figcaption>3-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_flip360_1pt.mp4" data-label="Flip (360°) from the pelvis alone"></div><figcaption>1-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_onelegjump_5pt.mp4" data-label="One-leg jumps from the pelvis, hands, and feet"></div><figcaption>5-point</figcaption></figure>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <div class="row-caption">Comparison with multi-stage baselines</div>
   <p>
     Sparse targets leave most of the body unspecified. Hierarchical pipelines resolve the missing degrees of freedom
     in a kinematic planner that never sees the robot, and distilled students inherit covariate shift from their expert.
     Our policy observes both the sparse task and the physics at once.
   </p>
 
-  <div class="seg" id="sparse-tabs" role="tablist">
+  <div class="seg seg-tabs" id="sparse-motion" role="tablist">
+    <button class="seg-btn is-active" data-motion="burpee">Burpee</button>
+    <button class="seg-btn" data-motion="jump">Broad jump</button>
+    <button class="seg-btn" data-motion="reach">Reaching down</button>
+    <button class="seg-btn" data-motion="cheer">Cheering</button>
+    <button class="seg-btn" data-motion="wave">Two-hand wave</button>
+    <button class="seg-btn" data-motion="knees">High-knee jog</button>
+    <button class="seg-btn" data-motion="jazz">Jazz cross step</button>
+    <button class="seg-btn" data-motion="jog">Sideways jog</button>
+  </div>
+  <div class="seg seg-pill" id="sparse-tabs" role="tablist">
     <button class="seg-btn is-active" data-level="5">5-point</button>
     <button class="seg-btn" data-level="3">3-point</button>
     <button class="seg-btn" data-level="1">1-point</button>
   </div>
   <p class="seg-hint" id="sparse-hint">Pelvis, both hands, and both feet</p>
 
-  <div class="grid g4 compare zoomable">
+  <div class="grid compare zoomable">
     <div>
-      <div class="vslot" data-sync="sparse" data-method="ours" style="--ar: 3/4" data-src="static/videos/sparse5pt_ours.mp4" data-label="Ours, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="ours" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_ours.mp4" data-label="Ours, burpee, 5-point"></div>
       <div class="cmp-label c-ours">DynaFlow+ (ours)</div>
+      <div class="cmp-stats" data-method="ours"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="ardy_open" style="--ar: 3/4" data-src="static/videos/sparse5pt_ardy_open.mp4" data-label="ARDY+SONIC (open), 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="ardy_open" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_ardy_open.mp4" data-label="ARDY+SONIC (open), burpee, 5-point"></div>
       <div class="cmp-label c-open">ARDY+SONIC (open-loop)</div>
+      <div class="cmp-stats" data-method="ardy_open"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="ardy_closed" style="--ar: 3/4" data-src="static/videos/sparse5pt_ardy_closed.mp4" data-label="ARDY+SONIC (closed), 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="ardy_closed" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_ardy_closed.mp4" data-label="ARDY+SONIC (closed), burpee, 5-point"></div>
       <div class="cmp-label c-closed">ARDY+SONIC (closed-loop)</div>
+      <div class="cmp-stats" data-method="ardy_closed"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="maskedmimic" style="--ar: 3/4" data-src="static/videos/sparse5pt_maskedmimic.mp4" data-label="MaskedMimic (DAgger), 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="maskedmimic" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_maskedmimic.mp4" data-label="MaskedMimic (DAgger), burpee, 5-point"></div>
       <div class="cmp-label c-mm">MaskedMimic (DAgger)</div>
+      <div class="cmp-stats" data-method="maskedmimic"></div>
     </div>
+    <!-- ScaleBFM columns, hidden for now: uncomment either block to show it; the grid widens itself
+    <div>
+      <div class="vslot" data-sync="sparse" data-method="scalebfm" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_scalebfm.mp4" data-label="ScaleBFM-global, burpee, 5-point"></div>
+      <div class="cmp-label c-sbfm">ScaleBFM-global</div>
+      <div class="cmp-stats" data-method="scalebfm"></div>
+    </div>
+    <div>
+      <div class="vslot" data-sync="sparse" data-method="scalebfm_local" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_scalebfm_local.mp4" data-label="ScaleBFM-local, burpee, 5-point"></div>
+      <div class="cmp-label c-sbfml">ScaleBFM-local</div>
+      <div class="cmp-stats" data-method="scalebfm_local"></div>
+    </div>
+    -->
   </div>
   <div class="legend">
     <span><i class="dot kp"></i>Keypoint targets</span>
@@ -449,8 +491,8 @@ main.js skips both while they are absent.
     <span><i class="dot fall"></i>Fallen</span>
   </div>
   <p class="table-note">
-    One BONES-SEED clip at all three levels, chosen because the baselines drift far from the targets on it
-    (none of the four methods falls). Averages over the whole benchmark are in the table below.
+    The numbers under each clip are that episode's falls and errors (mm); averages over the whole benchmark are in the
+    table below.
   </p>
 
   <div class="table-wrap">

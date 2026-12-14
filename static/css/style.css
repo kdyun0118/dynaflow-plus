@@ -16,6 +16,8 @@
   --c-open: #f47230;
   --c-closed: #00b894;
   --c-mm: #8a8f98;
+  --c-sbfm: #4f46b8;
+  --c-sbfml: #c2185b;
   --c-diff: #8b5a3c;
 
   --ink: #1d2126;
@@ -172,14 +174,6 @@ sup { font-size: 0.68em; }
   padding: 2px 7px; word-break: break-all;
 }
 .vslot.is-loaded .vslot-ph { display: none; }
-
-/* data-caption: a small label over the video's top-left corner */
-.vslot-cap {
-  position: absolute; top: 10px; left: 12px;
-  font-size: 0.8rem; font-weight: 600; color: var(--ink);
-  pointer-events: none; display: none;
-}
-.vslot.is-loaded .vslot-cap { display: block; }
 
 .zoomable .vslot.is-loaded,
 .vslot.zoomable.is-loaded { cursor: zoom-in; }
@@ -341,6 +335,13 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
 .grid { display: grid; gap: 12px; margin: 18px 0; }
 .g3 { grid-template-columns: repeat(3, 1fr); }
 .g4 { grid-template-columns: repeat(4, 1fr); }
+/* .grid.compare: one equal column per method, however many are in the markup;
+   from five methods on, wider than the text column and centred on it, like .carousel.bleed */
+.grid.compare { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.grid.compare:has(> :nth-child(5)) {
+  width: min(1180px, calc(100vw - 48px));
+  position: relative; left: 50%; transform: translateX(-50%);
+}
 
 .row-caption { font-size: 1.25rem; font-weight: 650; color: var(--ink); margin: 32px 0 8px; }
 .row-caption .tag { vertical-align: 0.15em; }
@@ -358,7 +359,10 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
   padding: 8px 0; scrollbar-width: none;
 }
 .car-track::-webkit-scrollbar { display: none; }
-.car-track > .vslot { flex: 0 0 calc((100% - 24px) / 3); scroll-snap-align: start; }
+.car-track > * { flex: 0 0 calc((100% - 24px) / 3); scroll-snap-align: start; }
+/* a carousel tile with a label under the video */
+.car-item { margin: 0; }
+.car-item figcaption { margin-top: 8px; font-size: 0.86rem; font-weight: 600; color: var(--muted); text-align: center; }
 .car-btn {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
   width: 36px; height: 36px; border-radius: 50%; border: none;
@@ -376,20 +380,47 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
   left: 50%; transform: translateX(-50%);
 }
 .carousel.bleed .car-track { gap: 16px; }
-.carousel.bleed .car-track > .vslot { flex-basis: calc((100% - 32px) / 3); }
+.carousel.bleed .car-track > * { flex-basis: calc((100% - 32px) / 3); }
 
 /* ------------------------------ Comparison ------------------------------ */
-.seg { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+.seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 22px; }
+.seg + .seg { margin-top: 8px; }
+/* .seg-tabs: the primary choice (which motion), as underlined text tabs */
+.seg-tabs { gap: 0; border-bottom: 1px solid var(--line); }
+.seg-tabs .seg-btn {
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; margin-bottom: -1px;
+  background: none; color: var(--muted); padding: 8px 10px;
+}
+.seg-tabs .seg-btn:hover { color: var(--ink); }
+.seg-tabs .seg-btn.is-active { background: none; color: var(--ink); border-bottom-color: var(--ink); }
+/* .seg-pill: the secondary choice (how many keypoints), as one joined control */
+.seg-pill {
+  width: fit-content; margin-left: auto; margin-right: auto; gap: 2px;
+  padding: 3px; border-radius: 999px; background: #eef0f2;
+}
+.seg + .seg-pill { margin-top: 14px; }
+.seg-pill .seg-btn { border: 0; background: none; color: var(--muted); padding: 5px 14px; }
+.seg-pill .seg-btn:hover { color: var(--ink); }
+.seg-pill .seg-btn.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 .seg-hint { text-align: center; color: var(--muted); font-size: 0.88rem; margin: 6px 0 0; }
 
 .compare .cmp-label {
   margin-top: 8px; font-size: 0.86rem; font-weight: 600; text-align: center;
   padding-top: 6px; border-top: 3px solid;
 }
+.compare .cmp-stats {
+  display: flex; justify-content: center; gap: 18px; margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.compare .cmp-stats span { display: flex; flex-direction: column; align-items: center; font-size: 0.7rem; color: var(--muted); }
+.compare .cmp-stats b { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.25; }
+.compare .cmp-stats b.bad { color: #d63c3c; }
 .c-ours { color: var(--c-ours); border-color: var(--c-ours); }
 .c-open { color: var(--c-open); border-color: var(--c-open); }
 .c-closed { color: var(--c-closed); border-color: var(--c-closed); }
 .c-mm { color: var(--c-mm); border-color: var(--c-mm); }
+.c-sbfm { color: var(--c-sbfm); border-color: var(--c-sbfm); }
+.c-sbfml { color: var(--c-sbfml); border-color: var(--c-sbfml); }
 .c-diff { color: var(--c-diff); border-color: var(--c-diff); }
 
 .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: center; margin-top: 18px; }
@@ -483,9 +514,11 @@ table.results {
   .cards { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; }
   .g4 { grid-template-columns: repeat(2, 1fr); }
+  .grid.compare { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.compare:has(> :nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .car-track > .vslot,
-  .carousel.bleed .car-track > .vslot { flex-basis: calc((100% - 16px) / 2); }
+  .car-track > *,
+  .carousel.bleed .car-track > * { flex-basis: calc((100% - 16px) / 2); }
   .car-btn.prev { left: 4px; }
   .car-btn.next { right: 4px; }
 }
@@ -493,8 +526,8 @@ table.results {
   body { font-size: 15.5px; }
   .br-wide { display: none; }
   .g3 { grid-template-columns: 1fr 1fr; }
-  .car-track > .vslot,
-  .carousel.bleed .car-track > .vslot { flex-basis: 85%; }
+  .car-track > *,
+  .carousel.bleed .car-track > * { flex-basis: 85%; }
   .car-btn { display: none; }
   .flowtime-control { gap: 10px; }
   .flowtime-control .end { font-size: 0.8rem; }
