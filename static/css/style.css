@@ -374,13 +374,11 @@ input[type="range"]:focus-visible { box-shadow: 0 0 0 4px rgba(60, 108, 192, 0.2
 .car-btn.prev { left: -14px; }
 .car-btn.next { right: -14px; }
 .car-btn[disabled] { opacity: 0; pointer-events: none; }
-/* .bleed: wider than the text column, centred on it (big tiles, three in view) */
-.carousel.bleed {
-  width: min(1180px, calc(100vw - 48px));
-  left: 50%; transform: translateX(-50%);
-}
+/* .bleed: as wide as the text column, three tiles in view */
 .carousel.bleed .car-track { gap: 16px; }
 .carousel.bleed .car-track > * { flex-basis: calc((100% - 32px) / 3); }
+/* TEMP: tile outlines to judge the carousel sizes; delete this rule to remove them */
+.car-track .vslot { border: 1px solid var(--line); }
 
 /* ------------------------------ Comparison ------------------------------ */
 .seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 22px; }

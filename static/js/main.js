@@ -165,7 +165,7 @@
       const ids = ["000", "025", "050", "075", "100"];
       const kind = nSamples === "1" ? "flowtime_" : "flowsamples_";
       ftSlots.forEach(function (s) {
-        setSrc(s, "static/videos/" + kind + ftMotion.value + "_t" + ids[Number(s.dataset.step)] + ".mp4");
+        setSrc(s, "static/videos/flowtime/" + kind + ftMotion.value + "_t" + ids[Number(s.dataset.step)] + ".mp4");
       });
       ftLegend.hidden = nSamples === "1";
       updateFlowTime();
@@ -241,7 +241,7 @@
       kpT0.textContent = m.t0;
       kpMask.textContent = m.mask;
       kpDesc.textContent = m.desc;
-      if (!initial) setSrc(kpSlot, "static/videos/interface_" + name + ".mp4", m.label);
+      if (!initial) setSrc(kpSlot, "static/videos/interface/interface_" + name + ".mp4", m.label);
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
     setMode("full", true);
@@ -295,7 +295,7 @@
       fillStats();
       cmpSlots.forEach(function (s) {
         const m = s.dataset.method;
-        setSrc(s, "static/videos/sparse_" + state.motion + "_" + state.level + "pt_" + m + ".mp4",
+        setSrc(s, "static/videos/sparse/compare/sparse_" + state.motion + "_" + state.level + "pt_" + m + ".mp4",
           names[m] + ", " + labels[state.motion] + ", " + state.level + "-point");
       });
     }

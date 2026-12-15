@@ -131,11 +131,11 @@ main.js skips both while they are absent.
       </span>
     </div>
     <div class="flowtime-stage zoomable" style="--ar: 16/9">
-      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowsamples_924_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowsamples_924_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowsamples_924_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowsamples_924_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
-      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowsamples_924_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
+      <div class="vslot stacked is-active" data-sync="flowtime" data-step="0" data-src="static/videos/flowtime/flowsamples_924_t000.mp4" data-label="Same reference, t₀ = 0 (pure generation)"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="1" data-src="static/videos/flowtime/flowsamples_924_t025.mp4" data-label="Same reference, t₀ = 0.25"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="2" data-src="static/videos/flowtime/flowsamples_924_t050.mp4" data-label="Same reference, t₀ = 0.5"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="3" data-src="static/videos/flowtime/flowsamples_924_t075.mp4" data-label="Same reference, t₀ = 0.75"></div>
+      <div class="vslot stacked" data-sync="flowtime" data-step="4" data-src="static/videos/flowtime/flowsamples_924_t100.mp4" data-label="Same reference, t₀ ≈ 1 (tracking)"></div>
     </div>
 
     <div class="flowtime-control">
@@ -212,7 +212,7 @@ main.js skips both while they are absent.
     </div>
 
     <div class="kp-video zoomable">
-      <div class="vslot" id="kp-slot" style="--ar: 4/3" data-src="static/videos/interface_full.mp4" data-label="Full-body tracking"></div>
+      <div class="vslot" id="kp-slot" style="--ar: 4/3" data-src="static/videos/interface/interface_full.mp4" data-label="Full-body tracking"></div>
       <div class="legend">
         <span><i class="dot kp"></i>Keypoint targets the policy sees</span>
         <span><i class="dot ref"></i>Source motion, for comparison</span>
@@ -314,31 +314,64 @@ main.js skips both while they are absent.
 <!-- ============================== RESULTS: TRACKING ============================== -->
 <section class="container" id="tracking">
   <h2>Large-Scale Motion Tracking</h2>
+  <!-- side-by-side version (reference beside the robot), hidden for now: restore by removing this comment wrapper
   <div class="row-caption">Versatile motor skills</div>
   <div class="carousel bleed">
     <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
     <div class="car-track zoomable">
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_flip360.mp4" data-label="Flip (360°)"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_getup_prone.mp4" data-label="Get up from prone"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_dance.mp4" data-label="Dance"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_high_jump_turn.mp4" data-label="High jump with yaw turn"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_flip090.mp4" data-label="Flip (90°)"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_one_leg_hop.mp4" data-label="One-leg hop"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_flip180.mp4" data-label="Flip (180°)"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_hard_hero_landing.mp4" data-label="Hero landing"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_flip360.mp4" data-label="Flip (360°)"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_getup_prone.mp4" data-label="Get up from prone"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_dance.mp4" data-label="Dance"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_high_jump_turn.mp4" data-label="High jump with yaw turn"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_flip090.mp4" data-label="Flip (90°)"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_one_leg_hop.mp4" data-label="One-leg hop"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_flip180.mp4" data-label="Flip (180°)"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_hard_hero_landing.mp4" data-label="Hero landing"></div>
     </div>
     <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
   </div>
+  -->
+
+  <div class="row-caption">Versatile motor skills</div>
+  <div class="carousel bleed">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_flip360.mp4" data-label="Flip (360°)"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_getup_prone.mp4" data-label="Get up from prone"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_dance.mp4" data-label="Dance"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_high_jump_turn.mp4" data-label="High jump with yaw turn"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_flip090.mp4" data-label="Flip (90°)"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_one_leg_hop.mp4" data-label="One-leg hop"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_flip180.mp4" data-label="Flip (180°)"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_hard_hero_landing.mp4" data-label="Hero landing"></div>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <!-- side-by-side version (reference beside the robot), hidden for now: restore by removing this comment wrapper
+  <div class="row-caption">Generalization to unseen motions</div>
+  <div class="carousel bleed">
+    <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+    <div class="car-track zoomable">
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_lafan_sprint.mp4" data-label="Sprint"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_lafan_getup.mp4" data-label="Fall and get up"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_lafan_dance.mp4" data-label="Dance"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_lafan_fight.mp4" data-label="Fight and sports"></div>
+      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking/side_by_side/tracking_lafan_hop.mp4" data-label="Hopping turns"></div>
+    </div>
+    <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+  </div>
+  -->
 
   <div class="row-caption">Generalization to unseen motions</div>
   <div class="carousel bleed">
     <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
     <div class="car-track zoomable">
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_sprint.mp4" data-label="Sprint"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_getup.mp4" data-label="Fall and get up"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_dance.mp4" data-label="Dance"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_fight.mp4" data-label="Fight and sports"></div>
-      <div class="vslot" style="--ar: 4/5" data-src="static/videos/tracking_lafan_hop.mp4" data-label="Hopping turns"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_lafan_sprint.mp4" data-label="Sprint"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_lafan_getup.mp4" data-label="Fall and get up"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_lafan_dance.mp4" data-label="Dance"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_lafan_fight.mp4" data-label="Fight and sports"></div>
+      <div class="vslot" style="--ar: 8/9" data-src="static/videos/tracking/tracking_lafan_hop.mp4" data-label="Hopping turns"></div>
     </div>
     <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
   </div>
@@ -375,7 +408,7 @@ main.js skips both while they are absent.
   <h2>Unconditional Motion Generation</h2>
 
   <h3>Diverse motions without any reference</h3>
-  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/uncond_overlay.mp4" data-label="Unconditional rollouts from the same pose, one color per seed"></div>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/unconditional/uncond_overlay.mp4" data-label="Unconditional rollouts from the same pose, one color per seed"></div>
   <p class="table-note">
     Every rollout starts from the same pose and differs only in its random seed, drawn in its own color.
   </p>
@@ -391,7 +424,7 @@ main.js skips both while they are absent.
       <div class="c-open"><b>ARDY+SONIC</b><small>open-loop</small><span>51.0% down</span></div>
       <div class="c-diff"><b>Latent diffusion</b><small>distilled from SONIC</small><span>57.8% down</span></div>
     </div>
-    <div class="vslot zoomable" style="--ar: 1278/720" data-src="static/videos/uncond_push_matrix.mp4" data-label="Pushed rollouts: one row per method"></div>
+    <div class="vslot zoomable" style="--ar: 1278/720" data-src="static/videos/unconditional/uncond_push_matrix.mp4" data-label="Pushed rollouts: one row per method"></div>
   </div>
   <p class="table-note">
     Each row shows the first 6 of that method's 1,000 rollouts, not selected; each tile follows its own robot and
@@ -417,12 +450,12 @@ main.js skips both while they are absent.
   <div class="carousel bleed">
     <button class="car-btn prev" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
     <div class="car-track zoomable">
-      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_jogspin_1pt.mp4" data-label="Jog with a spin from the pelvis alone"></div><figcaption>1-point</figcaption></figure>
-      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_boxing_3pt.mp4" data-label="Shadow boxing from the pelvis and hands"></div><figcaption>3-point</figcaption></figure>
-      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_dance_5pt.mp4" data-label="Dance from the pelvis, hands, and feet"></div><figcaption>5-point</figcaption></figure>
-      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_getup_3pt.mp4" data-label="Fall and get up from the pelvis and hands"></div><figcaption>3-point</figcaption></figure>
-      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_flip360_1pt.mp4" data-label="Flip (360°) from the pelvis alone"></div><figcaption>1-point</figcaption></figure>
-      <figure class="car-item"><div class="vslot" style="--ar: 4/5" data-src="static/videos/sparse_reel_onelegjump_5pt.mp4" data-label="One-leg jumps from the pelvis, hands, and feet"></div><figcaption>5-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 8/9" data-src="static/videos/sparse/reel/sparse_reel_jogspin_1pt.mp4" data-label="Jog with a spin from the pelvis alone"></div><figcaption>1-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 8/9" data-src="static/videos/sparse/reel/sparse_reel_boxing_3pt.mp4" data-label="Shadow boxing from the pelvis and hands"></div><figcaption>3-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 8/9" data-src="static/videos/sparse/reel/sparse_reel_dance_5pt.mp4" data-label="Dance from the pelvis, hands, and feet"></div><figcaption>5-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 8/9" data-src="static/videos/sparse/reel/sparse_reel_getup_3pt.mp4" data-label="Fall and get up from the pelvis and hands"></div><figcaption>3-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 8/9" data-src="static/videos/sparse/reel/sparse_reel_flip360_1pt.mp4" data-label="Flip (360°) from the pelvis alone"></div><figcaption>1-point</figcaption></figure>
+      <figure class="car-item"><div class="vslot" style="--ar: 8/9" data-src="static/videos/sparse/reel/sparse_reel_onelegjump_5pt.mp4" data-label="One-leg jumps from the pelvis, hands, and feet"></div><figcaption>5-point</figcaption></figure>
     </div>
     <button class="car-btn next" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
   </div>
@@ -453,33 +486,33 @@ main.js skips both while they are absent.
 
   <div class="grid compare zoomable">
     <div>
-      <div class="vslot" data-sync="sparse" data-method="ours" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_ours.mp4" data-label="Ours, burpee, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="ours" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_ours.mp4" data-label="Ours, burpee, 5-point"></div>
       <div class="cmp-label c-ours">DynaFlow+ (ours)</div>
       <div class="cmp-stats" data-method="ours"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="ardy_open" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_ardy_open.mp4" data-label="ARDY+SONIC (open), burpee, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="ardy_open" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_ardy_open.mp4" data-label="ARDY+SONIC (open), burpee, 5-point"></div>
       <div class="cmp-label c-open">ARDY+SONIC (open-loop)</div>
       <div class="cmp-stats" data-method="ardy_open"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="ardy_closed" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_ardy_closed.mp4" data-label="ARDY+SONIC (closed), burpee, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="ardy_closed" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_ardy_closed.mp4" data-label="ARDY+SONIC (closed), burpee, 5-point"></div>
       <div class="cmp-label c-closed">ARDY+SONIC (closed-loop)</div>
       <div class="cmp-stats" data-method="ardy_closed"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="maskedmimic" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_maskedmimic.mp4" data-label="MaskedMimic (DAgger), burpee, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="maskedmimic" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_maskedmimic.mp4" data-label="MaskedMimic (DAgger), burpee, 5-point"></div>
       <div class="cmp-label c-mm">MaskedMimic (DAgger)</div>
       <div class="cmp-stats" data-method="maskedmimic"></div>
     </div>
     <!-- ScaleBFM columns, hidden for now: uncomment either block to show it; the grid widens itself
     <div>
-      <div class="vslot" data-sync="sparse" data-method="scalebfm" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_scalebfm.mp4" data-label="ScaleBFM-global, burpee, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="scalebfm" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_scalebfm.mp4" data-label="ScaleBFM-global, burpee, 5-point"></div>
       <div class="cmp-label c-sbfm">ScaleBFM-global</div>
       <div class="cmp-stats" data-method="scalebfm"></div>
     </div>
     <div>
-      <div class="vslot" data-sync="sparse" data-method="scalebfm_local" style="--ar: 3/4" data-src="static/videos/sparse_burpee_5pt_scalebfm_local.mp4" data-label="ScaleBFM-local, burpee, 5-point"></div>
+      <div class="vslot" data-sync="sparse" data-method="scalebfm_local" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_scalebfm_local.mp4" data-label="ScaleBFM-local, burpee, 5-point"></div>
       <div class="cmp-label c-sbfml">ScaleBFM-local</div>
       <div class="cmp-stats" data-method="scalebfm_local"></div>
     </div>
@@ -541,12 +574,12 @@ Restore by removing this comment wrapper.
     A PICO VR system streams the operator's head, pelvis, hand, and foot poses as 6-point targets to a Unitree G1.
     The policy runs at 50&nbsp;Hz with no real-world fine-tuning.
   </p>
-  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/real_teleop.mp4" data-label="Real-world VR teleoperation (main clip)"></div>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/real_world/real_teleop.mp4" data-label="Real-world VR teleoperation (main clip)"></div>
   <div class="grid g4 zoomable" style="margin-top: 14px">
-    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_walk.mp4" data-label="Walking"></div>
-    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_squat.mp4" data-label="Squatting"></div>
-    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_lunge.mp4" data-label="Lunging"></div>
-    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_wave.mp4" data-label="Waving"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_world/real_walk.mp4" data-label="Walking"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_world/real_squat.mp4" data-label="Squatting"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_world/real_lunge.mp4" data-label="Lunging"></div>
+    <div class="vslot" style="--ar: 9/16" data-src="static/videos/real_world/real_wave.mp4" data-label="Waving"></div>
   </div>
 </section>
 
@@ -558,9 +591,9 @@ Restore by removing this comment wrapper.
     same objective yields a policy that traverses complex terrain without any motion reference.
   </p>
   <div class="grid g3 zoomable">
-    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain_01.mp4" data-label="Terrain traversal #1"></div>
-    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain_02.mp4" data-label="Terrain traversal #2"></div>
-    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain_03.mp4" data-label="Terrain traversal #3"></div>
+    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain/terrain_01.mp4" data-label="Terrain traversal #1"></div>
+    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain/terrain_02.mp4" data-label="Terrain traversal #2"></div>
+    <div class="vslot" style="--ar: 4/3" data-src="static/videos/terrain/terrain_03.mp4" data-label="Terrain traversal #3"></div>
   </div>
 </section>
 -->
