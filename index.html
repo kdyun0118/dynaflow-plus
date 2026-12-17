@@ -564,6 +564,34 @@ main.js skips both while they are absent.
   </div>
 </section>
 
+<!-- ============================== RESULTS: FLEXIBLE CONDITIONING (draft) ==============================
+Draft section. Drop videos into static/videos/conditioning/ with the file names below; until then each slot
+shows a placeholder with its label. Text is a first draft, edit freely. -->
+<section class="container" id="conditioning">
+  <h2>Flexible Conditioning</h2>
+  <p>
+    Sparse specifications enter the policy only through the condition <i>c</i>, so the same interface accepts
+    conditions beyond keypoints. Swapping in a different condition and training with the same objective gives a
+    policy driven by that modality, with no planner or extra training stage.
+  </p>
+
+  <h3>Terrain</h3>
+  <p>
+    Replacing the keypoint condition with egocentric depth and training on terrain-paired parkour motions from
+    PARC yields a policy that traverses complex terrain without a motion reference, generating whole-body motions
+    adapted to the terrain ahead.
+  </p>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/conditioning/parkour_vault_climb_dots.mp4" data-label="Vaulting and climbing over boxes; dots show the terrain the policy observes"></div>
+
+  <h3>Language</h3>
+  <p>
+    With a text instruction as the condition, the policy generates the described motion directly in physics.
+    Changing the instruction mid-rollout chains behaviors in one continuous motion: squat, walk, jog, then raise
+    both hands.
+  </p>
+  <div class="vslot zoomable" style="--ar: 16/9" data-src="static/videos/conditioning/lang_chain_squat_walk_jog_triumph.mp4" data-label="Squat, walk, jog, then raise both hands, following a chain of text instructions"></div>
+</section>
+
 <!-- ============================== REAL WORLD + TERRAIN (hidden for now) ==============================
 Restore by removing this comment wrapper.
 
