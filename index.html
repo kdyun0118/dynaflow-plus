@@ -43,11 +43,17 @@
 <!-- ============================== NAV ============================== -->
 <nav class="nav" aria-label="Page sections">
   <a class="nav-brand" href="#top">DynaFlow</a>
-  <div class="nav-links" id="nav-links">
+  <!-- a small copy of the main slider with the inputs of each mode, as in the paper's Control Interface; it follows the scroll -->
+  <div class="nav-flow">
     <a href="#unconditional">Generation</a>
-    <a class="nav-sub" href="#sparse">Sparse control</a>
     <span class="nav-line" aria-hidden="true"><i></i></span>
     <a href="#tracking">Tracking</a>
+    <span class="nav-c" aria-hidden="true"><em>c</em><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <a class="nav-sub" href="#unconditional">Generation</a>
+    <a class="nav-sub" href="#sparse">Sparse control</a>
+    <a class="nav-sub" href="#tracking">Tracking</a>
     <a href="#conditioning">Conditioning</a>
     <a href="#method">Method</a>
     <a href="#citation">Citation</a>

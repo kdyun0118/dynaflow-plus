@@ -89,11 +89,19 @@ h3 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 
 .nav-links a { color: var(--muted); font-size: .87rem; font-weight: 500; padding: 8px 10px; border-radius: 10px; white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); }
 .nav-links a.is-active { color: var(--teal); }
-/* Generation and Tracking are the two ends of a small copy of the main slider; its dot follows the section in view */
-.nav-line { position: relative; align-self: center; flex: none; width: 64px; height: 3px; margin: 0 5px; border-radius: 3px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); opacity: .4; transition: opacity .4s; }
-.nav-line i { position: absolute; top: 50%; left: 100%; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 2px #fff; transition: left .6s cubic-bezier(.4, 0, .2, 1); }
+/* a small copy of the main slider; the handle and the squares of the condition c follow the section in view (data-at) */
+.nav-flow { display: flex; align-items: center; gap: 13px; margin-right: 14px; }
+.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; transition: color .3s; }
+.nav-flow a:hover, .nav:is([data-at="unconditional"], [data-at="sparse"]) .nav-flow a[href="#unconditional"], .nav[data-at="tracking"] .nav-flow a[href="#tracking"] { color: var(--teal); }
+.nav-line { position: relative; width: 112px; height: 5px; margin: 0 4px; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); }
+.nav-line i { position: absolute; top: 50%; left: 100%; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle, #14967f 2.8px, #fff 3.6px 5px, #2a7f78 5.8px); transition: left .6s cubic-bezier(.4, 0, .2, 1); }
 .nav:is(:not([data-at]), [data-at="top"], [data-at="unconditional"], [data-at="sparse"]) .nav-line i { left: 0; }
-.nav:is([data-at="unconditional"], [data-at="sparse"], [data-at="tracking"]) .nav-line { opacity: 1; }
+.nav-c { display: flex; align-items: center; gap: 3px; padding-left: 13px; border-left: 1px solid #dfe5e3; }
+.nav-c em { margin-right: 4px; font: italic 1.08rem/1 KaTeX_Math, "Latin Modern Math", Georgia, serif; color: var(--ink); }
+.nav-c i { width: 9px; height: 9px; border-radius: 2.5px; border: 1px solid #aaa2c6; background: #a99fcb; transition: background .4s; }
+.nav:is(:not([data-at]), [data-at="top"], [data-at="unconditional"]) .nav-c i, .nav[data-at="sparse"] .nav-c i:nth-of-type(even) { background: #f3f1f8; }
+.nav-line, .nav-c { opacity: .4; transition: opacity .4s; }
+.nav:is([data-at="unconditional"], [data-at="sparse"], [data-at="tracking"]) :is(.nav-line, .nav-c) { opacity: 1; }
 .nav-cta { background: var(--teal); color: #fff; font-size: .9rem; font-weight: 600; border-radius: 12px; padding: 8px 18px; margin-left: 6px; }
 .nav-cta:hover { background: var(--teal-dark); }
 .nav-menu { display: none; border: 0; background: var(--fill); border-radius: 12px; font-size: .9rem; font-weight: 550; padding: 8px 14px; }
@@ -424,17 +432,22 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 .lightbox-close { position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 1.1rem; display: grid; place-items: center; }
 
 /* ------------------------------ Responsive ------------------------------ */
-@media (min-width: 1021px) {                             /* sparse keypoints are generation too: one word for both in the bar */
-  .nav-sub { display: none; }
-  .nav[data-at="sparse"] a[href="#unconditional"] { color: var(--teal); }
-}
+@media (min-width: 1021px) { .nav-sub { display: none; } }
 @media (max-width: 1020px) {
-  .nav-line { display: none; }
   .nav-menu { display: block; }
   .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 12px 40px rgba(20, 50, 46, .18); }
   .nav.is-open .nav-links { display: flex; }
   .nav-links a { font-size: 1.02rem; padding: 11px 14px; }
 }
+@media (max-width: 760px) {                              /* the slider takes the place of the name and Paper while the results pass */
+  .nav-menu { order: 1; margin-left: 6px; }
+  .nav-flow { position: absolute; left: 18px; right: 102px; gap: 9px; margin: 0; visibility: hidden; opacity: 0; }
+  .nav-flow a { font-size: .8rem; } .nav-line { flex: 1; width: auto; } .nav-c { gap: 2px; padding-left: 9px; } .nav-c i { width: 7px; height: 7px; }
+  .nav-flow, .nav-brand, .nav-cta { transition: opacity .3s, visibility .3s; }
+  .nav:is([data-at="unconditional"], [data-at="sparse"], [data-at="tracking"]) .nav-flow { visibility: visible; opacity: 1; }
+  .nav:is([data-at="unconditional"], [data-at="sparse"], [data-at="tracking"]) :is(.nav-brand, .nav-cta) { visibility: hidden; opacity: 0; }
+}
+@media (max-width: 374px) { .nav-c { display: none; } }
 @media (max-width: 860px) {
   .flow-panel, .split { grid-template-columns: 1fr; }
   .kp-panel { grid-template-columns: 1fr; }
