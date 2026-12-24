@@ -119,12 +119,16 @@
   slider.addEventListener("input", function () {
     if (still) { s = t; draw(); } else if (!raf) { last = performance.now(); run(); }
   });
-  new IntersectionObserver(function (o) {                // the opening sweep waits until most of the robots are on screen
+  new IntersectionObserver(function (o) {
     const e = o[o.length - 1];
-    visible = e.isIntersecting; seen = seen || e.intersectionRatio >= 0.85;
+    visible = e.isIntersecting;
     if (!raf) last = performance.now();
     run();
-  }, { threshold: [0, 0.85] }).observe(cv);
+  }, { threshold: 0 }).observe(cv);
+  new IntersectionObserver(function (o) {                // the opening sweep waits until the slider itself is on screen
+    if (seen || !o[o.length - 1].isIntersecting) return;
+    seen = true; last = performance.now(); run();
+  }, { threshold: 1 }).observe(slider);
   function fit() {                                       // five poses on a wide screen, the last four on a phone
     const wide = cv.clientWidth > 700;
     keys.forEach(function (k, i) { k.off = !wide && i === 0; k.x = i - (wide ? 2 : 2.5); });
