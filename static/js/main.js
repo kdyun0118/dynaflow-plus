@@ -235,7 +235,23 @@
   ["change", "pointercancel"].forEach(function (n) { tSlider.addEventListener(n, settle); });   // the handle is let go
   $$(".mf-end").forEach(function (b) { b.addEventListener("click", function () { goTo(b.dataset.mode); }); });
   const byHash = function (h) { if (h === "#unconditional") goTo("gen"); if (h === "#tracking") goTo("trk"); };
-  $$('a[href="#tracking"], a[href="#unconditional"]').forEach(function (a) { a.addEventListener("click", function () { byHash(a.hash); }); });
+  // Links inside the page scroll without leaving "#section" in the address: with it, a reload would jump back there.
+  $$('a[href^="#"]').forEach(function (a) {
+    const to = a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+    if (!to) return;
+    a.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // opened in another tab
+      e.preventDefault();
+      byHash(a.hash);
+      to.scrollIntoView();
+      if (!to.hasAttribute("tabindex")) to.tabIndex = -1;  // the keyboard goes on from there
+      to.focus({ preventScroll: true });
+    });
+  });
+  // An address that came with "#section" opens there once, then drops it for the same reason.
+  if (location.hash) window.addEventListener("load", function () {
+    setTimeout(function () { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { /* file or sandbox */ } }, 1500);
+  });
   window.addEventListener("hashchange", function () { byHash(location.hash); });
 
   /* ======================================================================
@@ -655,5 +671,34 @@
         setTimeout(function () { $("span", copyBtn).textContent = "Copy"; }, 1500);
       }).catch(function () {});
     });
+  }
+
+  /* ======================================================================
+     Reload and back: stay at the same place. The browser's own way looks for an element it remembered,
+     finds another one while the galleries are still being built, and lands in a different section.
+     ====================================================================== */
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+    const KEY = "place:" + location.pathname;
+    const parts = $$("header[id], section[id]").filter(function (s) { return s.offsetHeight; });
+    const topOf = function (e) { return e.getBoundingClientRect().top + scrollY; };
+    addEventListener("pagehide", function () {
+      const at = parts.filter(function (s) { return !s.inert && topOf(s) <= scrollY + 1; }).pop();
+      try { sessionStorage.setItem(KEY, JSON.stringify(at ? [at.id, Math.round(scrollY - topOf(at))] : null)); } catch (e) { /* storage is off */ }
+    });
+    const visit = performance.getEntriesByType("navigation")[0];
+    let place = null;
+    try { place = visit && visit.type !== "navigate" && JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* storage is off */ }
+    const at = place && document.getElementById(place[0]);
+    if (at) {
+      let moved = false;
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) {
+        addEventListener(n, function () { moved = true; }, { once: true, passive: true });
+      });
+      const back = function () { if (!moved) scrollTo({ top: topOf(at) + place[1], behavior: "instant" }); };
+      back();
+      addEventListener("load", back);                    // equations and fonts may still change heights
+      if (document.fonts) document.fonts.ready.then(back);
+    }
   }
 })();

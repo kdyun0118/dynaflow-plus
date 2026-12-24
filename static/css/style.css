@@ -33,6 +33,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+[tabindex="-1"]:focus { outline: none; }
 body {
   margin: 0;
   font-family: "Inter", system-ui, sans-serif;
