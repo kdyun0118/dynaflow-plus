@@ -398,23 +398,40 @@
   }
 
   /* ======================================================================
-     Approaches: the others appear first, then ours sweeps in, once. Without this script, or with
-     reduced motion, everything is simply there.
+     Approaches: the scroll position draws the schematic, down brings it in and up takes it back.
+     Without this script, or with reduced motion, everything is simply there.
      ====================================================================== */
   const ap = $("#ap");
-  if (ap && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let oursAt = 0;   // ours waits until the others have had their moment
-    const seen = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        const c = e.target, now = performance.now();
-        seen.unobserve(c);
-        if (c.classList.contains("ours")) setTimeout(function () { c.classList.add("in"); }, Math.max(0, oursAt - now));
-        else { c.classList.add("in"); oursAt = now + 750; }
+  if (ap && !still) {
+    const cards = $$(".ap-card", ap).map(function (c) { return { el: c, ours: c.classList.contains("ours"), p: -1 }; });
+    let vh = innerHeight, vw = innerWidth, raf = 0;
+    const aim = function (c) {                           // 0 to 1 while the card's top moves from line a up to line b
+      const top = c.y - scrollY;
+      const b = c.ours ? Math.max(vh * 0.2, vh - c.h - 40) : vh * 0.68, a = Math.max(b + 180, vh * (c.ours ? 0.9 : 0.96));
+      return Math.max(0, Math.min(1, (a - top) / (a - b)));
+    };
+    const step = function () {                           // eases after the scroll, so a flick does not jump
+      raf = 0;
+      let more = false;
+      cards.forEach(function (c) {
+        const to = aim(c), from = c.p;
+        c.p = from < 0 || Math.abs(to - from) < 0.002 ? to : from + (to - from) * 0.22;
+        if (c.p !== from) c.el.style.setProperty("--p", c.p.toFixed(4));
+        more = more || c.p !== to;
       });
-    }, { threshold: 0.4 });
-    ap.classList.add("anim");
-    $$(".ap-card", ap).forEach(function (c) { seen.observe(c); });
+      if (more) wake();
+    };
+    const wake = function () { if (!raf) raf = requestAnimationFrame(step); };
+    const measure = function () {                        // layout position, which the cards' own movement does not change
+      if (innerWidth !== vw || Math.abs(innerHeight - vh) > 120) { vw = innerWidth; vh = innerHeight; }   // not for a phone's address bar
+      const base = ap.getBoundingClientRect().top + scrollY - ap.offsetTop;
+      cards.forEach(function (c) { c.y = base + c.el.offsetTop; c.h = c.el.offsetHeight; });
+      wake();
+    };
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", measure);
+    new ResizeObserver(measure).observe(document.body);  // content above may change height
+    measure();
   }
 
   /* ======================================================================
