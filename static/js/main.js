@@ -390,6 +390,26 @@
   }
 
   /* ======================================================================
+     Approaches: the others appear first, then ours sweeps in, once. Without this script, or with
+     reduced motion, everything is simply there.
+     ====================================================================== */
+  const ap = $("#ap");
+  if (ap && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let oursAt = 0;   // ours waits until the others have had their moment
+    const seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        const c = e.target, now = performance.now();
+        seen.unobserve(c);
+        if (c.classList.contains("ours")) setTimeout(function () { c.classList.add("in"); }, Math.max(0, oursAt - now));
+        else { c.classList.add("in"); oursAt = now + 750; }
+      });
+    }, { threshold: 0.4 });
+    ap.classList.add("anim");
+    $$(".ap-card", ap).forEach(function (c) { seen.observe(c); });
+  }
+
+  /* ======================================================================
      Tabs with panels
      ====================================================================== */
   ["#cond-tabs"].forEach(function (id) {

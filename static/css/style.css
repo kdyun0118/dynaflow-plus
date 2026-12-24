@@ -270,28 +270,29 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .kp-video .legend { justify-content: flex-start; }
 
 /* ------------------------------ Approaches ------------------------------ */
-/* shapes and colours of the overview figure: green state, red action, grey network, blue dynamics */
-.ap { margin: 0; }
-.ap-grid { display: grid; grid-template-columns: 1fr 1fr 188px; gap: 10px; }
-.ap-card { display: flex; flex-direction: column; padding: 18px 8px; border: 1px solid #dfe5e3; border-radius: 16px; background: #fff; }
-.ap-card.ours { border: 2px solid #247e77; padding: 17px 7px; }
-.ap-card h3 { margin: 0 0 14px; text-align: center; font-size: 1.12rem; } .ap-card.ours h3 { color: #247e77; }
-.ap-draw { flex: 1; display: grid; place-items: center; }
-.ap-draw svg { display: block; width: 100%; height: auto; }
-.ap-card ul { list-style: none; margin: 16px auto 0; padding: 0; min-height: 4.7em; font-size: .92rem; line-height: 1.55; }
-.ap-card li { position: relative; padding-left: 1.15em; }
-.ap-card li::before { position: absolute; left: 0; font-weight: 700; }
-.ap-card .pro::before { content: "+"; color: #247e77; } .ap-card .con::before { content: "\2212"; color: #a42e34; }
-.ap svg text { font-family: Arial, Helvetica, sans-serif; font-weight: 700; text-anchor: middle; fill: #231f20; }
-.ap-l { font-size: 18px; } .ap-t { font-size: 14px; } .ap svg .ap-t.dyn { fill: #3271b8; }
-.ap-s { fill: #e1eeea; stroke: #247e77; stroke-width: 2.2; } .ap-a:is(circle) { fill: #e7c0c4; stroke: #a42e34; stroke-width: 2.2; }
-.noisy { stroke-dasharray: 5.5 3.6; }
-.ap-net { fill: #ecedf1; } .ap-dyn { fill: #fff; stroke: #3271b8; stroke-width: 2.2; }
-path.ap-a { fill: none; stroke: #8c8c8c; stroke-width: 2; } path.ap-a.hand { stroke-dasharray: 2.5 3.5; }
-.ap-sep { stroke: #b9b9b9; stroke-width: 2.2; stroke-dasharray: 9 6; }
-.ap-g { fill: none; stroke: #b3a6cc; stroke-width: 2; } .ap-gb { fill: #ded6ea; }
-.ap svg .ap-gt { font-size: 12px; font-weight: 400; fill: #4d4263; }
-.ap figcaption { margin: 18px auto 0; max-width: 760px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+/* one colour per family: --p panel, --b band, --d lines and text; state is an open circle, action a filled one */
+.ap { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 28px; }
+.ap-card.plan { --p: #fcefd9; --b: #f4d7a4; --d: #85550d; }
+.ap-card.act { --p: #eee7f8; --b: #d8c8ee; --d: #5d3f91; }
+.ap-card.ours { --p: #c9e9e0; --b: #7fc8b6; --d: #0d594f; grid-column: 1 / -1; }
+.ap-card h3 { margin: 0 0 12px; text-align: center; font-size: 1.25rem; color: var(--d); }
+.ap-card.ours h3 { font-size: 1.5rem; }
+.ap svg { display: block; width: 100%; height: auto; } .ap svg.v { display: none; }
+.ap-sweep { background: var(--p); border-radius: 22px; }
+.ap svg text { text-anchor: middle; font-weight: 680; fill: var(--d); } .ap-t { font-size: 17px; letter-spacing: -.01em; }
+.ap svg .ap-st, .ap svg .ap-at { font-size: 23px; } .ap svg .ap-at { fill: #fff; }
+.ap-panel { fill: var(--p); } .ap-band { fill: var(--b); }
+.ap-s { fill: #fff; stroke: var(--d); stroke-width: 2.6; } .ap-a { fill: var(--d); stroke: var(--d); stroke-width: 2.6; }
+.ap-line { fill: none; stroke: var(--d); stroke-width: 2.6; } .ap-line.dot { stroke-dasharray: 3 5; } .ap-tip { fill: var(--d); }
+.ap figcaption { grid-column: 1 / -1; margin: 0 auto; max-width: 680px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
+/* entrance, only while the script has set .anim: the others rise, then ours sweeps in from the left and fills step by step */
+.ap .ap-card { transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1); }
+.ap .ap-sweep { clip-path: inset(0 0 0 0 round 22px); transition: clip-path .85s cubic-bezier(.65, 0, .15, 1); }
+.ap .st, .ap .ours h3 { transition: opacity .4s, transform .55s cubic-bezier(.2, .8, .2, 1); } .ap .st { transition-delay: calc(.3s + var(--i) * .13s); }
+.ap.anim .ap-card:not(.in):not(.ours) { opacity: 0; transform: translateY(26px); }
+.ap.anim .ours:not(.in) .ap-sweep { clip-path: inset(0 100% 0 0 round 22px); }
+.ap.anim .ours:not(.in) h3 { opacity: 0; transform: translateX(-30px); }
+.ap.anim .ours:not(.in) .st { opacity: 0; transform: translateX(-30px); }
 
 /* ------------------------------ Method ------------------------------ */
 .m-panel { display: none; }
@@ -420,7 +421,6 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   .nav-links a { font-size: 1.02rem; padding: 11px 14px; }
 }
 @media (max-width: 860px) {
-  .ap-grid { grid-template-columns: 1fr; } .ap-card ul { min-height: 0; }
   .flow-panel, .split { grid-template-columns: 1fr; }
   .kp-panel { grid-template-columns: 1fr; }
   .kp-figure { max-width: 200px; }
@@ -429,6 +429,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   .flowtime-caption { min-height: 0; }
 }
 @media (max-width: 600px) {
+  .ap { grid-template-columns: 1fr; gap: 28px; } .ap svg.v { display: block; } .ap svg.h { display: none; }
   body { font-size: 16px; }
   .br-wide { display: none; }
   .wrap { width: calc(100% - 32px); }
