@@ -272,23 +272,22 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .kp-video .legend { justify-content: flex-start; }
 
 /* ------------------------------ Approaches ------------------------------ */
-/* one colour per family: --f panel, --b band, --d lines and text; state is an open circle, action a filled one */
+/* one colour per family: --f panel and state, --b action, --d edges and titles; state is a pale circle, action a tinted one */
 /* letter height is 0.36 of the circle, as in the paper figure */
 /* the two others side by side, ours below them; one scale for all three (0.8, phone 0.88) */
 .ap { margin: 0; display: grid; grid-template-columns: 272px 272px; justify-content: center; gap: 22px 40px; }
-.ap-card.plan { --f: #fcefd9; --b: #f4d7a4; --d: #85550d; }
-.ap-card.act { --f: #eee7f8; --b: #d8c8ee; --d: #5d3f91; }
-.ap-card.ours { --f: #c9e9e0; --b: #7fc8b6; --d: #0d594f; grid-column: 1 / -1; }
+.ap-card.plan { --f: #fef8ee; --b: #f4d7a4; --d: #85550d; }
+.ap-card.act { --f: #f7f4fc; --b: #d8c8ee; --d: #5d3f91; }
+.ap-card.ours { --f: #eaf6f2; --b: #7fc8b6; --d: #0d594f; grid-column: 1 / -1; }
 .ap-card h3 { margin: 0 0 8px; text-align: center; font-size: 1.08rem; line-height: 24px; color: var(--d); }
 .ap-card.ours h3 { font-size: 1.2rem; }
 .ap svg { display: block; width: 100%; height: auto; }
 .ap-sweep { max-width: 189px; margin: 0 auto; background: var(--f); border-radius: 16px; overflow: hidden; }
-.ap svg text { text-anchor: middle; font-weight: 680; fill: var(--d); } .ap-t { font-size: 18.5px; letter-spacing: -.015em; }
-.ap svg .ap-st, .ap svg .ap-at { font-size: 36px; } .ap svg .ap-at { fill: #fff; }
-.ap-panel { fill: var(--f); } .ap-band { fill: var(--b); }
-.ap-s { fill: #fff; stroke: var(--d); stroke-width: 2.6; } .ap-a { fill: var(--d); stroke: var(--d); stroke-width: 2.6; }
-.ap-line { fill: none; stroke: var(--d); stroke-width: 2.6; } .ap-line.dot { stroke-dasharray: 3 5; } .ap-tip { fill: var(--d); }
-.ap-edge { stroke: var(--d); stroke-width: 2.6; }
+.ap svg text { text-anchor: middle; font-weight: 680; fill: var(--ink); } .ap-t { font-size: 18.5px; letter-spacing: -.015em; }
+.ap svg .ap-st, .ap svg .ap-at { font-size: 36px; }
+.ap-panel { fill: var(--f); } .ap-band { fill: #fff; stroke: var(--d); stroke-width: 3; }
+.ap-s, .ap-a { fill: var(--f); stroke: var(--d); stroke-width: 3.2; } .ap-a { fill: var(--b); }
+.ap-line { fill: none; stroke: #9aa3a1; stroke-width: 5; } .ap-line.dot { stroke-width: 3.4; stroke-dasharray: 3 5; } .ap-tip { fill: #9aa3a1; }
 .ap figcaption { grid-column: 1 / -1; margin: 0 auto; max-width: 680px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
 /* follows the scroll: the script sets --p from 0 (not yet reached) to 1 (in place) on each card, forwards and back.
    Without it --p is 1. Each card fades in as a whole, in place, with a very small rise. */
