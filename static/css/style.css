@@ -133,8 +133,8 @@ h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-heig
 /* ------------------------------ Hero ------------------------------ */
 .hero { text-align: center; padding: 84px 20px 84px; }
 .hero h1 {
-  display: inline-block; font-size: clamp(3.2rem, 8vw, 4.8rem); font-weight: 750; letter-spacing: -.05em; line-height: 1.12;
-  padding: 0 .06em; background: linear-gradient(90deg, #62c2ab, #3a9c8a 45%, #1f5f66);
+  align-self: center; font-size: clamp(3.2rem, 8vw, 4.8rem); font-weight: 750; letter-spacing: -.05em; line-height: 1.12;
+  padding: 0 .06em; background: linear-gradient(90deg, #6ccab3, #4fae98 40%, #1f5f66);   /* the colours of the main slider; its pale end is a step darker, to read as text */
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .subtitle { font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.35; margin: 8px auto 0; color: var(--ink); }
