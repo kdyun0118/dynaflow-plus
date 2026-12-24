@@ -547,8 +547,13 @@
       });
       box.style.setProperty("--n", rows.length);
       note.textContent = names[st.metric] + (st.metric ? ", lower is better." : ", higher is better.") + (track
-        ? " Striped bars: the dataset was not in that method's training data." + (st.metric === 2 ? " Some trackers do not observe their world-frame root position, as marked." : "")
+        ? (st.metric === 2 ? " Some trackers do not observe their world-frame root position, as marked." : "")
         : " 10% subset of BONES-SEED." + (noRel ? " MPKPE is pelvis-relative, so it is undefined here." : ""));
+      if (track && v.some(function (c) { return !c.seen; })) {
+        const k = el("span", "unseen-key", "Unseen");
+        k.title = "The dataset was not in that method's training data.";
+        note.prepend(k);
+      }
     }
     pick(g, function (b) { st.group = Number(b.dataset.v); show(); });
     const markM = pick(m, function (b) { st.metric = Number(b.dataset.v); show(); });
