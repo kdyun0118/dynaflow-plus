@@ -142,7 +142,8 @@ h3 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 
   .mf-cap { font-size: clamp(11.5px, (100vw - 230px) / 11.2, 1.15rem); }   /* fills the room between the two words */
 }
 .hero .fine { margin-top: 14px; }
-.tldr { width: min(876px, 100% - 40px); margin: 0 auto; font-size: 1.08rem; }
+.tldr { max-width: 760px; margin: 26px auto 0; font-size: 1.02rem; line-height: 1.6; text-align: center; text-wrap: balance; }
+.tldr + .mainfig { margin-top: -16px; }                  /* the drawing has its own empty strip on top */
 .tldr strong { color: var(--ink); }
 
 .authors, .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: .2em 1.1em; }
@@ -169,9 +170,10 @@ sup { font-size: .66em; line-height: 0; }
 [data-tooltip]:hover::after { opacity: 1; }
 
 /* ------------------------------ Stats and abstract ------------------------------ */
-.abstract { margin-top: 44px; }
-.abstract h2 { margin-bottom: 14px; }
+.abstract { max-width: 760px; margin: 0 auto; }
+.abstract h2 { margin-bottom: 16px; text-align: center; }
 .abstract p { font-size: 1.08rem; line-height: 1.68; margin: 0; }
+@media (min-width: 700px) { .abstract p { text-align: justify; hyphens: auto; hyphenate-limit-chars: 9 4 4; } } /* both edges even; ragged on a phone */
 
 /* ------------------------------ Controls ------------------------------ */
 .bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 20px; }
