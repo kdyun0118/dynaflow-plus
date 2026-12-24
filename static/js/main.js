@@ -390,7 +390,7 @@
   }
 
   /* ======================================================================
-     Tabs with panels, and on/off switches inside them
+     Tabs with panels
      ====================================================================== */
   ["#method-tabs", "#cond-tabs"].forEach(function (id) {
     pick($(id), function (b) {
@@ -412,57 +412,6 @@
     });
   }
   const trackRows = readTable($('[data-chart="tracking"]'));
-
-  $$(".ablate").forEach(function (box) {
-    const ours = trackRows.find(function (r) { return r.ours; });
-    const abl = trackRows.find(function (r) { return r.name.indexOf(box.dataset.ablate) >= 0; });
-    const names = ["Success ↑", "MPJPE ↓", "G-MPJPE ↓"], units = ["%", " mm", " mm"];
-    names.forEach(function (n, k) {
-      const max = k ? Math.max(ours.cells[k].v, abl.cells[k].v) : 100;
-      const m = el("div", "metric");
-      m.append(el("span", null, n), el("b"), el("div", "track"));
-      m.lastChild.append(el("i"));
-      box.append(m);
-      m._set = function (on) {
-        const c = (on ? ours : abl).cells[k];
-        m.children[1].textContent = c.s + units[k];
-        m.lastChild.firstChild.style.width = (c.v / max) * 100 + "%";
-      };
-    });
-    box.append(el("p", "fine left", "BONES-SEED, from the ablation rows of the tracking table."));
-    box._set = function (on) {
-      box.classList.toggle("off", !on);
-      $$(".metric", box).forEach(function (m) { m._set(on); });
-    };
-    box._set(true);
-  });
-  $$("[data-switch]").forEach(function (g) {
-    const panel = $(g.dataset.switch);
-    pick(g, function (b) {
-      const on = b.dataset.state === "on";
-      panel.classList.toggle("is-off", !on);
-      const a = $(".ablate", panel);
-      if (a) a._set(on);
-    });
-  });
-
-  const maskGrid = $("#mask-grid");
-  if (maskGrid) {
-    const names = ["Pelvis", "Head", "Left hand", "Right hand", "Left foot", "Right foot"];
-    maskGrid.innerHTML = names.map(function (n) { return '<button type="button" aria-pressed="true"><b>1</b><span>' + n + "</span></button>"; }).join("");
-    const cells = $$("button", maskGrid);
-    const note = el("p", "m-note");
-    maskGrid.after(note);
-    const set = function (c, on) { c.setAttribute("aria-pressed", on); c.firstChild.textContent = on ? 1 : 0; };
-    const say = function () {
-      const on = names.filter(function (_, i) { return cells[i].getAttribute("aria-pressed") === "true"; });
-      note.textContent = on.length ? "The policy sees targets for " + on.length + " of 6 sites: " + on.join(", ").toLowerCase() + "." : "No target at all: the policy generates unconditionally.";
-    };
-    cells.forEach(function (c) { c.addEventListener("click", function () { set(c, c.getAttribute("aria-pressed") !== "true"); say(); }); });
-    $("#mask-draw").addEventListener("click", function () { cells.forEach(function (c) { set(c, Math.random() < 0.5); }); say(); });
-    [1, 3].forEach(function (i) { set(cells[i], false); });
-    say();
-  }
 
   /* ======================================================================
      Clip carousels
