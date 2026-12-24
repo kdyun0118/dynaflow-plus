@@ -181,7 +181,7 @@ h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-heig
 }
 .hero .fine { margin-top: 14px; }
 .tldr { max-width: 760px; margin: 20px auto 0; font-size: 1.02rem; line-height: 1.6; text-align: center; text-wrap: balance; }
-.claim { margin: 44px auto 0; max-width: 1100px; } .hero .claim h2 { margin-inline: 0; } .claim p { margin: 8px auto 0; font-weight: 550; color: var(--teal); }
+.claim { margin: 44px auto 0; max-width: 1100px; } .hero .claim h2 { margin-inline: 0; }
 .claim + .mainfig { margin-top: -34px; }                 /* the drawing has its own empty strip on top */
 .tldr strong { color: var(--ink); }
 
