@@ -431,31 +431,27 @@
 
   /* ======================================================================
      Approaches: the drawings appear by themselves when they are reached, and go back once they are left upwards.
-     On a wide screen the two others are seen alone for a moment; then they move left and DynaFlow comes in at their right.
+     On a wide screen the two others are seen alone first; once they reach the middle they move left and DynaFlow comes in at their right.
      The movement itself is in the style sheet. Without this script, or with reduced motion, everything is simply there.
      ====================================================================== */
   const ap = $("#ap");
   if (ap && !still) {
-    const sec = ap.closest("section"), draw = $(".ap-draw", ap), PAUSE = 450;   // ms
+    const sec = ap.closest("section"), draw = $(".ap-draw", ap);
     const row = matchMedia("(min-width: 900px)");
-    const cards = $$(".ap-card", ap).map(function (c) { return { el: c, y: 0, on: null }; });
-    let apY = 0, rowH = 0, raf = 0, fresh = true, joined = false, timer = 0;
-    const join = function (on) {
-      clearTimeout(timer); timer = 0;
-      joined = on; ap.style.setProperty("--m", on ? 1 : 0);
-    };
+    const cards = $$(".ap-card", ap).map(function (c) { return { el: c, y: 0, on: null, late: c.classList.contains("ours") }; });
+    let apY = 0, rowH = 0, raf = 0, fresh = true, joined = false;
+    const join = function (on) { joined = on; ap.style.setProperty("--m", on ? 1 : 0); };
     const look = function () {
       raf = 0;
       const vh = innerHeight, top = sec.getBoundingClientRect().top;
       // comes in at one line and leaves at a lower one, so resting near a line does not play it again and again
       cards.forEach(function (c) {
-        const on = top + c.y < vh * (c.on ? 0.98 : 0.84);
+        const on = top + c.y < vh * (c.on ? 0.98 : c.late && !row.matches ? 0.7 : 0.84);
         if (on !== c.on) { c.on = on; c.el.style.setProperty("--p", on ? 1 : 0); }
       });
-      const y = top + apY, line = Math.max(vh * 0.3, Math.min(vh * 0.5, vh - rowH - 16));   // all of the row is in view
+      const y = top + apY, line = Math.max(90, (vh - rowH) / 2);   // the row has come to the middle of the window
       if (fresh) join(y < line);
-      else if (joined || timer) { if (y > vh * 0.8) join(false); else if (!joined && y + rowH < 0) join(true); }
-      else if (y < line) timer = setTimeout(join, PAUSE, true);
+      else if (joined ? y > vh * 0.8 : y < line) join(!joined);
     };
     const wake = function () { if (!raf) raf = requestAnimationFrame(look); };
     const from = function (e) {                          // position in the section, which the movement does not change
