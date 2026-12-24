@@ -201,13 +201,15 @@
   // The section at 45% of the window's height, read from the layout after every scroll or change of size. It does not
   // count sections coming and going, so a turn right at a border cannot leave the menu on the wrong one.
   const spied = $$("section[id], header[id]");
-  const language = $("#c-lang");                         // the second half of flexible conditioning, after terrain
+  const conds = $$("#conditional .cond");                // keypoints, terrain, language
   let spyRaf = 0;
   function spy() {
     spyRaf = 0;
-    nav.dataset.cond = language.getBoundingClientRect().top <= innerHeight * 0.45 ? "language" : "terrain";
-    let at = spied[0];
-    spied.forEach(function (s) { if (s.offsetHeight && s.getBoundingClientRect().top <= innerHeight * 0.45) at = s; });
+    const line = innerHeight * 0.45;
+    let at = spied[0], cond = conds[0];
+    conds.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cond = s; });
+    if (nav.dataset.cond !== cond.id) nav.dataset.cond = cond.id;
+    spied.forEach(function (s) { if (s.offsetHeight && s.getBoundingClientRect().top <= line) at = s; });
     if (nav.dataset.at === at.id) return;
     nav.dataset.at = at.id;
     links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + at.id); });

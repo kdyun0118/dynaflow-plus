@@ -60,9 +60,8 @@
   </div>
   <div class="nav-links" id="nav-links">
     <a href="#tracking">Tracking</a>
-    <a href="#unconditional">Generation</a>
-    <a href="#sparse">Sparse control</a>
-    <a href="#conditioning">Conditioning</a>
+    <a href="#unconditional">Unconditional generation</a>
+    <a href="#conditional">Conditional generation</a>
     <a href="#method">Method</a>
     <a href="#citation">Citation</a>
   </div>
@@ -196,7 +195,7 @@
 <section class="band" id="unconditional">
   <div class="wrap">
     <div class="head">
-      <h2>Unconditional Motion Generation</h2>
+      <h2>Unconditional Generation</h2>
       <p>Every rollout starts from the same pose and differs only in its random seed, drawn in its own color.</p>
     </div>
     <div class="vslot stage zoomable" id="uncond" style="--ar: 16/9" data-src="static/videos/unconditional/uncond_overlay.mp4" data-label="Unconditional rollouts from the same pose, one color per seed"></div>
@@ -226,21 +225,30 @@
   </div>
 </section>
 
-<!-- Generation, some keypoints -->
-<section class="band soft" id="sparse">
+<!-- Generation from a condition: keypoints, terrain, language -->
+<section class="band soft" id="conditional">
   <div class="wrap">
     <div class="head">
-      <h2>Sparse Keypoint-Conditioned Generation</h2>
+      <h2>Conditional Generation</h2>
+      <p>
+        Specifications enter the policy only through the condition <i>c</i>, so the same interface accepts sparse
+        keypoints, terrain, or language. Swapping in a different condition and training with the same objective gives a
+        policy driven by that modality, with no planner or extra training stage.
+      </p>
+    </div>
+    <div class="cond" id="sparse">
+    <div class="head sub">
+      <h3>Sparse Keypoints</h3>
       <p>Whole-body motion from partial specifications.</p>
     </div>
     <div class="carousel">
-      <div class="car-track zoomable" id="reel-list" tabindex="0" aria-label="Sparse control clips"></div>
+      <div class="car-track zoomable" id="reel-list" tabindex="0" aria-label="Sparse keypoint clips"></div>
       <button class="car-btn prev" type="button" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
       <button class="car-btn next" type="button" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
     </div>
 
     <div class="head sub">
-      <h3>Comparison with multi-stage baselines</h3>
+      <h4>Comparison with multi-stage baselines</h4>
       <p>
         Sparse targets leave most of the body unspecified. Hierarchical pipelines resolve the missing degrees of freedom
         in a kinematic planner that never sees the robot, and distilled students inherit covariate shift from their
@@ -310,7 +318,7 @@
 
     <div class="card chart-card" data-chart="sparse">
       <div class="chart-head">
-        <h3>Quantitative comparison</h3>
+        <h4>Quantitative comparison</h4>
         <div class="bar left">
           <div class="seg-pill" data-key="group" aria-label="Keypoints given">
             <button class="seg-btn is-active" type="button" data-v="0">5-point</button>
@@ -352,7 +360,7 @@
     <div class="card split">
       <figure class="figure"><img src="static/images/error_decomposition_teal.svg" width="165" height="125" alt="Error decomposition of ARDY+SONIC" loading="lazy" /></figure>
       <div>
-        <h3>Where the error comes from</h3>
+        <h4>Where the error comes from</h4>
         <p>
           We split the 5-point error of ARDY+SONIC into <b>planning</b> (target vs. plan), <b>execution</b>
           (plan vs. robot), and <b>final</b> (target vs. robot). Open-loop, the plan matches the targets but the tracker
@@ -362,20 +370,6 @@
         </p>
       </div>
     </div>
-  </div>
-</section>
-</div>
-
-<!-- ============================== RESULTS: FLEXIBLE CONDITIONING ============================== -->
-<section class="band" id="conditioning">
-  <div class="wrap">
-    <div class="head">
-      <h2>Flexible Conditioning</h2>
-      <p>
-        Sparse specifications enter the policy only through the condition <i>c</i>, so the same interface accepts
-        conditions beyond keypoints. Swapping in a different condition and training with the same objective gives a
-        policy driven by that modality, with no planner or extra training stage.
-      </p>
     </div>
     <div class="cond" id="c-terrain">
       <div class="head sub">
@@ -401,6 +395,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <!-- ============================== ABSTRACT ============================== -->
 <section class="band" id="abstract">
