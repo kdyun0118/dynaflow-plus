@@ -103,10 +103,10 @@
     raf = 0;
     const passed = Math.min(0.25, (now - last) / 1000 || 0), dt = Math.min(0.05, passed);
     last = now;
-    if (auto) {                                          // once: 1 s at 0, then 5 s up to 1, unless the slider is touched
+    if (auto) {                                          // once: 1 s at 0, then 3.8 s up to 1, unless the slider is touched
       clock += passed;
-      t = smooth((clock - 1) / 5);
-      auto = clock < 6;
+      t = smooth((clock - 1) / 3.8);
+      auto = clock < 4.8;
       label();
     }
     const from = s;
