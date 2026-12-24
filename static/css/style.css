@@ -271,13 +271,14 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 
 /* ------------------------------ Approaches ------------------------------ */
 /* one colour per family: --f panel, --b band, --d lines and text; state is an open circle, action a filled one */
-.ap { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 28px; }
+/* the two others stand one above the other, ours beside them at the same height */
+.ap { margin: 0; display: grid; grid-template-columns: 272px 261px; justify-content: center; gap: 20px 46px; }
 .ap-card.plan { --f: #fcefd9; --b: #f4d7a4; --d: #85550d; }
 .ap-card.act { --f: #eee7f8; --b: #d8c8ee; --d: #5d3f91; }
-.ap-card.ours { --f: #c9e9e0; --b: #7fc8b6; --d: #0d594f; grid-column: 1 / -1; }
-.ap-card h3 { margin: 0 0 12px; text-align: center; font-size: 1.25rem; color: var(--d); }
-.ap-card.ours h3 { font-size: 1.5rem; }
-.ap svg { display: block; width: 100%; height: auto; } .ap svg.v { display: none; }
+.ap-card.ours { --f: #c9e9e0; --b: #7fc8b6; --d: #0d594f; grid-area: 1 / 2 / 3 / 3; }
+.ap-card h3 { margin: 0 0 8px; text-align: center; font-size: 1.08rem; line-height: 24px; color: var(--d); }
+.ap-card.ours h3 { font-size: 1.3rem; }
+.ap svg { display: block; width: 100%; height: auto; }
 .ap-sweep { background: var(--f); border-radius: 16px; overflow: hidden; }
 .ap svg text { text-anchor: middle; font-weight: 680; fill: var(--d); } .ap-t { font-size: 18.5px; letter-spacing: -.015em; }
 .ap svg .ap-st, .ap svg .ap-at { font-size: 27px; } .ap svg .ap-at { fill: #fff; }
@@ -303,7 +304,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .m-fig { overflow-x: auto; margin: 0 0 40px; }
 .m-fig img { display: block; width: 100%; height: auto; }
 .m-fig.inner { max-width: 660px; margin: 26px auto 8px; overflow: visible; }
-.m-parts { display: grid; gap: 40px; }
+.m-parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 760px; margin: 0 auto; } /* text, equations and drawings share one centre line */
 .m-note { margin: 0; max-width: 780px; }
 .equation { overflow-x: auto; }
 #m-value .equation { font-size: min(1em, 3.35vw); }     /* the whole objective fits a phone */
@@ -434,7 +435,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   .flowtime-caption { min-height: 0; }
 }
 @media (max-width: 600px) {
-  .ap { grid-template-columns: 1fr; gap: 28px; } .ap svg.v { display: block; } .ap svg.h { display: none; } .ap-sweep { max-width: 262px; margin: 0 auto; }
+  .ap { grid-template-columns: min(300px, 100%); gap: 22px; } .ap-card.ours { grid-area: auto; } .ap-sweep { max-width: 226px; margin: 0 auto; }
   body { font-size: 16px; }
   .br-wide { display: none; }
   .wrap { width: calc(100% - 32px); }
