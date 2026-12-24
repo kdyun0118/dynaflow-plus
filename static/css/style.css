@@ -326,7 +326,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .ap-card.ours p { margin: 26px auto 24px; max-width: 700px; text-align: center; text-wrap: pretty; }
 .ap-card.ours p a { text-decoration: underline; text-underline-offset: 3px; }
 .ap svg { display: block; width: 100%; height: auto; }
-.ap-sweep { max-width: 205px; margin: 0 auto; background: var(--f); border-radius: 16px; overflow: hidden; }
+.ap-sweep { max-width: 168px; margin: 0 auto; background: var(--f); border-radius: 16px; overflow: hidden; }
 .ap svg text { text-anchor: middle; font-weight: 680; fill: var(--ink); } .ap-t { font-size: 18.5px; letter-spacing: -.015em; }
 .ap svg .ap-st, .ap svg .ap-at { font-size: 36px; }
 .ap-panel { fill: var(--f); } .ap-band { fill: #fff; stroke: var(--d); stroke-width: 3; }
@@ -343,16 +343,16 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   #approaches { overflow-x: clip; }
   #approaches > .wrap { position: sticky; top: var(--rest, auto); }
   #approaches::after { content: ""; display: block; height: var(--stay, 0); }   /* how far it is scrolled while the section rests */
-  .ap { --m: 1; --k: .8px; --move: transform 1.2s cubic-bezier(.5, 0, .2, 1); grid-template-columns: calc(340 * var(--k)) calc(340 * var(--k)) calc(256 * var(--k)); gap: 20px 40px; }
-  .ap-card.plan, .ap-card.act { align-self: start; transition: opacity .6s, var(--move); transform: translate(calc((1 - var(--m)) * (128 * var(--k) + 20px)), calc(var(--m) * (80 * var(--k) + 24px) + (1 - var(--p)) * 12px)); }
+  .ap { --m: 1; --k: .8px; --move: transform 1.2s cubic-bezier(.5, 0, .2, 1); grid-template-columns: calc(340 * var(--k)) calc(340 * var(--k)) calc(210 * var(--k)); gap: 20px 40px; }
+  .ap-card.plan, .ap-card.act { align-self: start; transition: opacity .6s, var(--move); transform: translate(calc((1 - var(--m)) * (105 * var(--k) + 20px)), calc(var(--m) * (80 * var(--k) + 24px) + (1 - var(--p)) * 12px)); }
   .ap-card.ours { display: contents; }
   .ap-draw { grid-area: 1 / 3; opacity: var(--m); transform: translateX(calc((1 - var(--m)) * 150px)); transition: opacity .72s .32s ease-in-out, var(--move); }
-  .ap-sweep { max-width: none; }
+  .ap-sweep { max-width: none; } .ap-draw h3 { margin-inline: -24px; }
   .ap figcaption { grid-row: 2; transform: translateY(calc((var(--m) - 1) * (160 * var(--k) + 24px))); transition: var(--move); }   /* stays below the drawings */
   .ap-card.ours p { grid-area: 3 / 1 / auto / -1; margin: 0 auto; opacity: var(--m); transform: translateY(calc((1 - var(--m)) * 12px)); transition: opacity .72s .48s ease-in-out, var(--move); }
 }
 @media (min-width: 900px) and (max-height: 750px) {      /* a low window: a little smaller, so that all of it is in view at rest */
-  .ap { --k: .63px; row-gap: 12px; } .ap-draw h3 { margin-inline: -20px; }
+  .ap { --k: .63px; row-gap: 12px; }
   #approaches .head { margin-bottom: 18px; }
 }
 .ap.is-still * { transition: none !important; }
@@ -517,7 +517,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   .flowtime-caption { min-height: 0; }
 }
 @media (max-width: 600px) {
-  .ap { grid-template-columns: min(300px, 100%); gap: 22px; } .ap-sweep { max-width: 225px; }
+  .ap { grid-template-columns: min(300px, 100%); gap: 22px; } .ap-sweep { max-width: 185px; }
   body { font-size: 16px; }
   .br-wide { display: none; }
   .wrap { width: calc(100% - 32px); }
