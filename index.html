@@ -54,8 +54,8 @@
     <div class="nav-c">
       <em aria-hidden="true">c</em>
       <a class="c-kp" href="#sparse" aria-label="Keypoints"><i></i><i></i><i></i><i></i><i></i><span>Keypoints</span></a>
-      <a class="c-lang" href="#conditioning" data-tab="c-lang"><span>Language</span></a>
-      <a class="c-terrain" href="#conditioning" data-tab="c-terrain"><span>Terrain</span></a>
+      <a class="c-terrain" href="#c-terrain"><span>Terrain</span></a>
+      <a class="c-lang" href="#c-lang"><span>Language</span></a>
     </div>
   </div>
   <div class="nav-links" id="nav-links">
@@ -377,25 +377,27 @@
         policy driven by that modality, with no planner or extra training stage.
       </p>
     </div>
-    <div class="seg-pill center" id="cond-tabs" role="tablist" aria-label="Condition">
-      <button class="seg-btn is-active" type="button" role="tab" data-panel="c-lang">Language</button>
-      <button class="seg-btn" type="button" role="tab" data-panel="c-terrain">Terrain</button>
-    </div>
-    <div class="m-panel is-active" id="c-lang" role="tabpanel">
-      <div class="vslot stage zoomable" id="lang" style="--ar: 16/9" data-src="static/videos/conditioning/lang_chain_squat_walk_jog_triumph.mp4" data-label="Squat, walk, jog, then raise both hands, following a chain of text instructions"></div>
-      <p class="cond-text">
-        With a text instruction as the condition, the policy generates the described motion directly in physics.
-        Changing the instruction mid-rollout chains behaviors in one continuous motion: squat, walk, jog, then raise
-        both hands.
-      </p>
-    </div>
-    <div class="m-panel" id="c-terrain" role="tabpanel">
+    <div class="cond" id="c-terrain">
+      <div class="head sub">
+        <h3>Terrain</h3>
+        <p>
+          Replacing the keypoint condition with egocentric depth and training on terrain-paired parkour motions from
+          PARC yields a policy that traverses complex terrain without a motion reference, generating whole-body motions
+          adapted to the terrain ahead. The dots show the terrain the policy observes.
+        </p>
+      </div>
       <div class="vslot stage zoomable" id="terrain-clip" style="--ar: 16/9" data-src="static/videos/conditioning/parkour_vault_climb_dots.mp4" data-label="Vaulting and climbing over boxes; dots show the terrain the policy observes"></div>
-      <p class="cond-text">
-        Replacing the keypoint condition with egocentric depth and training on terrain-paired parkour motions from
-        PARC yields a policy that traverses complex terrain without a motion reference, generating whole-body motions
-        adapted to the terrain ahead. The dots show the terrain the policy observes.
-      </p>
+    </div>
+    <div class="cond" id="c-lang">
+      <div class="head sub">
+        <h3>Language</h3>
+        <p>
+          With a text instruction as the condition, the policy generates the described motion directly in physics.
+          Changing the instruction mid-rollout chains behaviors in one continuous motion: squat, walk, jog, then raise
+          both hands.
+        </p>
+      </div>
+      <div class="vslot stage zoomable" id="lang" style="--ar: 16/9" data-src="static/videos/conditioning/lang_chain_squat_walk_jog_triumph.mp4" data-label="Squat, walk, jog, then raise both hands, following a chain of text instructions"></div>
     </div>
   </div>
 </section>
@@ -578,7 +580,7 @@ Restore by removing this comment wrapper and adding its link to the navigation.
       <div class="ap-card act"><h3>Action Generation</h3><svg viewBox="0 0 340 210" role="img" aria-label="A diffusion policy generates actions from the state. Co-diffusion generates states and actions together."><rect class="ap-panel" x="0" y="0" width="163" height="210" rx="14"/><rect class="ap-panel" x="177" y="0" width="163" height="210" rx="14"/><rect class="ap-band" x="9" y="78" width="145" height="54" rx="12"/><text class="ap-t" x="81.5" y="100.5">Diffusion</text><text class="ap-t" x="81.5" y="122.5">Policy</text><circle class="ap-s" cx="44" cy="35" r="27"/><text class="ap-st" x="44" y="44.8">s</text><circle class="ap-a" cx="119" cy="35" r="27"/><text class="ap-at" x="119" y="44.8">a</text><path class="ap-tip" d="M35.5 64.1h17l-8.5 11.8z"/><path class="ap-tip" d="M110.5 64.1h17l-8.5 11.8z"/><circle class="ap-a" cx="81.5" cy="175" r="27"/><text class="ap-at" x="81.5" y="184.8">a</text><path class="ap-tip" d="M73 134.1h17l-8.5 11.8z"/><rect class="ap-band" x="186" y="78" width="145" height="54" rx="12"/><text class="ap-t" x="258.5" y="111.5">Co-Diffusion</text><circle class="ap-s" cx="221" cy="35" r="27"/><text class="ap-st" x="221" y="44.8">s</text><circle class="ap-a" cx="296" cy="35" r="27"/><text class="ap-at" x="296" y="44.8">a</text><path class="ap-tip" d="M212.5 64.1h17l-8.5 11.8z"/><path class="ap-tip" d="M287.5 64.1h17l-8.5 11.8z"/><circle class="ap-s" cx="221" cy="175" r="27"/><text class="ap-st" x="221" y="184.8">s</text><circle class="ap-a" cx="296" cy="175" r="27"/><text class="ap-at" x="296" y="184.8">a</text><path class="ap-tip" d="M212.5 134.1h17l-8.5 11.8z"/><path class="ap-tip" d="M287.5 134.1h17l-8.5 11.8z"/></svg></div>
       <div class="ap-card ours">
       <p>
-        <a href="https://sowoolee.github.io/dynaflow/">Dynamics-Embedded Flow Matching</a> generates motion through actions:
+        Dynamics-Embedded Flow Matching (<a href="https://sowoolee.github.io/dynaflow/">DynaFlow</a>) generates motion through actions:
         it predicts actions and rolls them out through differentiable physics inside the generative model.
       </p>
       <h3>DynaFlow</h3><div class="ap-sweep"><svg viewBox="0 0 236 350" role="img" aria-label="DynaFlow predicts actions from the state and rolls them out through differentiable physics into the next states."><circle class="ap-s" cx="118.0" cy="35" r="27"/><text class="ap-st" x="118.0" y="44.8">s</text><path class="ap-tip" d="M109.5 64.1h17l-8.5 11.8z"/><rect class="ap-band" x="9" y="78" width="218" height="54" rx="12"/><text class="ap-t" x="118" y="111.5">Action Chunking Policy</text><path class="ap-tip" d="M109.5 134.1h17l-8.5 11.8z"/><circle class="ap-a" cx="118.0" cy="175" r="27"/><text class="ap-at" x="118.0" y="184.8">a</text><path class="ap-tip" d="M109.5 204.1h17l-8.5 11.8z"/><rect class="ap-band" x="9" y="218" width="218" height="54" rx="12"/><text class="ap-t" x="118" y="251.5">Differentiable Physics</text><path class="ap-tip" d="M109.5 274.1h17l-8.5 11.8z"/><circle class="ap-s" cx="118.0" cy="315" r="27"/><text class="ap-st" x="118.0" y="324.8">s</text></svg></div></div>

@@ -90,16 +90,26 @@ h3 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 
 .nav-links a:hover { color: var(--ink); }
 .nav-links a.is-active { color: var(--teal); }
 /* a small copy of the main slider in the middle of the bar, there only while the results pass (data-at is the section in view) */
-.nav-flow { position: absolute; inset: 0; width: fit-content; margin: auto; display: flex; align-items: center; justify-content: center; gap: 13px; visibility: hidden; opacity: 0; }
-.nav-flow, .nav-links, .nav-brand, .nav-cta { transition: opacity .3s, visibility .3s; }
-.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-flow { visibility: visible; opacity: 1; }
+.nav-flow { position: absolute; inset: 0; width: fit-content; margin: auto; display: flex; align-items: center; justify-content: center; gap: 13px; visibility: hidden; transition: visibility .55s; }
+.nav-brand, .nav-cta { transition: opacity .25s .15s, visibility .25s .15s; }
+.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-flow { visibility: visible; }
+.nav.is-still, .nav.is-still *, .nav.is-still *::before { transition: none !important; }
+/* in and out are one state each, so it may turn round half-way: Tracking glides between its places in the menu and at
+   the line (--dx), the line grows out of the handle, the rest fades */
+.nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-flow .nav-t a { opacity: 0; transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .2s; }
+.nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-flow .nav-t a[href="#tracking"] { transform: translateX(var(--dx, 0px)); transition-delay: 0s, .38s; }
+.nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-flow .nav-t a[href="#unconditional"] { transform: translateX(24px); transition-delay: 0s; }
+.nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-line::before { transform: scaleX(0); transition: transform .15s; } .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-line i { transform: scale(0); transition: transform .15s, left 0s .15s; }
+.nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-c { opacity: 0; transform: translateX(-12px); transition: opacity .12s, transform .5s; }
 .nav-t { display: flex; align-items: center; gap: 13px; max-width: 290px; transition: opacity .4s, max-width .5s; }
-.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; white-space: nowrap; transition: color .3s; }
+.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; white-space: nowrap; transition: color .3s, opacity .15s, transform .55s cubic-bezier(.4, 0, .2, 1); }
+.nav-t a[href="#unconditional"] { transition-delay: 0s, .3s, 0s; }
 .nav-t a:hover, .nav:is([data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-t a[href="#unconditional"], .nav[data-at="tracking"] .nav-t a[href="#tracking"] { color: var(--teal); }
-.nav-line { position: relative; flex: none; width: 84px; height: 5px; margin: 0 4px; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); }
-.nav-line i { position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle, #14967f 2.8px, #fff 3.6px 5px, #2a7f78 5.8px); transition: left .6s cubic-bezier(.4, 0, .2, 1); }
+.nav-line { position: relative; flex: none; width: 84px; height: 5px; margin: 0 4px; }
+.nav-line::before { content: ""; position: absolute; inset: 0; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); transform-origin: 100% 50%; transition: transform .4s .36s cubic-bezier(.2, .6, .3, 1); }
+.nav-line i { position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle, #14967f 2.8px, #fff 3.6px 5px, #2a7f78 5.8px); transition: left .6s cubic-bezier(.4, 0, .2, 1), transform .25s .34s; }
 .nav:is(:not([data-at]), [data-at="top"], [data-at="tracking"]) .nav-line i { left: 100%; }
-.nav-c { display: flex; align-items: center; padding-left: 13px; border-left: 1px solid #dfe5e3; }
+.nav-c { display: flex; align-items: center; padding-left: 13px; border-left: 1px solid #dfe5e3; transition: opacity .3s .22s, transform .5s; }
 .nav-c em { margin-right: 7px; font: italic 1.08rem/1 KaTeX_Math, "Latin Modern Math", Georgia, serif; color: var(--ink); transition: color .4s, transform .4s; }
 .nav-c a { display: flex; align-items: center; gap: 3px; padding: 5px 0; border-radius: 999px; transition: color .3s, background .3s, padding .5s; }
 .nav-c i { flex: none; width: 9px; height: 9px; border-radius: 2.5px; border: 1px solid #aaa2c6; background: #f3f1f8; transition: background .4s; }
@@ -113,7 +123,7 @@ h3 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 
 .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c span { max-width: 76px; visibility: visible; opacity: 1; }
 .nav:is([data-at="sparse"], [data-at="conditioning"]) .c-kp span { margin-left: 4px; }
 .nav-c a:hover { color: #574a86; }
-.nav[data-at="sparse"] .c-kp, .nav[data-at="conditioning"]:not([data-cond="c-terrain"]) .c-lang, .nav[data-at="conditioning"][data-cond="c-terrain"] .c-terrain { color: #574a86; background: #ece8f6; }
+.nav[data-at="sparse"] .c-kp, .nav[data-at="conditioning"][data-cond="terrain"] .c-terrain, .nav[data-at="conditioning"][data-cond="language"] .c-lang { color: #574a86; background: #ece8f6; }
 .nav[data-at="conditioning"] .c-kp i { opacity: .5; }
 .nav-cta { background: var(--teal); color: #fff; font-size: .9rem; font-weight: 600; border-radius: 12px; padding: 8px 18px; margin-left: 6px; }
 .nav-cta:hover { background: var(--teal-dark); }
@@ -428,8 +438,8 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 .split p { margin: 0; }
 
 /* ------------------------------ Conditioning ------------------------------ */
-#cond-tabs { margin-bottom: 24px; }
-.cond-text { max-width: 720px; margin: 28px auto 0; text-align: center; }
+.head + .cond .head.sub { margin-top: 44px; }
+
 
 /* ------------------------------ Citation, footer, lightbox ------------------------------ */
 .bibtex { position: relative; }
@@ -445,7 +455,11 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 .lightbox-close { position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 1.1rem; display: grid; place-items: center; }
 
 /* ------------------------------ Responsive ------------------------------ */
-@media (min-width: 1021px) { .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-links { visibility: hidden; opacity: 0; } }
+@media (min-width: 1021px) {
+  .nav-links { transition: visibility .2s; } .nav-links a { transition: opacity .25s .25s; } .nav-links a[href="#tracking"] { transition: opacity .2s .38s; }
+  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-links { visibility: hidden; }
+  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-links a { opacity: 0; transition: opacity .2s; } .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-links a[href="#tracking"] { transition: opacity .1s; }
+}
 @media (max-width: 1020px) {
   .nav-menu { display: block; }
   .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 12px 40px rgba(20, 50, 46, .18); }
@@ -455,12 +469,14 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 @media (max-width: 760px) {                              /* no room beside the slider: the name and Paper step back for it */
   .nav-menu { order: 1; margin-left: 6px; }
   .nav-flow { left: 18px; right: 102px; width: auto; margin: 0; gap: 9px; }
-  .nav-flow a { font-size: .8rem; } .nav-t { gap: 9px; flex: 0 1 auto; min-width: 0; } .nav-t a, .nav-c { flex: none; } .nav-line { flex: 0 1 84px; } .nav-c { padding-left: 9px; } .nav-c i { width: 7px; height: 7px; } .nav-c a { gap: 2px; }
-  .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c a { padding: 5px 6px; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c i { display: none; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .c-kp span { margin: 0; }
-  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) :is(.nav-brand, .nav-cta) { visibility: hidden; opacity: 0; }
+  .nav-flow a { font-size: .8rem; } .nav-t { gap: 9px; flex: 0 1 auto; min-width: 0; } .nav-t a, .nav-c { flex: none; } .nav-line { flex: 0 1 84px; } .nav-c { padding-left: 9px; } .nav-c i { width: 7px; height: 7px; transition: background .4s, width .3s, margin .3s; } .nav-c a { gap: 2px; }
+  .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c a { padding: 5px 6px; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c i { width: 0; margin-right: -2px; border-width: 0; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .c-kp span { margin: 0; }
+  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) :is(.nav-brand, .nav-cta) { visibility: hidden; opacity: 0; transition: opacity .15s, visibility .15s; }
 }
 @media (max-width: 1020px) {                             /* the condition alone; the slider comes back above it */
   .nav-t { overflow: hidden; }
+  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-t a { transition-delay: 0s, .15s, 0s; }
+  .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"])) .nav-flow .nav-t a { transition: opacity .12s; transition-delay: 0s !important; }
   .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-flow { gap: 0; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-t { max-width: 0; opacity: 0; visibility: hidden; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c { border: 0; padding: 0; }
 }
 @media (max-width: 374px) { .nav:not(:is([data-at="sparse"], [data-at="conditioning"])) .nav-c { display: none; } .nav[data-at="sparse"] .nav-c a:not(.c-kp), .nav[data-at="conditioning"] .c-kp { display: none; } }

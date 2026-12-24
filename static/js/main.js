@@ -198,14 +198,40 @@
   function setMenu(open) { nav.classList.toggle("is-open", open); menu.setAttribute("aria-expanded", open); }
   menu.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
   links.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-  const spy = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      nav.dataset.at = e.target.id;
-      links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + e.target.id); });
-    });
-  }, { rootMargin: "-40% 0px -55% 0px" });
-  $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
+  // The section at 45% of the window's height, read from the layout after every scroll or change of size. It does not
+  // count sections coming and going, so a turn right at a border cannot leave the menu on the wrong one.
+  const spied = $$("section[id], header[id]");
+  const language = $("#c-lang");                         // the second half of flexible conditioning, after terrain
+  let spyRaf = 0;
+  function spy() {
+    spyRaf = 0;
+    nav.dataset.cond = language.getBoundingClientRect().top <= innerHeight * 0.45 ? "language" : "terrain";
+    let at = spied[0];
+    spied.forEach(function (s) { if (s.offsetHeight && s.getBoundingClientRect().top <= innerHeight * 0.45) at = s; });
+    if (nav.dataset.at === at.id) return;
+    nav.dataset.at = at.id;
+    links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + at.id); });
+  }
+  const spySoon = function () { if (!spyRaf) spyRaf = requestAnimationFrame(spy); };
+  addEventListener("scroll", spySoon, { passive: true });
+  new ResizeObserver(spySoon).observe(document.body);
+  // The menu turns into the slider: its word Tracking glides to the end of the line. --dx is how far apart the two are.
+  function measureNav() {
+    const a = $('#nav-links a[href="#tracking"]'), b = $('.nav-t a[href="#tracking"]'), at = nav.dataset.at || "top";
+    nav.classList.add("is-still");
+    nav.dataset.at = "top";
+    nav.style.setProperty("--dx", "0px");
+    const dx = innerWidth > 1020 ? a.getBoundingClientRect().left + 10 - b.getBoundingClientRect().left : 0;
+    nav.style.setProperty("--dx", dx.toFixed(1) + "px");
+    nav.dataset.at = at;
+    void nav.offsetWidth;                                // the state is back before anything may move
+    nav.classList.remove("is-still");
+  }
+  spy();
+  measureNav();
+  if (document.fonts) document.fonts.ready.then(measureNav);
+  let navW = innerWidth;
+  addEventListener("resize", function () { if (innerWidth !== navW) { navW = innerWidth; measureNav(); } spySoon(); });
 
   /* ======================================================================
      Results along the main slider: all of them are on the page, tracking (t0 near 1) first, then generation (t0 = 0).
@@ -218,10 +244,6 @@
       tSlider.value = b.dataset.mode === "gen" ? 0 : tSlider.max;
       tSlider.dispatchEvent(new Event("input"));
     });
-  });
-  $$("#cond-tabs button").forEach(function (b) { b.addEventListener("click", function () { nav.dataset.cond = b.dataset.panel; }); });
-  $$(".nav-c a[data-tab]").forEach(function (a) {
-    a.addEventListener("click", function () { $('#cond-tabs [data-panel="' + a.dataset.tab + '"]').click(); });
   });
   // Links inside the page scroll without leaving "#section" in the address: with it, a reload would jump back there.
   $$('a[href^="#"]').forEach(function (a) {
@@ -436,15 +458,6 @@
     new ResizeObserver(measure).observe(document.body);  // content above may change height
     measure();
   }
-
-  /* ======================================================================
-     Tabs with panels
-     ====================================================================== */
-  ["#cond-tabs"].forEach(function (id) {
-    pick($(id), function (b) {
-      $$("button", b.parentNode).forEach(function (o) { $("#" + o.dataset.panel).classList.toggle("is-active", o === b); });
-    });
-  });
 
   // table rows as { name, ours, ablation, cells: [{ v, seen }] }
   function readTable(card) {
