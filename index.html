@@ -541,6 +541,57 @@ Restore by removing this comment wrapper and adding its link to the navigation.
 </section>
 -->
 
+<!-- ============================== APPROACHES ============================== -->
+<section class="band" id="approaches">
+  <div class="wrap">
+    <div class="head">
+      <h2>Generative Control Approaches</h2>
+      <p>
+        Hierarchical methods generate kinematic motion and follow it with a separate tracker. Unified methods generate
+        actions directly, alone or together with states. DynaFlow+ embeds differentiable dynamics in the generative
+        model, so it learns from state-only demonstrations and outputs the actions that realize the motion.
+      </p>
+    </div>
+    <figure class="ap">
+      <div class="ap-grid">
+      <div class="ap-card">
+        <h3>Hierarchical</h3>
+        <div class="ap-draw"><svg viewBox="0 0 330 210" style="max-width:330px" role="img" aria-label="Hierarchical: a kinematics diffusion model generates states, which are handed over to a separate tracker that outputs actions."><defs><marker id="ap-m" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8c8c8c"/></marker><marker id="ap-mg" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#b3a6cc"/></marker></defs><path class="ap-g" d="M93 189H14V21H90" marker-end="url(#ap-mg)"/><rect class="ap-gb" x="2" y="67" width="24" height="76" rx="7"/><text class="ap-gt" transform="translate(18.5 105) rotate(-90)">Guidance</text><circle class="ap-s noisy" cx="114" cy="21" r="19"/><text class="ap-l" x="114" y="27">s</text><rect class="ap-net" x="42" y="76" width="144" height="58" rx="9"/><text class="ap-t" x="114" y="101">Kinematics</text><text class="ap-t" x="114" y="119">Diffusion</text><circle class="ap-s" cx="114" cy="189" r="19"/><text class="ap-l" x="114" y="195">s</text><path class="ap-a" d="M114 42L114 72" marker-end="url(#ap-m)"/><path class="ap-a" d="M114 136L114 165" marker-end="url(#ap-m)"/><path class="ap-sep" d="M204 4V206"/><circle class="ap-s" cx="274" cy="21" r="19"/><text class="ap-l" x="274" y="27">s</text><rect class="ap-net" x="222" y="76" width="104" height="58" rx="9"/><text class="ap-t" x="274" y="110">Tracking</text><circle class="ap-a" cx="274" cy="189" r="19"/><text class="ap-l" x="274" y="195">a</text><path class="ap-a" d="M274 42L274 72" marker-end="url(#ap-m)"/><path class="ap-a" d="M274 136L274 165" marker-end="url(#ap-m)"/><path class="ap-a hand" d="M136 189C214 189 192 21 250 21" marker-end="url(#ap-m)"/></svg></div>
+        <ul>
+          <li class="pro">Abundant state data</li>
+          <li class="con">Lack of physical consistency</li>
+          <li class="con">Coordination overhead</li>
+        </ul>
+      </div>
+      <div class="ap-card">
+        <h3>Unified</h3>
+        <div class="ap-draw"><svg viewBox="0 0 330 210" style="max-width:330px" role="img" aria-label="Unified: a diffusion policy generates actions from the state, or co-diffusion generates states and actions together."><circle class="ap-s" cx="30" cy="21" r="19"/><text class="ap-l" x="30" y="27">s</text><circle class="ap-a noisy" cx="88" cy="21" r="19"/><text class="ap-l" x="88" y="27">a</text><rect class="ap-net" x="4" y="76" width="126" height="58" rx="9"/><text class="ap-t" x="67" y="101">Diffusion</text><text class="ap-t" x="67" y="119">Policy</text><circle class="ap-a" cx="88" cy="189" r="19"/><text class="ap-l" x="88" y="195">a</text><path class="ap-a" d="M30 42L30 72" marker-end="url(#ap-m)"/><path class="ap-a" d="M88 42L88 72" marker-end="url(#ap-m)"/><path class="ap-a" d="M88 136L88 165" marker-end="url(#ap-m)"/><path class="ap-g" d="M213 189H168V21H210" marker-end="url(#ap-mg)"/><rect class="ap-gb" x="156" y="67" width="24" height="76" rx="7"/><text class="ap-gt" transform="translate(172.5 105) rotate(-90)">Guidance</text><circle class="ap-s noisy" cx="234" cy="21" r="19"/><text class="ap-l" x="234" y="27">s</text><circle class="ap-a noisy" cx="292" cy="21" r="19"/><text class="ap-l" x="292" y="27">a</text><rect class="ap-net" x="198" y="76" width="128" height="58" rx="9"/><text class="ap-t" x="262" y="110">Co-Diffusion</text><circle class="ap-s" cx="234" cy="189" r="19"/><text class="ap-l" x="234" y="195">s</text><circle class="ap-a" cx="292" cy="189" r="19"/><text class="ap-l" x="292" y="195">a</text><path class="ap-a" d="M234 42L234 72" marker-end="url(#ap-m)"/><path class="ap-a" d="M234 136L234 165" marker-end="url(#ap-m)"/><path class="ap-a" d="M292 42L292 72" marker-end="url(#ap-m)"/><path class="ap-a" d="M292 136L292 165" marker-end="url(#ap-m)"/></svg></div>
+        <ul>
+          <li class="pro">Direct executability</li>
+          <li class="con">Action data bottleneck</li>
+          <li class="con">Limited supervision</li>
+        </ul>
+      </div>
+      <div class="ap-card ours">
+        <h3>DynaFlow+</h3>
+        <div class="ap-draw"><svg viewBox="0 0 172 298" style="max-width:172px" role="img" aria-label="DynaFlow+: an action is predicted from the noisy state and rolled out through differentiable dynamics into the state."><circle class="ap-s noisy" cx="86" cy="21" r="19"/><text class="ap-l" x="86" y="27">s</text><path class="ap-a" d="M86 42L86 56" marker-end="url(#ap-m)"/><rect class="ap-net" x="6" y="60" width="160" height="50" rx="9"/><text class="ap-t" x="86" y="90">Action Prediction</text><path class="ap-a" d="M86 112L86 125" marker-end="url(#ap-m)"/><circle class="ap-a" cx="86" cy="149" r="19"/><text class="ap-l" x="86" y="155">a</text><path class="ap-a" d="M86 170L86 183" marker-end="url(#ap-m)"/><rect class="ap-dyn" x="6" y="188" width="160" height="50" rx="9"/><text class="ap-t dyn" x="86" y="209">Differentiable</text><text class="ap-t" x="86" y="227">Dynamics</text><path class="ap-a" d="M86 240L86 253" marker-end="url(#ap-m)"/><circle class="ap-s" cx="86" cy="277" r="19"/><text class="ap-l" x="86" y="283">s</text></svg></div>
+        <ul>
+          <li class="pro">Abundant state data</li>
+          <li class="pro">Direct executability</li>
+        </ul>
+      </div>
+      </div>
+      <figcaption>
+        <b>s</b>: state, <b>a</b>: action. Dashed circles are noisy inputs.<br />
+        Figure concept adapted from Diffuse-CLoC: X. Huang, T. Truong, Y. Zhang, F. Yu, J. P. Sleiman, J. Hodgins,
+        K. Sreenath, and F. Farshidian,
+        <a href="https://arxiv.org/abs/2503.11801" target="_blank" rel="noopener">&ldquo;Diffuse-CLoC: Guided Diffusion for Physics-based Character Look-ahead Control,&rdquo;</a>
+        <i>ACM Transactions on Graphics</i>, 2025.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============================== METHOD ============================== -->
 <section class="band soft" id="method">
   <div class="wrap">
