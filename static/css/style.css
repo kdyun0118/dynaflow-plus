@@ -92,18 +92,20 @@ h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-heig
 /* a small copy of the main slider in the middle of the bar, there only while the results pass (data-at is the section in view) */
 .nav-flow { position: absolute; inset: 0; width: fit-content; margin: auto; display: flex; align-items: center; justify-content: center; gap: 13px; visibility: hidden; transition: visibility .55s; }
 .nav-brand, .nav-cta { transition: opacity .25s .15s, visibility .25s .15s; }
-.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-flow { visibility: visible; }
+.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-flow { visibility: visible; transition: none; }
 .nav.is-still, .nav.is-still *, .nav.is-still *::before { transition: none !important; }
 /* in and out are one state each, so it may turn round half-way: Generation and Tracking glide between their places in
-   the menu and at the line (--gx, --tx), and the line travels with Tracking and fills the gap that opens */
-.nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-flow .nav-t a { opacity: 0; transition: transform .55s cubic-bezier(.4, 0, .2, 1), opacity .12s .46s; }
+   the menu and at the line (--gx, --tx), and the line travels with Tracking and fills the gap that opens. In the menu each word lies on its twin, so they
+   change over at once */
 .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-flow .nav-t a[href="#unconditional"] { transform: translateX(var(--gx, 0px)); }
 .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-flow .nav-t :is(a[href="#tracking"], .nav-line) { transform: translateX(var(--tx, 0px)); }
 .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-line::before { transform: scaleX(0); transition: transform .15s; } .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-line i { transform: scale(0); transition: transform .15s, left 0s .15s; }
 .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-c { opacity: 0; transform: translateX(-12px); transition: opacity .12s, transform .5s; }
 .nav-t { display: flex; align-items: center; gap: 13px; max-width: 290px; transition: opacity .4s, max-width .5s; }
-.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; white-space: nowrap; transition: color .3s, opacity .15s, transform .55s cubic-bezier(.4, 0, .2, 1); }
-.nav-t a:hover, .nav:is([data-at="unconditional"], [data-at="conditional"]) .nav-t a[href="#unconditional"], .nav[data-at="tracking"] .nav-t a[href="#tracking"] { color: var(--teal); }
+.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; white-space: nowrap; transition: color .3s, opacity .3s, transform .55s cubic-bezier(.4, 0, .2, 1); }
+/* one colour for both words; the end the handle is not at is only a little see-through */
+.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-t a { color: var(--teal); }
+.nav[data-at="tracking"] .nav-t a[href="#unconditional"]:not(:hover), .nav:is([data-at="unconditional"], [data-at="conditional"]) .nav-t a[href="#tracking"]:not(:hover) { opacity: .5; }
 .nav-line { position: relative; flex: none; width: 84px; height: 5px; margin: 0 4px; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
 .nav-line::before { content: ""; position: absolute; inset: 0; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); transform-origin: 100% 50%; transition: transform .55s cubic-bezier(.4, 0, .2, 1); }
 .nav-line i { position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle, #14967f 2.8px, #fff 3.6px 5px, #2a7f78 5.8px); transition: left .6s cubic-bezier(.4, 0, .2, 1), transform .25s .15s; }
@@ -116,7 +118,7 @@ h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-heig
 /* the names open up only where a condition is given; the slider steps back there */
 .nav-c span { max-width: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: max-width .5s, opacity .4s, visibility .4s; }
 .nav:not(:is([data-at="conditional"])) .nav-c a { pointer-events: none; }
-.nav:is([data-at="conditional"]) .nav-t { opacity: .4; } .nav:is([data-at="conditional"]) .nav-t:is(:hover, :focus-within) { opacity: 1; }
+.nav:is([data-at="conditional"]) .nav-t { opacity: .65; } .nav:is([data-at="conditional"]) .nav-t:is(:hover, :focus-within) { opacity: 1; }
 .nav:is([data-at="conditional"]) .nav-c em { color: #574a86; transform: scale(1.25); }
 .nav:is([data-at="conditional"]) .nav-c a { padding: 5px 10px; }
 .nav:is([data-at="conditional"]) .nav-c span { max-width: 76px; visibility: visible; opacity: 1; }
@@ -457,9 +459,9 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 
 /* ------------------------------ Responsive ------------------------------ */
 @media (min-width: 1021px) {
-  .nav-links { transition: visibility .2s; } .nav-links a { transition: opacity .25s .25s, color .3s; } .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: opacity .12s .46s; }
+  .nav-links { transition: visibility .2s; } .nav-links a { transition: opacity .25s .25s, color .3s; } .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: opacity 0s .54s, color .3s; }
   .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links { visibility: hidden; }
-  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links a { opacity: 0; transition: opacity .2s; } .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: opacity .1s; }
+  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links a { opacity: 0; transition: opacity .2s; } .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: none; }
 }
 @media (max-width: 1020px) {
   .nav-menu { display: block; }
@@ -477,7 +479,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 @media (max-width: 1020px) {                             /* the condition alone; the slider comes back above it */
   .nav-t { overflow: hidden; }
   .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-t a { transition-delay: 0s, .15s, 0s; }
-  .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-flow .nav-t a { transition: opacity .12s; transition-delay: 0s !important; }
+  .nav:not(:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"])) .nav-flow .nav-t a { opacity: 0; transition: opacity .12s; transition-delay: 0s !important; }
   .nav:is([data-at="conditional"]) .nav-flow { gap: 0; } .nav:is([data-at="conditional"]) .nav-t { max-width: 0; opacity: 0; visibility: hidden; } .nav:is([data-at="conditional"]) .nav-c { border: 0; padding: 0; }
 }
 @media (max-width: 374px) { .nav:not(:is([data-at="conditional"])) .nav-c { display: none; } .nav[data-at="conditional"][data-cond="sparse"] .nav-c a:not(.c-kp), .nav[data-at="conditional"]:not([data-cond="sparse"]) .c-kp { display: none; } }
