@@ -213,19 +213,24 @@
     if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) at = spied[spied.length - 1];   // a short last section on a tall screen
     if (nav.dataset.at === at.id) return;
     nav.dataset.at = at.id;
-    links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + at.id); });
+    const word = at.id === "conditional" ? "#unconditional" : "#" + at.id;                 // both are Generation
+    links.forEach(function (a) { a.classList.toggle("is-active", a.hash === word); });
   }
   const spySoon = function () { if (!spyRaf) spyRaf = requestAnimationFrame(spy); };
   addEventListener("scroll", spySoon, { passive: true });
   new ResizeObserver(spySoon).observe(document.body);
-  // The menu turns into the slider: its word Tracking glides to the end of the line. --dx is how far apart the two are.
+  // The menu turns into the slider while the results pass: its words Generation and Tracking glide to the two ends of
+  // the line. --gx and --tx are how far their places in the menu are.
   function measureNav() {
-    const a = $('#nav-links a[href="#tracking"]'), b = $('.nav-t a[href="#tracking"]'), at = nav.dataset.at || "top";
+    const at = nav.dataset.at || "top";
     nav.classList.add("is-still");
     nav.dataset.at = "top";
-    nav.style.setProperty("--dx", "0px");
-    const dx = innerWidth > 1020 ? a.getBoundingClientRect().left + 10 - b.getBoundingClientRect().left : 0;
-    nav.style.setProperty("--dx", dx.toFixed(1) + "px");
+    [["--gx", "#unconditional"], ["--tx", "#tracking"]].forEach(function (w) {
+      const a = $('#nav-links a[href="' + w[1] + '"]'), b = $('.nav-t a[href="' + w[1] + '"]');
+      nav.style.setProperty(w[0], "0px");
+      const x = innerWidth > 1020 ? a.getBoundingClientRect().left + parseFloat(getComputedStyle(a).paddingLeft) - b.getBoundingClientRect().left : 0;
+      nav.style.setProperty(w[0], x.toFixed(1) + "px");
+    });
     nav.dataset.at = at;
     void nav.offsetWidth;                                // the state is back before anything may move
     nav.classList.remove("is-still");
