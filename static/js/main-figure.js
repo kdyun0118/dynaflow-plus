@@ -124,10 +124,10 @@
     if (!raf) last = performance.now();
     run();
   }, { threshold: [0, 0.6] }).observe(cv);
-  function fit() {                                       // five poses on a wide screen, the middle three on a phone
+  function fit() {                                       // five poses on a wide screen, the last four on a phone
     const wide = cv.clientWidth > 700;
-    keys.forEach(function (k, i) { k.off = !wide && (i === 0 || i === 4); });
-    stage.opt.width = wide ? Math.max(6.4, 2 * cv.clientWidth / cv.clientHeight) : 3.4;
+    keys.forEach(function (k, i) { k.off = !wide && i === 0; k.x = i - (wide ? 2 : 2.5); });
+    stage.opt.width = wide ? Math.max(6.4, 2 * cv.clientWidth / cv.clientHeight) : 4.6;
     stage.resize(); draw();
   }
   new ResizeObserver(fit).observe(cv);
