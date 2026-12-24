@@ -201,8 +201,8 @@
   $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
 
   /* ======================================================================
-     Results under the main figure: tracking only near t = 1, generation everywhere below.
-     It turns to tracking at 0.9 and back at 0.87, so that a handle resting at the limit does not flicker.
+     Results under the main figure: the nearer end of the slider decides.
+     There is a small margin around the middle so that a handle resting there does not flicker.
      Only the visitor switches them; the figure's own opening sweep does not.
      ====================================================================== */
   const panels = { gen: $("#unconditional"), trk: $("#tracking") }, tSlider = $("#mf-t");
@@ -224,7 +224,7 @@
     tSlider.value = mode === "gen" ? 0 : tSlider.max;
     tSlider.dispatchEvent(new Event("input"));
   }
-  tSlider.addEventListener("input", function () { showResults(tSlider.value / tSlider.max >= (panels.gen.inert ? 0.87 : 0.9) ? "trk" : "gen"); });
+  tSlider.addEventListener("input", function () { showResults(tSlider.value / tSlider.max >= (panels.gen.inert ? 0.485 : 0.515) ? "trk" : "gen"); });
   $$(".mf-end").forEach(function (b) { b.addEventListener("click", function () { goTo(b.dataset.mode); }); });
   const byHash = function (h) { if (h === "#unconditional") goTo("gen"); if (h === "#tracking") goTo("trk"); };
   $$('a[href="#tracking"], a[href="#unconditional"]').forEach(function (a) { a.addEventListener("click", function () { byHash(a.hash); }); });
