@@ -404,11 +404,11 @@
   const ap = $("#ap");
   if (ap && !still) {
     const cards = $$(".ap-card", ap).map(function (c) { return { el: c, ours: c.classList.contains("ours"), p: -1 }; });
-    let vh = innerHeight, vw = innerWidth, raf = 0, beside = false;
+    let vh = innerHeight, vw = innerWidth, raf = 0;
     const aim = function (c) {                           // 0 to 1 while the card's top moves from line a up to line b
       const top = c.y - scrollY;
-      const b = c.ours ? Math.max(vh * 0.16, vh - c.h - 40) : vh * (beside ? 0.76 : 0.68);
-      const a = Math.max(b + (c.ours ? 200 : 100), vh * (!c.ours ? 0.96 : beside ? 0.76 : 0.9));
+      const b = c.ours ? Math.max(vh * 0.16, vh - c.h - 40) : vh * 0.68;
+      const a = Math.max(b + (c.ours ? 200 : 100), vh * (c.ours ? 0.9 : 0.96));
       return Math.max(0, Math.min(1, (a - top) / (a - b)));
     };
     const step = function () {                           // eases after the scroll, so a flick does not jump
@@ -426,8 +426,7 @@
     const measure = function () {                        // layout position, which the cards' own movement does not change
       if (innerWidth !== vw || Math.abs(innerHeight - vh) > 120) { vw = innerWidth; vh = innerHeight; }   // not for a phone's address bar
       const base = ap.getBoundingClientRect().top + scrollY - ap.offsetTop;
-      beside = cards[2].el.offsetTop === cards[0].el.offsetTop;
-      cards.forEach(function (c) { c.y = base + cards[beside ? 0 : cards.indexOf(c)].el.offsetTop; c.h = c.el.offsetHeight; });
+      cards.forEach(function (c) { c.y = base + c.el.offsetTop; c.h = c.el.offsetHeight; });
       wake();
     };
     addEventListener("scroll", wake, { passive: true });
