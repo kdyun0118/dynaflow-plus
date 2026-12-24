@@ -437,6 +437,24 @@
   if (ap && !still) {
     const cards = $$(".ap-card", ap).map(function (c) { return { el: c, ours: c.classList.contains("ours"), p: -1 }; });
     let vh = innerHeight, vw = innerWidth, raf = 0;
+    // on a wide screen: the two others move left and DynaFlow comes in at their right, over `hold` px of scrolling from `start`
+    const wide = matchMedia("(min-width: 900px)"), sec = ap.closest("section"), wrap = ap.parentNode;
+    const row = { m: -1, start: 0, hold: 1 };
+    const aimRow = function () {
+      const x = Math.max(0, Math.min(1, ((scrollY - row.start) / row.hold - 0.12) / 0.7));
+      return x * x * (3 - 2 * x);
+    };
+    const measureRow = function () {
+      const H = wrap.offsetHeight, room = vh - H - 12;   // the section stays below the menu if it fits, else its title may go under it
+      const top = Math.round(Math.min(Math.max(84, (vh + 64 - H) / 2), room));
+      const pin = wide.matches && top + $(".head p", sec).offsetTop - $(".head", sec).offsetTop > 72;
+      const y = sec.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(sec).paddingTop);
+      row.hold = Math.round(vh * 0.65);
+      row.start = pin ? y - top : y + ap.offsetTop - wrap.offsetTop - vh * 0.5;   // a low window: no holding, just while passing by
+      sec.style.setProperty("--top", top + "px");
+      sec.style.setProperty("--hold", row.hold + "px");
+      sec.classList.toggle("is-pin", pin);
+    };
     const aim = function (c) {                           // 0 to 1 while the card's top moves from line a up to line b
       const top = c.y - scrollY;
       const b = vh * (c.ours ? 0.64 : 0.68);
@@ -452,12 +470,16 @@
         if (c.p !== from) c.el.style.setProperty("--p", c.p.toFixed(4));
         more = more || c.p !== to;
       });
-      if (more) wake();
+      const to = aimRow(), from = row.m;
+      row.m = from < 0 || Math.abs(to - from) < 0.002 ? to : from + (to - from) * 0.22;
+      if (row.m !== from) ap.style.setProperty("--m", row.m.toFixed(4));
+      if (more || row.m !== to) wake();
     };
     const wake = function () { if (!raf) raf = requestAnimationFrame(step); };
     const measure = function () {                        // layout position, which the cards' own movement does not change
       if (innerWidth !== vw || Math.abs(innerHeight - vh) > 120) { vw = innerWidth; vh = innerHeight; }   // not for a phone's address bar
-      const base = ap.getBoundingClientRect().top + scrollY - ap.offsetTop;
+      measureRow();
+      const base = sec.getBoundingClientRect().top + scrollY + ap.offsetTop - wrap.offsetTop + parseFloat(getComputedStyle(sec).paddingTop) - ap.offsetTop;
       cards.forEach(function (c) { c.y = base + c.el.offsetTop; c.h = c.el.offsetHeight; });
       wake();
     };
