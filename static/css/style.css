@@ -291,13 +291,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .ap-edge { stroke: var(--d); stroke-width: 2.6; }
 .ap figcaption { grid-column: 1 / -1; margin: 0 auto; max-width: 680px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
 /* follows the scroll: the script sets --p from 0 (not yet reached) to 1 (in place) on each card, forwards and back.
-   Without it --p is 1. The others rise; ours sweeps in from the left and fills step by step. */
-.ap-card { --p: 1; }
-.ap-card:not(.ours) { opacity: var(--p); transform: translateY(calc((1 - var(--p)) * 34px)); }
-.ap-sweep { clip-path: inset(0 calc((1 - clamp(0, var(--p) / .7, 1)) * 100%) 0 0 round 16px); }
-.ap .ours h3 { --q: clamp(0, var(--p) / .25, 1); }
-.ap .st { --q: clamp(0, (var(--p) - .2 - var(--i) * .13) / .28, 1); }
-.ap .ours h3, .ap .st { opacity: var(--q); transform: translateX(calc((1 - var(--q)) * -30px)); }
+   Without it --p is 1. Each card fades in as a whole, in place, with a very small rise. */
+.ap-card { --p: 1; opacity: var(--p); transform: translateY(calc((1 - var(--p)) * 12px)); }
 
 /* ------------------------------ Method ------------------------------ */
 .m-panel { display: none; }

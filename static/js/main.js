@@ -407,8 +407,8 @@
     let vh = innerHeight, vw = innerWidth, raf = 0;
     const aim = function (c) {                           // 0 to 1 while the card's top moves from line a up to line b
       const top = c.y - scrollY;
-      const b = c.ours ? Math.max(vh * 0.16, vh - c.h - 40) : vh * 0.68;
-      const a = Math.max(b + (c.ours ? 200 : 100), vh * (c.ours ? 0.9 : 0.96));
+      const b = vh * (c.ours ? 0.64 : 0.68);
+      const a = Math.max(b + 100, vh * (c.ours ? 0.92 : 0.96));
       return Math.max(0, Math.min(1, (a - top) / (a - b)));
     };
     const step = function () {                           // eases after the scroll, so a flick does not jump
