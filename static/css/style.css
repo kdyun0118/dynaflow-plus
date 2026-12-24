@@ -288,7 +288,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .ap svg .ap-st, .ap svg .ap-at { font-size: 36px; }
 .ap-panel { fill: var(--f); } .ap-band { fill: #fff; stroke: var(--d); stroke-width: 3; }
 .ap-s, .ap-a { fill: var(--f); stroke: var(--d); stroke-width: 3.2; } .ap-a { fill: var(--b); }
-.ap-line { fill: none; stroke: #9aa3a1; stroke-width: 5; } .ap-line.dot { stroke-width: 3.4; stroke-dasharray: 3 5; } .ap-tip { fill: #9aa3a1; }
+.ap-line { fill: none; stroke: #9aa3a1; stroke-width: 3.4; stroke-dasharray: 3 5; } .ap-tip { fill: #9aa3a1; }
 .ap figcaption { grid-column: 1 / -1; margin: 0 auto; max-width: 680px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
 /* follows the scroll: the script sets --p from 0 (not yet reached) to 1 (in place) on each card, forwards and back.
    Without it --p is 1. Each card fades in as a whole, in place, with a very small rise. */
