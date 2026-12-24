@@ -271,6 +271,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 
 /* ------------------------------ Approaches ------------------------------ */
 /* one colour per family: --f panel, --b band, --d lines and text; state is an open circle, action a filled one */
+/* letter height is 0.36 of the circle, as in the paper figure */
 /* the two others stand one above the other, ours beside them at the same height */
 .ap { margin: 0; display: grid; grid-template-columns: 272px 261px; justify-content: center; gap: 20px 46px; }
 .ap-card.plan { --f: #fcefd9; --b: #f4d7a4; --d: #85550d; }
@@ -281,7 +282,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .ap svg { display: block; width: 100%; height: auto; }
 .ap-sweep { background: var(--f); border-radius: 16px; overflow: hidden; }
 .ap svg text { text-anchor: middle; font-weight: 680; fill: var(--d); } .ap-t { font-size: 18.5px; letter-spacing: -.015em; }
-.ap svg .ap-st, .ap svg .ap-at { font-size: 27px; } .ap svg .ap-at { fill: #fff; }
+.ap svg .ap-st, .ap svg .ap-at { font-size: 36px; } .ap svg .ap-at { fill: #fff; }
 .ap-panel { fill: var(--f); } .ap-band { fill: var(--b); }
 .ap-s { fill: #fff; stroke: var(--d); stroke-width: 2.6; } .ap-a { fill: var(--d); stroke: var(--d); stroke-width: 2.6; }
 .ap-line { fill: none; stroke: var(--d); stroke-width: 2.6; } .ap-line.dot { stroke-dasharray: 3 5; } .ap-tip { fill: var(--d); }
