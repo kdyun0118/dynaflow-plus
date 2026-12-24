@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DynaFlow: Unifying Humanoid Motion Tracking and Generation via Dynamics-Embedded Flow Matching</title>
+  <title>DynaFlow+: Unifying Humanoid Motion Tracking and Generation via Dynamics-Embedded Flow Matching</title>
   <meta name="description" content="One policy, one training stage: motion tracking and generation as two regimes of a single dynamics-embedded flow matching objective." />
 
   <!-- Link previews (X, Slack, etc.) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="DynaFlow: Unifying Humanoid Motion Tracking and Generation" />
+  <meta property="og:title" content="DynaFlow+: Unifying Humanoid Motion Tracking and Generation" />
   <meta property="og:description" content="One policy, one training stage: motion tracking and generation as two regimes of a single dynamics-embedded flow matching objective." />
   <meta property="og:url" content="https://kdyun0118.github.io/dynaflow-plus/" />
   <meta property="og:image" content="https://kdyun0118.github.io/dynaflow-plus/static/images/og-image.png" />
@@ -42,7 +42,7 @@
 
 <!-- ============================== NAV ============================== -->
 <nav class="nav" aria-label="Page sections">
-  <a class="nav-brand" href="#top">DynaFlow</a>
+  <a class="nav-brand" href="#top">DynaFlow+</a>
   <!-- a small copy of the main slider with the inputs of each mode, as in the paper's Control Interface; it follows the scroll -->
   <div class="nav-flow">
     <a href="#unconditional">Generation</a>
@@ -64,7 +64,7 @@
 
 <!-- ============================== HEADER ============================== -->
 <header class="hero" id="top">
-  <h1>DynaFlow</h1>
+  <h1>DynaFlow+</h1>
   <p class="subtitle">Unifying Humanoid Motion Tracking and Generation<br class="br-wide" /> via Dynamics-Embedded Flow Matching</p>
 
   <div class="authors">
@@ -135,7 +135,7 @@
     <div class="card push-card">
       <div class="push-matrix">
         <div class="push-labels">
-          <div class="c-ours"><b>DynaFlow (ours)</b><span class="down"><i style="width:0.2%"></i></span><span>0.2% down</span></div>
+          <div class="c-ours"><b>DynaFlow+ (ours)</b><span class="down"><i style="width:0.2%"></i></span><span>0.2% down</span></div>
           <div class="c-open"><b>ARDY+SONIC</b><small>open-loop</small><span class="down"><i style="width:51%"></i></span><span>51.0% down</span></div>
           <div class="c-diff"><b>Latent diffusion</b><small>distilled from SONIC</small><span class="down"><i style="width:57.8%"></i></span><span>57.8% down</span></div>
         </div>
@@ -193,7 +193,7 @@
       <div class="compare zoomable" id="cmp">
     <div>
       <div class="vslot" data-sync="sparse" data-method="ours" style="--ar: 3/4" data-src="static/videos/sparse/compare/sparse_burpee_5pt_ours.mp4" data-label="Ours, burpee, 5-point"></div>
-      <div class="cmp-label c-ours">DynaFlow (ours)</div>
+      <div class="cmp-label c-ours">DynaFlow+ (ours)</div>
       <div class="cmp-stats" data-method="ours"></div>
     </div>
     <div>
@@ -265,7 +265,7 @@
         <tr><td class="l">MaskedMimic (DAgger)</td><td>99.43</td><td>56.7</td><td>147.0</td><td>99.28</td><td>64.0</td><td>169.6</td><td>98.20</td><td>162.4</td></tr>
         <tr><td class="l">ScaleBFM-local</td><td>99.83</td><td>43.8</td><td>170.0</td><td>99.57</td><td><u>34.5</u></td><td>240.1</td><td>98.34</td><td>336.0</td></tr>
         <tr><td class="l">ScaleBFM-global</td><td><u>99.84</u></td><td><u>39.9</u></td><td><u>49.7</u></td><td><u>99.79</u></td><td>35.5</td><td><u>58.1</u></td><td><u>99.64</u></td><td><u>54.1</u></td></tr>
-        <tr class="ours"><td class="l"><span class="sq c-ours"></span>DynaFlow (ours)</td><td><b>99.85</b></td><td><b>33.2</b></td><td><b>38.2</b></td><td><b>99.85</b></td><td><b>29.0</b></td><td><b>35.8</b></td><td><b>99.78</b></td><td><b>25.2</b></td></tr>
+        <tr class="ours"><td class="l"><span class="sq c-ours"></span>DynaFlow+ (ours)</td><td><b>99.85</b></td><td><b>33.2</b></td><td><b>38.2</b></td><td><b>99.85</b></td><td><b>29.0</b></td><td><b>35.8</b></td><td><b>99.78</b></td><td><b>25.2</b></td></tr>
       </tbody>
     </table>
     <p class="table-note">10% subset of BONES-SEED. SR in %, errors in mm. MPKPE is pelvis-relative and thus undefined for 1-point conditioning.</p>
@@ -282,7 +282,7 @@
           (plan vs. robot), and <b>final</b> (target vs. robot). Open-loop, the plan matches the targets but the tracker
           must absorb every deviation. Closed-loop, the tracker follows the plan, but replanning from a deviated state
           moves the error into the plan. Either way, the error appears at the interface between the modules.
-          Without such an interface, DynaFlow reaches lower final error than both modes.
+          Without such an interface, DynaFlow+ reaches lower final error than both modes.
         </p>
       </div>
     </div>
@@ -345,7 +345,7 @@
         <tr><td class="l">SuperMimic</td><td>✗</td><td class="seen">99.81</td><td class="seen"><u>21.0</u></td><td class="seen">138.3</td><td>65.0</td><td>36.6</td><td>1551.1</td></tr>
         <tr><td class="l">ProtoMotions</td><td>✗</td><td class="seen">95.61</td><td class="seen">48.5</td><td class="seen">508.9</td><td>7.5</td><td>62.5</td><td>1997.8</td></tr>
         <tr><td class="l">TWIST2</td><td>✗</td><td>91.41</td><td>108.2</td><td>822.5</td><td>5.0</td><td>184.5</td><td>4046.2</td></tr>
-        <tr class="ours"><td class="l">DynaFlow (ours)</td><td>✓</td><td class="seen"><b>99.85</b></td><td class="seen"><b>14.0</b></td><td class="seen"><b>30.1</b></td><td><u>67.5</u></td><td><b>30.5</b></td><td><b>85.2</b></td></tr>
+        <tr class="ours"><td class="l">DynaFlow+ (ours)</td><td>✓</td><td class="seen"><b>99.85</b></td><td class="seen"><b>14.0</b></td><td class="seen"><b>30.1</b></td><td><u>67.5</u></td><td><b>30.5</b></td><td><b>85.2</b></td></tr>
         <tr class="ablation"><td class="l">&ensp;w/o value bootstrapping</td><td>✓</td><td class="seen">97.58</td><td class="seen">19.0</td><td class="seen">449.7</td><td>17.5</td><td>37.1</td><td>563.3</td></tr>
         <tr class="ablation"><td class="l">&ensp;w/o window continuation</td><td>✓</td><td class="seen">33.90</td><td class="seen">81.6</td><td class="seen">202.5</td><td>0.0</td><td>112.2</td><td>266.0</td></tr>
       </tbody>
@@ -668,7 +668,7 @@ Restore by removing this comment wrapper and adding its link to the navigation.
 
     <details class="more">
       <summary>Full overview figure</summary>
-      <figure class="figure"><div class="scroll"><img src="static/images/overview.webp" alt="Overview of DynaFlow" loading="lazy" /></div></figure>
+      <figure class="figure"><div class="scroll"><img src="static/images/overview.webp" alt="Overview of DynaFlow+" loading="lazy" /></div></figure>
     </details>
   </div>
 </section>
