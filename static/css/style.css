@@ -181,6 +181,7 @@ h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-heig
 }
 .hero .fine { margin-top: 14px; }
 .tldr { max-width: 760px; margin: 20px auto 0; font-size: 1.02rem; line-height: 1.6; text-align: center; text-wrap: balance; }
+@media (min-width: 701px) { .tldr { position: relative; top: clamp(0px, (100vh - 580px) * .25, 32px); } }   /* lower by itself: nothing around it moves */
 /* the title block fills the first screen but for the top of the next heading, --peek of which shows as a hint to scroll;
    on a very tall screen it stops growing, on a small one the text simply runs on */
 .intro { --peek: 38px; min-height: min(100vh - 84px - var(--gap) - var(--peek), 820px); min-height: min(100svh - 84px - var(--gap) - var(--peek), 820px); display: flex; flex-direction: column; justify-content: center; }
