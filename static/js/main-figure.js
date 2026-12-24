@@ -14,7 +14,7 @@
   function label() {
     slider.value = Math.round(t * 1000);
     slider.setAttribute("aria-valuetext", t.toFixed(2));
-    $("mf-axis").style.setProperty("--at", t);
+    $("mf-axis").parentNode.style.setProperty("--at", t);
   }
   slider.addEventListener("input", function () { t = slider.value / 1000; auto = false; label(); });
   label();

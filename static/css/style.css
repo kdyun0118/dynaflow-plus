@@ -104,10 +104,14 @@ h3 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 
 /* a plain bar with the round handle of the overview figure; the handle can be grabbed over 44 px */
 /* --in: from the edge to the ends of the bar, where the handle stops and the two words are centred */
 .mf-top { --in: 22px; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; width: min(640px, 100%); margin: -10px auto 0; --light: #4fae98; --dark: #1f5f66; }
-.mf-end { grid-row: 1; position: relative; z-index: 1; border: 0; background: none; padding: 4px 0; font-size: 1.4rem; letter-spacing: -.025em; font-weight: 700; line-height: 1.25; }
+.mf-end { grid-row: 1; position: relative; z-index: 1; border: 0; background: none; padding: 4px 0 1px; transition: opacity .2s; font-size: 1.4rem; letter-spacing: -.025em; font-weight: 700; line-height: 1.25; }
 .mf-end.gen { grid-column: 1; justify-self: start; margin-left: var(--in); transform: translateX(-50%); color: #2f9680; } .mf-end.trk { grid-column: 2; justify-self: end; margin-right: var(--in); transform: translateX(50%); color: var(--dark); }
+/* each word fades as the handle leaves its end; it comes back under the mouse or keyboard focus, as it is also a button */
+.mf-end.gen { opacity: calc(1 - var(--at, 0)); } .mf-end.trk { opacity: var(--at, 0); }
+@media (hover: hover) { .mf-end:hover { opacity: 1; } }
+.mf-end:focus-visible { opacity: 1; }
 .mf-end:hover { text-decoration: underline; text-underline-offset: 4px; }
-.mf-axis { grid-column: 1 / -1; position: relative; padding: 18px 0 0; margin: 7px var(--in) 0; --y: 40px; }
+.mf-axis { grid-column: 1 / -1; position: relative; padding: 18px 0 0; margin: 0 var(--in); --y: 40px; }
 .mf-line { position: absolute; left: 0; right: 0; top: calc(var(--y) - 5px); height: 10px; border-radius: 9px; background: linear-gradient(90deg, #a5dccd, var(--light) 45%, var(--dark)); }
 .mf-mark { position: absolute; top: 0; left: calc(100% * var(--at, 0)); color: var(--ink); font-family: KaTeX_Math, "Latin Modern Math", Georgia, serif; font-size: 1.35rem; line-height: 1; pointer-events: none; }
 .mf-mark i { position: absolute; left: 0; bottom: -26px; transform: translateX(-50%); white-space: nowrap; }
