@@ -432,14 +432,15 @@
   /* ======================================================================
      Approaches: the drawings appear by themselves when they are reached, and go back once they are left upwards.
      On a wide screen the two others are seen alone first; once they reach the middle they move left and DynaFlow comes in at their right.
-     The movement itself is in the style sheet. Without this script, or with reduced motion, everything is simply there.
+     There the section rests in place for the first STAY of a window height
+     of scrolling, so that the movement, which runs by itself, is not missed. The movement is in the style sheet. Without this script, or with reduced motion, everything is simply there.
      ====================================================================== */
   const ap = $("#ap");
   if (ap && !still) {
-    const sec = ap.closest("section"), draw = $(".ap-draw", ap);
+    const sec = ap.closest("section"), wrap = ap.parentNode, STAY = 0.25;
     const row = matchMedia("(min-width: 900px)");
     const cards = $$(".ap-card", ap).map(function (c) { return { el: c, y: 0, on: null, late: c.classList.contains("ours") }; });
-    let apY = 0, rowH = 0, raf = 0, fresh = true, joined = false;
+    let apY = 0, line = 0, raf = 0, fresh = true, joined = false;
     const join = function (on) { joined = on; ap.style.setProperty("--m", on ? 1 : 0); };
     const look = function () {
       raf = 0;
@@ -449,7 +450,7 @@
         const on = top + c.y < vh * (c.on ? 0.98 : c.late && !row.matches ? 0.7 : 0.84);
         if (on !== c.on) { c.on = on; c.el.style.setProperty("--p", on ? 1 : 0); }
       });
-      const y = top + apY, line = Math.max(90, (vh - rowH) / 2);   // the row has come to the middle of the window
+      const y = top + apY;
       if (fresh) join(y < line);
       else if (joined ? y > vh * 0.8 : y < line) join(!joined);
     };
@@ -460,7 +461,15 @@
       return y;
     };
     const measure = function () {
-      apY = from(ap); rowH = draw.offsetHeight;
+      if (row.matches) {
+        const vh = innerHeight, H = wrap.offsetHeight, inWrap = ap.offsetTop - (ap.offsetParent === wrap ? 0 : wrap.offsetTop);
+        // rests with all of it in view below the menu; in a low window the title goes under the menu, but not the drawings
+        const rest = Math.round(Math.max(72 - inWrap, Math.min((vh + 64 - H) / 2, vh - H - 12)));
+        sec.style.setProperty("--rest", rest + "px");
+        sec.style.setProperty("--stay", Math.round(vh * STAY) + "px");
+        apY = parseFloat(getComputedStyle(sec).paddingTop) + inWrap;
+        line = rest + inWrap + vh * 0.08;                // starts a little before it comes to rest, as the movement sets out slowly
+      } else { apY = from(ap); line = innerHeight * 0.4; }
       cards.forEach(function (c) { c.y = row.matches ? apY : from(c.el); });
       look();
     };
