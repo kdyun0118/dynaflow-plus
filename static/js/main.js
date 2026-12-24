@@ -210,6 +210,7 @@
     conds.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cond = s; });
     if (nav.dataset.cond !== cond.id) nav.dataset.cond = cond.id;
     spied.forEach(function (s) { if (s.offsetHeight && s.getBoundingClientRect().top <= line) at = s; });
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) at = spied[spied.length - 1];   // a short last section on a tall screen
     if (nav.dataset.at === at.id) return;
     nav.dataset.at = at.id;
     links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + at.id); });
