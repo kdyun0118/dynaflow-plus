@@ -605,8 +605,13 @@ Restore by removing this comment wrapper and adding its link to the navigation.
 
       <!-- value bootstrapping -->
       <div class="m-part" id="m-value">
+        <h3>Long-horizon value bootstrapping</h3>
+        <div class="equation">
+          \[ \min_\theta\ \mathbb{E}_{t,\epsilon}\Big[\sum w_\lambda\Big(
+             \underbrace{\colorbox{#e4ebe9}{$\|\hat{X}_1 - S^{\mathrm{ref}}\|_W^2$}}_{\text{Motion Reconstruction}} +
+             \underbrace{\colorbox{#f6efdb}{$\gamma^n V_\psi(\hat{s})$}}_{\text{Value Bootstrap}}\Big)\Big] \]
+        </div>
         <div class="m-text">
-          <h3>Long-horizon value bootstrapping</h3>
           <p>
             Four consecutive chunks are rolled out and the tail is bootstrapped with a learned value through a
             \(\lambda\)-return, giving foresight beyond the short execution horizon. Gradients flow back through the
@@ -616,11 +621,6 @@ Restore by removing this comment wrapper and adding its link to the navigation.
         <figure class="m-fig inner">
           <img src="static/images/method_value.svg" width="829" height="354" loading="lazy" alt="n chunks are rolled out one after another through the dynamics, and a learned value of the future cost-to-go follows the last state. Gradients pass back along the whole rollout, but only the actions of chunk 1 carry them to the policy; the others are stop-gradient." />
         </figure>
-        <div class="equation">
-          \[ \min_\theta\ \mathbb{E}_{t,\epsilon}\Big[\sum w_\lambda\Big(
-             \underbrace{\colorbox{#e4ebe9}{$\|\hat{X}_1 - S^{\mathrm{ref}}\|_W^2$}}_{\text{Motion Reconstruction}} +
-             \underbrace{\colorbox{#f6efdb}{$\gamma^n V_\psi(\hat{s})$}}_{\text{Value Bootstrap}}\Big)\Big] \]
-        </div>
       </div>
 
       <!-- window continuation -->

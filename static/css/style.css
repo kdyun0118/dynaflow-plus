@@ -305,6 +305,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .m-parts { display: grid; gap: 40px; }
 .m-note { margin: 0; max-width: 780px; }
 .equation { overflow-x: auto; }
+#m-value .equation { font-size: min(1em, 3.35vw); }     /* the whole objective fits a phone */
 .metric span { font-size: .9rem; color: var(--muted); }
 .metric b { display: block; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.04em; font-weight: 680; line-height: 1.2; margin: 2px 0 10px; color: var(--teal); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .track { height: 8px; border-radius: 9px; background: var(--fill); overflow: hidden; }
