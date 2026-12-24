@@ -1,8 +1,8 @@
 /* Main figure: X_t = (1 - t) noise + t reference, drawn as robots.
    Five moments of one sprint, 0.1 s apart, set 1 m from each other like the slots of the paper's figure. Each is a stack of see-through noisy poses that closes into the clean pose as
-   t goes to 1. Frames, number of poses and tone are those of figures/sprint_denoise_fig.py (denoise_v9_5slots), interpolated
-   between its five levels. Each see-through pose keeps one random offset, and only its size shrinks with t, so every joint
-   closes in on the clean pose without turning back. An illustration, not a sample of the model. */
+   t goes to 1. Frames and tone are those of figures/sprint_denoise_fig.py (denoise_v9_5slots), interpolated between its
+   five levels. Each see-through pose keeps one random offset, whose size is 1 - t as in the equation, so every joint closes
+   in on the clean pose at an even pace up to the end, without turning back. An illustration, not a sample of the model. */
 (function () {
   "use strict";
   const $ = function (s) { return document.getElementById(s); };
@@ -33,13 +33,13 @@
 
   /* ---------- the five levels of the script ---------- */
   const LEVEL = {
-    count: [15, 8, 7, 3, 1],                             // poses, the clean one included
     // opacity of the stack, shared equally by its poses: below the script's 0.6, 0.615, 0.63, 0.777, because here each
     // pose is laid over the others in full, and set so that the mean tone at each level equals the script's picture
     solid: [0.47, 0.51, 0.52, 0.72, 1]
   };
+  const GHOSTS = 14, left = function (y) { return GHOSTS * Math.pow(1 - clamp(y), 0.75); };   // see-through poses at t
   const JOINT = 0.6, MOVE = 0.03, TURN = 0.06;           // spread at t = 0: joints in rad, pelvis in m and rad
-  const spread = function (y) { return Math.pow(1 - clamp(y), 2.5); };
+  const spread = function (y) { return 1 - clamp(y); };
   function level(n, y) {
     const f = clamp(y) * 4, i = Math.min(3, Math.floor(f)), u = f - i;
     return LEVEL[n][i] * (1 - u) + LEVEL[n][i + 1] * u;
@@ -53,11 +53,11 @@
   const e = new T.Vector3(), dq = new T.Quaternion(), rq = new T.Quaternion();
 
   const keys = F.frames.map(function (frame, n) {
-    const key = { frame: frame, x: n - 2, main: new G1.Robot(paint(), LEVEL.count[0]), ghosts: [] };
+    const key = { frame: frame, x: n - 2, main: new G1.Robot(paint(), GHOSTS + 1), ghosts: [] };
     key.main.parts.forEach(function (p) { p.castShadow = true; });
     stage.scene.add(key.main.group);
-    for (let i = 1; i < LEVEL.count[0]; i++) {
-      const g = new G1.Robot(paint(), LEVEL.count[0] - i);   // the last to go lies nearest to the clean pose
+    for (let i = 1; i <= GHOSTS; i++) {
+      const g = new G1.Robot(paint(), GHOSTS + 1 - i);   // the last to go lies nearest to the clean pose
       g.noise = [];
       for (let k = 0; k < 35; k++) g.noise.push(gauss());
       stage.scene.add(g.group);
@@ -72,11 +72,12 @@
   function place(key) {
     if (key.off) { fade(key.main, 0); key.ghosts.forEach(function (g) { fade(g, 0); }); return; }
     const y = key.t === undefined ? s : key.t;
-    const n = level("count", y) - 1, each = level("solid", y) / (n + 1), size = spread(y);
+    const n = left(y), each = level("solid", y) / (n + 1), size = spread(y);
     const m = key.main, f = key.frame;
     for (let k = 0; k < 36; k++) m.q[k] = at(f, k);
     m.q[0] = key.x;
-    m.pose(); fade(m, each);
+    const near = Math.pow(clamp((y - 0.75) * 4), 2);     // the clean pose fills in before the last of the others is gone
+    m.pose(); fade(m, each + (1 - each) * near);
     key.ghosts.forEach(function (g, i) {
       fade(g, each * clamp(n - i));
       if (!g.group.visible) return;

@@ -25,6 +25,17 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
     onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
 
+  <script>
+    // "#section" in the address opens that section on the first visit only. On a reload, or in a preview frame whose
+    // outer address keeps an old "#section", it is dropped before the browser jumps there.
+    window.dropHash = function () {
+      try { history.replaceState(history.state, "", location.pathname + location.search); dispatchEvent(new Event("hashchange")); } catch (e) { /* not allowed here */ }
+    };
+    (function () {
+      const visit = performance.getEntriesByType("navigation")[0];
+      if (location.hash && (self !== top || (visit && visit.type === "reload"))) window.dropHash();
+    })();
+  </script>
   <link rel="stylesheet" href="static/css/style.css" />
 </head>
 <body>

@@ -250,7 +250,7 @@
   });
   // An address that came with "#section" opens there once, then drops it for the same reason.
   if (location.hash) window.addEventListener("load", function () {
-    setTimeout(function () { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { /* file or sandbox */ } }, 1500);
+    setTimeout(function () { window.dropHash(); }, 1500);
   });
   window.addEventListener("hashchange", function () { byHash(location.hash); });
 
@@ -684,18 +684,22 @@
     const topOf = function (e) { return e.getBoundingClientRect().top + scrollY; };
     addEventListener("pagehide", function () {
       const at = parts.filter(function (s) { return !s.inert && topOf(s) <= scrollY + 1; }).pop();
-      try { sessionStorage.setItem(KEY, JSON.stringify(at ? [at.id, Math.round(scrollY - topOf(at))] : null)); } catch (e) { /* storage is off */ }
+      try { sessionStorage.setItem(KEY, JSON.stringify(at ? [at.id, scrollY - topOf(at), Date.now()] : null)); } catch (e) { /* storage is off */ }
     });
     const visit = performance.getEntriesByType("navigation")[0];
     let place = null;
-    try { place = visit && visit.type !== "navigate" && JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* storage is off */ }
+    try { place = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { /* storage is off */ }
+    // inside a frame a reload of the outer page counts as a new visit, so there the time since the page was left decides
+    const again = self !== top ? place && Date.now() - place[2] < 20000 : visit && visit.type !== "navigate";
+    if (!again) place = null;
     const at = place && document.getElementById(place[0]);
     if (at) {
-      let moved = false;
-      ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) {
-        addEventListener(n, function () { moved = true; }, { once: true, passive: true });
-      });
-      const back = function () { if (!moved) scrollTo({ top: topOf(at) + place[1], behavior: "instant" }); };
+      let put = null;                                    // only while the page is still where this put it
+      const back = function () {
+        if (put !== null && Math.abs(scrollY - put) > 2) return;
+        scrollTo({ top: Math.round(topOf(at) + place[1]), behavior: "instant" });
+        put = scrollY;
+      };
       back();
       addEventListener("load", back);                    // equations and fonts may still change heights
       if (document.fonts) document.fonts.ready.then(back);
