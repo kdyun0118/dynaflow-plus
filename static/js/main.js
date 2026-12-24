@@ -37,12 +37,12 @@
   const groups = {};
 
   function tryPlay(slot) {
-    if (slot._paused || !slot._inview) return;
+    if (slot._paused || !slot._inview || slot.closest("[inert]")) return;
     const p = slot._v.play();
     if (p && p.catch) p.catch(function () {});
   }
   function request(slot) {
-    if (slot._requested) return;
+    if (slot._requested || slot.closest("[inert]")) return;
     slot._requested = true;
     slot._v.preload = "auto";
     slot._v.src = slot.dataset.src;
@@ -143,7 +143,7 @@
   $$(".vslot").forEach(initSlot);
 
   /* ======================================================================
-     Transport: play/pause and a scrubber for one slot or a synced group
+     Transport: play/pause for one slot or a synced group
      <div class="transport" data-for="#target" [data-mark="2" data-mark-label="Push"]></div>
      ====================================================================== */
   $$(".transport").forEach(function (box) {
@@ -154,20 +154,12 @@
     btn.type = "button";
     const icon = el("i");
     btn.append(icon);
-    const wrap = el("div", "scrub");
-    const bar = el("input");
-    bar.type = "range"; bar.min = 0; bar.max = 1000; bar.value = 0;
-    bar.setAttribute("aria-label", "Position in clip");
-    const time = el("span", "time", "0.0 s");
-    wrap.append(bar);
-    box.append(btn, wrap, time);
-    let dragging = false, wasPaused = false;
+    box.append(btn);
     const mark = parseFloat(box.dataset.mark);
-    let markBtn;
     if (mark) {
-      markBtn = el("button", "mark", box.dataset.markLabel);
+      const markBtn = el("button", "textlink", box.dataset.markLabel);
       markBtn.type = "button";
-      wrap.append(markBtn);
+      box.append(markBtn);
       markBtn.addEventListener("click", function () { seek(mark - 0.4); setPaused(false); });
     }
 
@@ -185,34 +177,9 @@
     }
     function seek(t) {
       slots.forEach(function (s) { if (s._v.duration) s._v.currentTime = Math.min(Math.max(0, t), s._v.duration - 0.03); });
-      tick(t);
-    }
-    function tick(at) {
-      const l = leaderOf(slots);
-      if (!l || !l._v.duration) return;
-      const t = typeof at === "number" ? at : l._v.currentTime, d = l._v.duration;
-      if (!dragging) bar.value = (t / d) * 1000;
-      bar.style.setProperty("--fill", (t / d) * 100 + "%");
-      time.textContent = t.toFixed(1) + " s";
-      if (markBtn) markBtn.style.left = (mark / d) * 100 + "%";
     }
     btn.addEventListener("click", function () { setPaused(!slots[0]._paused); });
-    bar.addEventListener("pointerdown", function () { dragging = true; wasPaused = slots[0]._paused; setPaused(true); });
-    bar.addEventListener("input", function () {
-      const l = leaderOf(slots);
-      if (l) seek((bar.value / 1000) * l._v.duration);
-    });
-    ["pointerup", "pointercancel"].forEach(function (n) {
-      bar.addEventListener(n, function () { if (dragging) { dragging = false; setPaused(wasPaused); } });
-    });
     root._transport = { seek: seek, setPaused: setPaused };
-    let seen = false;
-    (function loop() {
-      if (seen && !dragging && !slots[0]._paused) tick();
-      setTimeout(function () { requestAnimationFrame(loop); }, 60);
-    })();
-    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(box);
-    slots.forEach(function (s) { s._v.addEventListener("loadeddata", function () { tick(); }); });
     paint();
   });
 
@@ -227,21 +194,51 @@
   links.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   const spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting || e.target.inert) return;
       links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + e.target.id); });
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
   $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
 
   /* ======================================================================
+     Results under the main figure: tracking only near t = 1, generation everywhere below.
+     It turns to tracking at 0.9 and back at 0.87, so that a handle resting at the limit does not flicker.
+     Only the visitor switches them; the figure's own opening sweep does not.
+     ====================================================================== */
+  const panels = { gen: $("#unconditional"), trk: $("#tracking") }, tSlider = $("#mf-t");
+  const markMode = pick($("#results-mode"), function (b) { goTo(b.dataset.mode); });
+  function showResults(mode) {
+    if (!panels[mode].inert) return;
+    Object.keys(panels).forEach(function (k) { panels[k].inert = k !== mode; });
+    markMode($('#results-mode [data-mode="' + mode + '"]'));
+    $$(".swap .vslot").forEach(function (s) {
+      if (s.closest("[inert]")) s._v.pause();
+      else if (s._inview) { request(s); if (s.classList.contains("is-loaded")) tryPlay(s); }
+    });
+    const from = mode === "gen" ? "#tracking" : "#unconditional";
+    if (links.some(function (a) { return a.hash === from && a.classList.contains("is-active"); })) {
+      links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + panels[mode].id); });
+    }
+  }
+  function goTo(mode) {                                  // same as dragging the slider to that end
+    tSlider.value = mode === "gen" ? 0 : tSlider.max;
+    tSlider.dispatchEvent(new Event("input"));
+  }
+  tSlider.addEventListener("input", function () { showResults(tSlider.value / tSlider.max >= (panels.gen.inert ? 0.87 : 0.9) ? "trk" : "gen"); });
+  $$(".mf-end").forEach(function (b) { b.addEventListener("click", function () { goTo(b.dataset.mode); }); });
+  const byHash = function (h) { if (h === "#unconditional") goTo("gen"); if (h === "#tracking") goTo("trk"); };
+  $$('a[href="#tracking"], a[href="#unconditional"]').forEach(function (a) { a.addEventListener("click", function () { byHash(a.hash); }); });
+  window.addEventListener("hashchange", function () { byHash(location.hash); });
+
+  /* ======================================================================
      Flow-time dial
      ====================================================================== */
-  const ftSlider = $("#flowtime-slider");
-  if (ftSlider) {
+  const ftSteps = $("#flowtime-steps");
+  if (ftSteps) {
     const ftSlots = $$(".flowtime-stage .vslot");
     const chart = $("#ft-chart");
     const T = [0, 0.25, 0.5, 0.75, 0.95];
-    let motion = "924", nSamples = "6", sweep = 0;
+    let motion = "924", nSamples = "6", sweep = 0, step = 0;
     // per clip, at t0 = 0, 0.25, 0.5, 0.75, 0.95 (mm). one: MPJPE of seed 0;
     // six: MPJPE averaged over seeds 0-5, and their spread (mean pairwise body distance, world frame)
     const stats = {
@@ -276,14 +273,13 @@
         }).join("");
     }
     function update() {
-      const i = Number(ftSlider.value), st = stats[motion];
+      const i = step, st = stats[motion];
       ftSlots.forEach(function (s) { s.classList.toggle("is-active", Number(s.dataset.step) === i); });
       $("#flowtime-caption").textContent = captions[i] + ".";
       $("#ft-mpjpe").textContent = mm((nSamples === "6" ? st.six : st.one)[i]);
       $("#ft-spread").textContent = mm(st.spread[i]);
       $("#ft-spread-box").hidden = $("#flowtime-samples-legend").hidden = nSamples === "1";
-      const mix = [[63, 176, 148], [31, 95, 102]];
-      ftSlider.style.setProperty("--thumb", "rgb(" + mix[0].map(function (g, k) { return Math.round(g + (mix[1][k] - g) * i / 4); }).join(",") + ")");
+      $$("button", ftSteps).forEach(function (b, k) { b.classList.toggle("is-active", k === i); });
       drawChart(i);
     }
     function load() {
@@ -294,17 +290,17 @@
       update();
     }
     const stop = function () { clearInterval(sweep); sweep = 0; };
-    ftSlider.addEventListener("input", function () { stop(); update(); });
+    $$("button", ftSteps).forEach(function (b, k) { b.addEventListener("click", function () { stop(); step = k; update(); }); });
     chart.addEventListener("click", function (e) {
       const k = e.target.dataset.k;
-      if (k !== undefined) { stop(); ftSlider.value = k; update(); }
+      if (k !== undefined) { stop(); step = Number(k); update(); }
     });
     $("#flowtime-sweep").addEventListener("click", function () {
       stop();
-      ftSlider.value = 0; update();
+      step = 0; update();
       sweep = setInterval(function () {
-        ftSlider.value = Number(ftSlider.value) + 1; update();
-        if (ftSlider.value === "4") stop();
+        step += 1; update();
+        if (step === 4) stop();
       }, 1800);
     });
     pick($("#flowtime-motion"), function (b) { motion = b.dataset.motion; load(); });
@@ -450,15 +446,6 @@
     });
   });
 
-  const chunks = $("#chunks");
-  if (chunks) {
-    chunks.innerHTML = [0, 1, 2, 3].map(function (i) {
-      const x = 48 + i * 138;
-      return '<rect class="node chunk" style="--i:' + i + '" x="' + x + '" y="62" width="112" height="76" rx="12"/>' +
-        '<text class="ttl" x="' + (x + 56) + '" y="106">Chunk ' + (i + 1) + "</text>";
-    }).join("");
-  }
-
   const maskGrid = $("#mask-grid");
   if (maskGrid) {
     const names = ["Pelvis", "Head", "Left hand", "Right hand", "Left foot", "Right foot"];
@@ -488,10 +475,10 @@
   const reels = [["jogspin_1pt", "Jog with a spin", "1-point"], ["boxing_3pt", "Shadow boxing", "3-point"], ["dance_5pt", "Dance", "5-point"],
     ["getup_3pt", "Fall and get up", "3-point"], ["flip360_1pt", "Flip (360°)", "1-point"], ["onelegjump_5pt", "One-leg jumps", "5-point"]];
 
-  function tile(ar, src, label, tag) {
-    const f = el("figure", "car-item"), c = el("figcaption", null, label);
-    if (tag) c.append(el("span", "tag", tag));
-    f.append(makeSlot(ar, src, tag ? label + ", " + tag : label), c);
+  function tile(src, label, tag) {                       // the motion's name is only read out, not shown
+    const f = el("figure", "car-item");
+    f.append(makeSlot("8/9", src, tag ? label + ", " + tag : label));
+    if (tag) f.append(el("figcaption", null, tag));
     return f;
   }
   function fill(track, items) {
@@ -501,12 +488,8 @@
     track.dispatchEvent(new Event("scroll"));
   }
   const trackList = $("#track-list");
-  const tv = { set: "hard", view: "overlay" };
-  function showTrack() {
-    const side = tv.view === "side";
-    fill(trackList, clips[tv.set].map(function (c) {
-      return tile(side ? "4/5" : "8/9", "static/videos/tracking/" + (side ? "side_by_side/" : "") + "tracking_" + tv.set + "_" + c[0] + ".mp4", c[1]);
-    }));
+  function showTrack(set) {
+    fill(trackList, clips[set].map(function (c) { return tile("static/videos/tracking/tracking_" + set + "_" + c[0] + ".mp4", c[1]); }));
   }
 
   $$(".carousel").forEach(function (car) {
@@ -528,10 +511,9 @@
     track.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(update).observe(track);
   });
-  pick($("#track-set"), function (b) { tv.set = b.dataset.set; showTrack(); });
-  pick($("#track-view"), function (b) { tv.view = b.dataset.view; showTrack(); });
-  showTrack();
-  fill($("#reel-list"), reels.map(function (r) { return tile("8/9", "static/videos/sparse/reel/sparse_reel_" + r[0] + ".mp4", r[1], r[2]); }));
+  pick($("#track-set"), function (b) { showTrack(b.dataset.set); });
+  showTrack("hard");
+  fill($("#reel-list"), reels.map(function (r) { return tile("static/videos/sparse/reel/sparse_reel_" + r[0] + ".mp4", r[1], r[2]); }));
 
   /* ======================================================================
      Benchmark bars, read from the table in the same card
@@ -631,25 +613,6 @@
   }
 
   /* ======================================================================
-     Language prompts: jump to where each instruction starts
-     ====================================================================== */
-  const prompts = $("#prompts");
-  if (prompts) {
-    const bs = $$("button", prompts), v = $("#lang")._v;
-    const at = bs.map(function (b) { return Number(b.dataset.at); });
-    const mark = function () {
-      let k = 0;
-      at.forEach(function (t, i) { if (v.currentTime >= t - 0.02) k = i; });
-      bs.forEach(function (b, i) { b.classList.toggle("is-active", i === k); });
-    };
-    bs.forEach(function (b, i) {
-      b.addEventListener("click", function () { $("#lang")._transport.seek(at[i] + 0.02); $("#lang")._transport.setPaused(false); });
-    });
-    ["timeupdate", "seeked"].forEach(function (n) { v.addEventListener(n, mark); });
-    mark();
-  }
-
-  /* ======================================================================
      Lightbox
      ====================================================================== */
   const lb = $("#lightbox"), lbVideo = $("#lightbox-video");
@@ -658,7 +621,6 @@
     back = document.activeElement;
     lbVideo.src = slot._v.currentSrc || slot.dataset.src;
     lbVideo.currentTime = slot._v.currentTime;
-    lbVideo.classList.toggle("recolored", !!slot.closest(".recolor"));
     lb.classList.add("is-open");
     lb.setAttribute("aria-hidden", "false");
     $("#lightbox-close").focus();
