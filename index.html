@@ -553,16 +553,13 @@ Restore by removing this comment wrapper and adding its link to the navigation.
       </p>
     </div>
 
-    <div class="seg-pill center" id="method-tabs" role="tablist" aria-label="Method component">
-      <button class="seg-btn is-active" type="button" role="tab" data-panel="m-endpoint">Endpoint reconstruction</button>
-      <button class="seg-btn" type="button" role="tab" data-panel="m-value">Value bootstrapping</button>
-      <button class="seg-btn" type="button" role="tab" data-panel="m-window">Window continuation</button>
-      <button class="seg-btn" type="button" role="tab" data-panel="m-mask">Keypoint masking</button>
-    </div>
+    <figure class="m-fig">
+      <img src="static/images/method_policy.svg" width="1058" height="326" loading="lazy" alt="X_t, the observation o, the condition c and the flow time t enter the policy. Its actions roll out through differentiable physics into the predicted motion, which is compared with the reference, and gradients pass back along the same path. At inference the prediction returns to X_t through flow ODE integration." />
+    </figure>
 
-    <div class="m-panels card soft-card">
+    <div class="m-parts">
       <!-- endpoint reconstruction -->
-      <div class="m-panel is-active" id="m-endpoint" role="tabpanel">
+      <div class="m-part" id="m-endpoint">
         <div class="m-text">
           <h3>Motion tracking as endpoint reconstruction</h3>
           <p>
@@ -571,9 +568,6 @@ Restore by removing this comment wrapper and adding its link to the navigation.
             the resulting states form the endpoint prediction \(\hat{X}_1\). With the endpoint target set to a
             reference segment, the flow matching loss becomes a physics-based tracking loss.
           </p>
-        </div>
-        <div class="m-fig">
-          <img class="p-pipeline" src="static/images/method_pipeline.svg" width="1125" height="915" alt="Overview figure, center panel. The noisy motion X_t moves from generation at t = 0 to tracking at t = 1. X_t, the observation, the condition and the flow time enter the policy, whose actions roll out through differentiable physics into the predicted motion, which is compared with the reference. At inference the prediction feeds back through flow ODE integration." loading="lazy" />
         </div>
         <div class="equation">
           \[ \hat{X}_1 = \mathcal{F}\big(s,\ \pi_\theta(X_t, s, c, t)\big), \qquad
@@ -587,23 +581,24 @@ Restore by removing this comment wrapper and adding its link to the navigation.
       </div>
 
       <!-- value bootstrapping -->
-      <div class="m-panel" id="m-value" role="tabpanel">
+      <div class="m-part" id="m-value">
         <div class="m-text">
           <h3>Long-horizon value bootstrapping</h3>
           <p>
             Four consecutive chunks are rolled out and the tail is bootstrapped with a learned value through a
             \(\lambda\)-return, giving foresight beyond the short execution horizon. Gradients flow back through the
-            whole rollout, but reach the policy only through the first chunk (sg: stop-gradient).
+            whole rollout, but reach the policy only through the first chunk.
           </p>
         </div>
-        <div class="m-fig">
-          <img class="p-objective" src="static/images/method_objective.svg" width="867" height="265" alt="Unified learning objective: motion reconstruction plus value bootstrap." loading="lazy" />
-          <img class="p-value" src="static/images/method_value.svg" width="867" height="386" alt="Long-horizon value bootstrapping: n chunks are rolled out through the dynamics, followed by a learned value of the future cost-to-go. Gradients reach the policy only through chunk 1." loading="lazy" />
+        <div class="equation">
+          \[ \min_\theta\ \mathbb{E}_{t,\epsilon}\Big[\sum w_\lambda\Big(
+             \underbrace{\colorbox{#e4ebe9}{$\|\hat{X}_1 - S^{\mathrm{ref}}\|_W^2$}}_{\text{Motion Reconstruction}} +
+             \underbrace{\colorbox{#f6efdb}{$\gamma^n V_\psi(\hat{s})$}}_{\text{Value Bootstrap}}\Big)\Big] \]
         </div>
       </div>
 
       <!-- window continuation -->
-      <div class="m-panel" id="m-window" role="tabpanel">
+      <div class="m-part" id="m-window">
         <div class="m-text">
           <h3>Closed-loop window continuation</h3>
           <p>
@@ -611,22 +606,16 @@ Restore by removing this comment wrapper and adding its link to the navigation.
             and the policy learns to recover from its own deviations. A rollout that fails is reset.
           </p>
         </div>
-        <div class="m-fig">
-          <img class="p-window" src="static/images/method_window.svg" width="867" height="251" alt="Closed-loop window continuation: each window continues from the final state of the previous one, and is reset on fail." loading="lazy" />
-        </div>
       </div>
 
       <!-- keypoint masking -->
-      <div class="m-panel side" id="m-mask" role="tabpanel">
+      <div class="m-part" id="m-mask">
         <div class="m-text">
           <h3>Keypoint masking</h3>
           <p>
             Targets for pelvis, head, hands, and feet enter through a condition \(c = (m \odot y,\, m)\). Each site is
             masked independently, so one policy handles any subset of targets, including none.
           </p>
-        </div>
-        <div class="m-fig">
-          <img class="p-interface" src="static/images/method_interface.svg" width="372" height="915" alt="Control interface: motion tracking uses the full condition from an initial flow time near 1, unconditional generation uses no condition from 0, and sparse-conditioned generation uses a masked condition from 0." loading="lazy" />
         </div>
       </div>
     </div>

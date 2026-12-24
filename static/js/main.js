@@ -392,7 +392,7 @@
   /* ======================================================================
      Tabs with panels
      ====================================================================== */
-  ["#method-tabs", "#cond-tabs"].forEach(function (id) {
+  ["#cond-tabs"].forEach(function (id) {
     pick($(id), function (b) {
       $$("button", b.parentNode).forEach(function (o) { $("#" + o.dataset.panel).classList.toggle("is-active", o === b); });
     });
