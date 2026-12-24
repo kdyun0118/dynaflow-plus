@@ -278,18 +278,19 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .ap-card h3 { margin: 0 0 12px; text-align: center; font-size: 1.25rem; color: var(--d); }
 .ap-card.ours h3 { font-size: 1.5rem; }
 .ap svg { display: block; width: 100%; height: auto; } .ap svg.v { display: none; }
-.ap-sweep { background: var(--f); border-radius: 22px; }
-.ap svg text { text-anchor: middle; font-weight: 680; fill: var(--d); } .ap-t { font-size: 17px; letter-spacing: -.01em; }
-.ap svg .ap-st, .ap svg .ap-at { font-size: 23px; } .ap svg .ap-at { fill: #fff; }
+.ap-sweep { background: var(--f); border-radius: 16px; overflow: hidden; }
+.ap svg text { text-anchor: middle; font-weight: 680; fill: var(--d); } .ap-t { font-size: 18.5px; letter-spacing: -.015em; }
+.ap svg .ap-st, .ap svg .ap-at { font-size: 27px; } .ap svg .ap-at { fill: #fff; }
 .ap-panel { fill: var(--f); } .ap-band { fill: var(--b); }
 .ap-s { fill: #fff; stroke: var(--d); stroke-width: 2.6; } .ap-a { fill: var(--d); stroke: var(--d); stroke-width: 2.6; }
 .ap-line { fill: none; stroke: var(--d); stroke-width: 2.6; } .ap-line.dot { stroke-dasharray: 3 5; } .ap-tip { fill: var(--d); }
+.ap-edge { stroke: var(--d); stroke-width: 2.6; }
 .ap figcaption { grid-column: 1 / -1; margin: 0 auto; max-width: 680px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
 /* follows the scroll: the script sets --p from 0 (not yet reached) to 1 (in place) on each card, forwards and back.
    Without it --p is 1. The others rise; ours sweeps in from the left and fills step by step. */
 .ap-card { --p: 1; }
 .ap-card:not(.ours) { opacity: var(--p); transform: translateY(calc((1 - var(--p)) * 34px)); }
-.ap-sweep { clip-path: inset(0 calc((1 - clamp(0, var(--p) / .7, 1)) * 100%) 0 0 round 22px); }
+.ap-sweep { clip-path: inset(0 calc((1 - clamp(0, var(--p) / .7, 1)) * 100%) 0 0 round 16px); }
 .ap .ours h3 { --q: clamp(0, var(--p) / .25, 1); }
 .ap .st { --q: clamp(0, (var(--p) - .2 - var(--i) * .13) / .28, 1); }
 .ap .ours h3, .ap .st { opacity: var(--q); transform: translateX(calc((1 - var(--q)) * -30px)); }
@@ -431,7 +432,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   .flowtime-caption { min-height: 0; }
 }
 @media (max-width: 600px) {
-  .ap { grid-template-columns: 1fr; gap: 28px; } .ap svg.v { display: block; } .ap svg.h { display: none; }
+  .ap { grid-template-columns: 1fr; gap: 28px; } .ap svg.v { display: block; } .ap svg.h { display: none; } .ap-sweep { max-width: 262px; margin: 0 auto; }
   body { font-size: 16px; }
   .br-wide { display: none; }
   .wrap { width: calc(100% - 32px); }
