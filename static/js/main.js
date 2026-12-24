@@ -201,15 +201,15 @@
   const spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
+      nav.dataset.at = e.target.id;
       links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + e.target.id); });
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
   $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
 
   /* ======================================================================
-     Results along the main slider: all of them are on the page, from t0 = 0 to t0 = 1. Once the main slider has left
-     the screen a small copy takes over. It shows where the section in view stands and which part of the condition c
-     it is given. It only follows the scroll; the main slider never moves the page.
+     Results along the main slider: all of them are on the page, from t0 = 0 to t0 = 1. The line between Generation and
+     Tracking in the menu shows where the section in view stands (.nav-line). The main slider never moves the page.
      ====================================================================== */
   const tSlider = $("#mf-t");
   $$(".mf-end").forEach(function (b) {
@@ -218,27 +218,6 @@
       tSlider.dispatchEvent(new Event("input"));
     });
   });
-  const flowbar = $("#flowbar"), given = { unconditional: "No condition", sparse: "Some keypoints given", tracking: "Full body given" };
-  const stops = Object.keys(given).map(function (id) { return document.getElementById(id); });
-  let flowRaf = 0;
-  function follow() {
-    flowRaf = 0;
-    const line = innerHeight * 0.45, tops = stops.map(function (s) { return s.getBoundingClientRect().top; });
-    let i = 0;
-    tops.forEach(function (y, k) { if (y <= line) i = k; });
-    flowbar.classList.toggle("is-on", tSlider.getBoundingClientRect().bottom < 70 && stops[2].getBoundingClientRect().bottom > line);
-    const id = stops[i].id;
-    if (flowbar.dataset.at === id && flowbar._set) return;
-    flowbar._set = true;
-    flowbar.dataset.at = id;
-    $(".fb-c", flowbar).setAttribute("aria-label", given[id]);
-    $$("button", flowbar).forEach(function (b) { b.classList.toggle("is-on", (b.dataset.go === "tracking") === (id === "tracking")); });
-  }
-  const followSoon = function () { if (!flowRaf) flowRaf = requestAnimationFrame(follow); };
-  addEventListener("scroll", followSoon, { passive: true });
-  addEventListener("resize", followSoon);
-  $$("button", flowbar).forEach(function (b) { b.addEventListener("click", function () { document.getElementById(b.dataset.go).scrollIntoView(); }); });
-  follow();
   // Links inside the page scroll without leaving "#section" in the address: with it, a reload would jump back there.
   $$('a[href^="#"]').forEach(function (a) {
     const to = a.hash.length > 1 && document.getElementById(a.hash.slice(1));

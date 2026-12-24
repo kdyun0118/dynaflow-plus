@@ -45,7 +45,8 @@
   <a class="nav-brand" href="#top">DynaFlow</a>
   <div class="nav-links" id="nav-links">
     <a href="#unconditional">Generation</a>
-    <a href="#sparse">Sparse control</a>
+    <a class="nav-sub" href="#sparse">Sparse control</a>
+    <span class="nav-line" aria-hidden="true"><i></i></span>
     <a href="#tracking">Tracking</a>
     <a href="#conditioning">Conditioning</a>
     <a href="#method">Method</a>
@@ -109,15 +110,6 @@
 
 <!-- ============================== RESULTS ============================== -->
 <div id="results">
-<!-- a small copy of the main slider with the inputs of each mode, as in the paper's Control Interface; it follows the scroll -->
-<div class="flowbar" id="flowbar" data-at="unconditional">
-  <div class="fb">
-    <button type="button" data-go="unconditional">Generation</button>
-    <span class="fb-line" aria-hidden="true"><i></i></span>
-    <button type="button" data-go="tracking">Tracking</button>
-    <span class="fb-c" role="img" aria-label="No condition"><em aria-hidden="true">c</em><i></i><i></i><i></i><i></i><i></i></span>
-  </div>
-</div>
 <!-- Generation, no condition -->
 <section class="band soft" id="unconditional">
   <div class="wrap">
