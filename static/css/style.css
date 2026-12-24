@@ -15,14 +15,12 @@
   --grad: linear-gradient(90deg, #3fb094, #1f5f66);
 
   --c-ours: var(--teal);
-  /* families as in the approaches schematic: planner + tracker amber, action generation purple; ScaleBFM, a tracker, grey */
-  --c-open: #a8690f;
-  --c-closed: #704507;
-  --c-mm: #5d3f91;
-  --c-mm-bc: #8a6cbf;
-  --c-diff: #5d3f91;
-  --c-sbfm: #5f6d6a;
-  --c-sbfml: #82908d;
+  --c-open: #b5651d;
+  --c-closed: #5b6b80;
+  --c-mm: #7b7f87;
+  --c-sbfm: #4f46b8;
+  --c-sbfml: #c2185b;
+  --c-diff: #8b5a3c;
 
   --ink: #15201f;
   --text: #40504e;
@@ -351,8 +349,6 @@ details.more summary { cursor: pointer; color: var(--teal); font-weight: 600; li
 .bar-row b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .bar-name { line-height: 1.2; }
 .bar-name[data-root]:not([data-root=""])::after { content: attr(data-root); display: block; font-size: .78rem; color: var(--muted); }
-.bar-row.f-open .track i { background: #dfae5c; } .bar-row.f-closed .track i { background: #b97c1f; }
-.bar-row.f-mm-bc .track i { background: #b9a3dd; } .bar-row.f-mm .track i { background: #8565bb; }
 .bar-row.ours, .bar-row.ours b { color: var(--teal); font-weight: 700; }
 .bar-row.ours .track i { background: var(--teal); }
 .bar-row.ours.unseen .track i { background: repeating-linear-gradient(115deg, var(--teal) 0 5px, #43a899 5px 10px); }
@@ -376,7 +372,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 
 /* ------------------------------ Push ------------------------------ */
 .c-ours { color: var(--c-ours); } .c-open { color: var(--c-open); } .c-closed { color: var(--c-closed); }
-.c-mm { color: var(--c-mm); } .c-mm-bc { color: var(--c-mm-bc); } .c-sbfm { color: var(--c-sbfm); } .c-sbfml { color: var(--c-sbfml); } .c-diff { color: var(--c-diff); }
+.c-mm { color: var(--c-mm); } .c-sbfm { color: var(--c-sbfm); } .c-sbfml { color: var(--c-sbfml); } .c-diff { color: var(--c-diff); }
 .push-card { background: #fff; padding: 0; margin-top: 0; }
 .push-matrix { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding-left: 18px; }
 .push-matrix .vslot { border-radius: 0; }

@@ -431,7 +431,7 @@
     return $$("tbody tr", card).map(function (tr) {
       const td = Array.from(tr.cells);
       return {
-        name: td[0].textContent.trim(), family: (/\bc-([\w-]+)/.exec(td[0].innerHTML) || [])[1], ours: tr.classList.contains("ours"), ablation: tr.classList.contains("ablation"),
+        name: td[0].textContent.trim(), ours: tr.classList.contains("ours"), ablation: tr.classList.contains("ablation"),
         root: td[1].textContent.trim(),
         cells: td.slice(1).filter(function (c) { return /\d/.test(c.textContent); }).map(function (c) {
           return { v: parseFloat(c.textContent), s: c.textContent.trim(), seen: c.classList.contains("seen") };
@@ -503,7 +503,7 @@
     const st = { group: 0, metric: track ? 1 : 2 };
     const names = track ? ["Success rate", "MPJPE", "G-MPJPE"] : ["Success rate", "MPKPE", "G-MPKPE"];
     const els = rows.map(function (r) {
-      const e = el("div", "bar-row" + (r.ours ? " ours" : r.family ? " f-" + r.family : ""));
+      const e = el("div", "bar-row" + (r.ours ? " ours" : ""));
       e.append(el("span", "bar-name", r.name.replace(" (ours)", "")), el("div", "track"), el("b"));
       e.children[1].append(el("i"));
       box.append(e);
