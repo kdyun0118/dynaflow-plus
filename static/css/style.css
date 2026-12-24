@@ -88,7 +88,7 @@ h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-heig
 .nav-links { display: flex; }
 .nav-links a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); }
-.nav-links a.is-active { color: var(--teal-dark); background: #d9eee8; }   /* the weight stays, so nothing moves */
+.nav-links a.is-active { color: var(--teal); }
 /* a small copy of the main slider in the middle of the bar, there only while the results pass (data-at is the section in view) */
 .nav-flow { position: absolute; inset: 0; width: fit-content; margin: auto; display: flex; align-items: center; justify-content: center; gap: 13px; visibility: hidden; transition: visibility .55s; }
 .nav-brand, .nav-cta { transition: opacity .25s .15s, visibility .25s .15s; }
@@ -457,7 +457,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 
 /* ------------------------------ Responsive ------------------------------ */
 @media (min-width: 1021px) {
-  .nav-links { transition: visibility .2s; } .nav-links a { transition: opacity .25s .25s, color .3s, background .3s; } .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: opacity .12s .46s; }
+  .nav-links { transition: visibility .2s; } .nav-links a { transition: opacity .25s .25s, color .3s; } .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: opacity .12s .46s; }
   .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links { visibility: hidden; }
   .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links a { opacity: 0; transition: opacity .2s; } .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="conditional"]) .nav-links a:is([href="#unconditional"], [href="#tracking"]) { transition: opacity .1s; }
 }
