@@ -208,8 +208,8 @@
   $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
 
   /* ======================================================================
-     Results along the main slider: all of them are on the page, from t0 = 0 to t0 = 1. The line between Generation and
-     Tracking in the menu shows where the section in view stands (.nav-flow). The main slider never moves the page.
+     Results along the main slider: all of them are on the page, tracking (t0 near 1) first, then generation (t0 = 0).
+     While they pass, the menu shows where the section in view stands (.nav-flow). The main slider never moves the page.
      ====================================================================== */
   const tSlider = $("#mf-t");
   $$(".mf-end").forEach(function (b) {
