@@ -447,7 +447,7 @@
     const measureRow = function () {
       const H = wrap.offsetHeight, room = vh - H - 12;   // the section stays below the menu if it fits, else its title may go under it
       const top = Math.round(Math.min(Math.max(84, (vh + 64 - H) / 2), room));
-      const pin = wide.matches && top + $(".head p", sec).offsetTop - $(".head", sec).offsetTop > 72;
+      const pin = wide.matches && top + $(".head p", sec).offsetTop - $(".head", sec).offsetTop > 66;
       const y = sec.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(sec).paddingTop);
       row.hold = Math.round(vh * 0.38);
       row.start = pin ? y - top : y + ap.offsetTop - wrap.offsetTop - vh * 0.5;   // a low window: no holding, just while passing by
