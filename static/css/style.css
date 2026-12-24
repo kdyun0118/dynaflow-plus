@@ -58,14 +58,14 @@ h2 { font-size: clamp(1.8rem, 4.6vw, 2.6rem); letter-spacing: -.03em; line-heigh
 h3, h4 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 1.25; color: var(--ink); margin: 0 0 10px; }
 
 .band { padding: clamp(56px, 7vw, 84px) 0; }
-.soft { background: var(--soft); }
+/* one white page: sections are told apart by their headings and room; for bands in turn: .soft { background: var(--soft); } */
 /* the same content width as the public page */
 .wrap { width: min(876px, 100% - 40px); margin: 0 auto; }
 .head { max-width: 760px; margin: 0 auto 30px; text-align: center; }
 .head p { margin: 12px auto 0; max-width: 700px; text-wrap: pretty; }
 .head.sub { margin-top: 60px; margin-bottom: 24px; }
 .head.sub :is(h3, h4) { margin: 0; }
-.card { background: #fff; border-radius: var(--r); padding: clamp(18px, 3vw, 36px); margin-top: 28px; }
+.card { background: #fff; box-shadow: 0 0 0 1px var(--line); border-radius: var(--r); padding: clamp(18px, 3vw, 36px); margin-top: 28px; }
 .soft-card { background: var(--soft); }
 .fine { font-size: .84rem; line-height: 1.5; color: var(--muted); text-align: center; max-width: 780px; margin: 18px auto 0; }
 .fine.left { text-align: left; margin-left: 0; }
@@ -446,7 +446,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 
 /* ------------------------------ Citation, footer, lightbox ------------------------------ */
 .bibtex { position: relative; }
-.bibtex pre { margin: 0; padding: 26px; background: #fff; border-radius: var(--r); font: .86rem/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; color: var(--ink); }
+.bibtex pre { margin: 0; padding: 26px; background: #fff; box-shadow: 0 0 0 1px var(--line); border-radius: var(--r); font: .86rem/1.65 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; color: var(--ink); }
 .copy-btn { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 5px; font-size: .86rem; font-weight: 550; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--fill); }
 .footer { text-align: center; font-size: .86rem; color: var(--muted); padding: 40px 20px 48px; }
 .footer p { margin: 0; }
