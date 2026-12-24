@@ -441,7 +441,7 @@
     const wide = matchMedia("(min-width: 900px)"), sec = ap.closest("section"), wrap = ap.parentNode;
     const row = { m: -1, start: 0, hold: 1 };
     const aimRow = function () {
-      const x = Math.max(0, Math.min(1, ((scrollY - row.start) / row.hold - 0.12) / 0.7));
+      const x = Math.max(0, Math.min(1, ((scrollY - row.start) / row.hold - 0.03) / 0.9));
       return x * x * (3 - 2 * x);
     };
     const measureRow = function () {
@@ -449,7 +449,7 @@
       const top = Math.round(Math.min(Math.max(84, (vh + 64 - H) / 2), room));
       const pin = wide.matches && top + $(".head p", sec).offsetTop - $(".head", sec).offsetTop > 72;
       const y = sec.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(sec).paddingTop);
-      row.hold = Math.round(vh * 0.65);
+      row.hold = Math.round(vh * 0.38);
       row.start = pin ? y - top : y + ap.offsetTop - wrap.offsetTop - vh * 0.5;   // a low window: no holding, just while passing by
       sec.style.setProperty("--top", top + "px");
       sec.style.setProperty("--hold", row.hold + "px");
