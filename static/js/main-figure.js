@@ -9,7 +9,6 @@
   const cv = $("mf-canvas"), box = $("mf-stage"), slider = $("mf-t");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = function (x) { return Math.max(0, Math.min(1, x)); };
-  const smooth = function (x) { x = clamp(x); return x * x * (3 - 2 * x); };
   let t = still ? 1 : 0, s = t, auto = !still;           // t: the slider; s: what is drawn, which eases after it
   function label() {
     slider.value = Math.round(t * 1000);
@@ -98,15 +97,17 @@
   function draw() { keys.forEach(place); stage.render(); }
 
   /* ---------- run: draws only while something changes ---------- */
+  const WAIT = 0.1;                                      // s
   let clock = 0, last = 0, visible = true, seen = false, raf = 0;
   function tick(now) {
     raf = 0;
     const passed = Math.min(0.25, (now - last) / 1000 || 0), dt = Math.min(0.05, passed);
     last = now;
-    if (auto) {                                          // once: 1 s at 0, then 3.8 s up to 1, unless the slider is touched
+    if (auto) {                                          // once: 3.8 s up to 1, unless the slider is touched
       clock += passed;
-      t = smooth((clock - 1) / 3.8);
-      auto = clock < 4.8;
+      const x = clamp((clock - WAIT) / 3.8);
+      t = x + x * x - x * x * x;                         // moves at full pace at once and slows down only at the end
+      auto = x < 1;
       label();
     }
     const from = s;
@@ -125,10 +126,10 @@
     if (!raf) last = performance.now();
     run();
   }, { threshold: 0 }).observe(cv);
-  new IntersectionObserver(function (o) {                // the opening sweep waits until the slider itself is on screen
+  new IntersectionObserver(function (o) {                // the opening sweep starts when half of the drawing is on screen
     if (seen || !o[o.length - 1].isIntersecting) return;
     seen = true; last = performance.now(); run();
-  }, { threshold: 1 }).observe(slider);
+  }, { threshold: 0.5 }).observe(cv);
   function fit() {                                       // five poses on a wide screen, the last four on a phone
     const wide = cv.clientWidth > 700;
     keys.forEach(function (k, i) { k.off = !wide && i === 0; k.x = i - (wide ? 2 : 2.5); });
