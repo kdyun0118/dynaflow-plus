@@ -335,27 +335,21 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .ap-block { fill: #d2ebe4; stroke: var(--b); stroke-width: 2; } .ap svg .ap-name { font-size: 18px; letter-spacing: -.01em; fill: var(--d); }   /* DynaFlow: physics is inside the model */
 .ap-line { fill: none; stroke: #9aa3a1; stroke-width: 3.4; stroke-dasharray: 3 5; } .ap-tip { fill: #9aa3a1; }
 .ap figcaption { grid-column: 1 / -1; margin: 0 auto; max-width: 680px; text-align: center; font-size: .86rem; line-height: 1.55; color: var(--muted); }
-/* follows the scroll: the script sets --p from 0 (not yet reached) to 1 (in place) on each card, forwards and back.
-   Without it --p is 1. Each card fades in as a whole, in place, with a very small rise. */
-.ap-card { --p: 1; opacity: var(--p); transform: translateY(calc((1 - var(--p)) * 12px)); }
-/* on a wide screen the three stand in one row. --m, also set by the script, goes from 0 (the two others alone, centred) to 1
-   (they have moved left, DynaFlow stands at their right and its text is below). While it does, .is-pin holds the section in place. */
+/* the script sets --p on each card from 0 (not yet reached) to 1; without it --p is 1 */
+.ap-card { --p: 1; opacity: var(--p); transform: translateY(calc((1 - var(--p)) * 12px)); transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+/* on a wide screen the three stand in one row. --m, also set by the script, is 0 while the two others stand alone in the
+   centre and 1 once they have moved left, with DynaFlow at their right and its text below. The room is there from the start. */
 @media (min-width: 900px) {
-  .ap { --m: 1; --in: clamp(0, (var(--m) - .25) / .65, 1); --k: .8px; grid-template-columns: calc(340 * var(--k)) calc(340 * var(--k)) calc(256 * var(--k)); gap: 20px 40px; }
-  .ap-card.plan, .ap-card.act { align-self: start; transform: translate(calc((1 - var(--m)) * (128 * var(--k) + 20px)), calc(var(--m) * 102 * var(--k) + (1 - var(--p)) * 12px)); }
-  .ap-card.ours { display: contents; }
-  .ap-draw { grid-area: 1 / 3; opacity: var(--in); transform: translateX(calc((1 - var(--m)) * 150px)); }
-  .ap-sweep { max-width: none; }
-  .ap figcaption { grid-row: 2; transform: translateY(calc((var(--m) - 1) * 204 * var(--k))); }   /* stays below the drawings */
-  .ap-card.ours p { grid-area: 3 / 1 / auto / -1; margin: 0 auto; opacity: var(--in); transform: translateY(calc((1 - var(--in)) * 12px)); }
   #approaches { overflow-x: clip; }
-  .is-pin > .wrap { position: sticky; top: var(--top); }
-  .is-pin::after { content: ""; display: block; height: var(--hold); }
+  .ap { --m: 1; --k: .8px; --move: transform .85s cubic-bezier(.35, 0, .15, 1); grid-template-columns: calc(340 * var(--k)) calc(340 * var(--k)) calc(256 * var(--k)); gap: 20px 40px; }
+  .ap-card.plan, .ap-card.act { align-self: start; transition: opacity .6s, var(--move); transform: translate(calc((1 - var(--m)) * (128 * var(--k) + 20px)), calc(var(--m) * 102 * var(--k) + (1 - var(--p)) * 12px)); }
+  .ap-card.ours { display: contents; }
+  .ap-draw { grid-area: 1 / 3; opacity: var(--m); transform: translateX(calc((1 - var(--m)) * 150px)); transition: opacity .55s .2s, var(--move); }
+  .ap-sweep { max-width: none; }
+  .ap figcaption { grid-row: 2; transform: translateY(calc((var(--m) - 1) * 204 * var(--k))); transition: var(--move); }   /* stays below the drawings */
+  .ap-card.ours p { grid-area: 3 / 1 / auto / -1; margin: 0 auto; opacity: var(--m); transform: translateY(calc((1 - var(--m)) * 12px)); transition: opacity .55s .3s, var(--move); }
 }
-@media (min-width: 900px) and (max-height: 750px) {      /* a low window: a little smaller, so that all of it fits */
-  .ap { --k: .63px; row-gap: 12px; }
-  #approaches .head { margin-bottom: 18px; }
-}
+.ap.is-still * { transition: none !important; }
 
 /* ------------------------------ Method ------------------------------ */
 .m-panel { display: none; }

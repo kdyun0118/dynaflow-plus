@@ -430,63 +430,50 @@
   }
 
   /* ======================================================================
-     Approaches: the scroll position draws the schematic, down brings it in and up takes it back.
-     Without this script, or with reduced motion, everything is simply there.
+     Approaches: the drawings appear by themselves when they are reached, and go back once they are left upwards.
+     On a wide screen the two others are seen alone for a moment; then they move left and DynaFlow comes in at their right.
+     The movement itself is in the style sheet. Without this script, or with reduced motion, everything is simply there.
      ====================================================================== */
   const ap = $("#ap");
   if (ap && !still) {
-    const cards = $$(".ap-card", ap).map(function (c) { return { el: c, ours: c.classList.contains("ours"), p: -1 }; });
-    let vh = innerHeight, vw = innerWidth, raf = 0;
-    // on a wide screen: the two others move left and DynaFlow comes in at their right, over `hold` px of scrolling from `start`
-    const wide = matchMedia("(min-width: 900px)"), sec = ap.closest("section"), wrap = ap.parentNode;
-    const row = { m: -1, start: 0, hold: 1 };
-    const aimRow = function () {
-      const x = Math.max(0, Math.min(1, ((scrollY - row.start) / row.hold - 0.03) / 0.9));
-      return x * x * (3 - 2 * x);
+    const sec = ap.closest("section"), draw = $(".ap-draw", ap), PAUSE = 450;   // ms
+    const row = matchMedia("(min-width: 900px)");
+    const cards = $$(".ap-card", ap).map(function (c) { return { el: c, y: 0, on: null }; });
+    let apY = 0, rowH = 0, raf = 0, fresh = true, joined = false, timer = 0;
+    const join = function (on) {
+      clearTimeout(timer); timer = 0;
+      joined = on; ap.style.setProperty("--m", on ? 1 : 0);
     };
-    const measureRow = function () {
-      const H = wrap.offsetHeight, room = vh - H - 12;   // the section stays below the menu if it fits, else its title may go under it
-      const top = Math.round(Math.min(Math.max(84, (vh + 64 - H) / 2), room));
-      const pin = wide.matches && top + $(".head p", sec).offsetTop - $(".head", sec).offsetTop > 66;
-      const y = sec.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(sec).paddingTop);
-      row.hold = Math.round(vh * 0.38);
-      row.start = pin ? y - top : y + ap.offsetTop - wrap.offsetTop - vh * 0.5;   // a low window: no holding, just while passing by
-      sec.style.setProperty("--top", top + "px");
-      sec.style.setProperty("--hold", row.hold + "px");
-      sec.classList.toggle("is-pin", pin);
-    };
-    const aim = function (c) {                           // 0 to 1 while the card's top moves from line a up to line b
-      const top = c.y - scrollY;
-      const b = vh * (c.ours ? 0.64 : 0.68);
-      const a = Math.max(b + 100, vh * (c.ours ? 0.92 : 0.96));
-      return Math.max(0, Math.min(1, (a - top) / (a - b)));
-    };
-    const step = function () {                           // eases after the scroll, so a flick does not jump
+    const look = function () {
       raf = 0;
-      let more = false;
+      const vh = innerHeight, top = sec.getBoundingClientRect().top;
+      // comes in at one line and leaves at a lower one, so resting near a line does not play it again and again
       cards.forEach(function (c) {
-        const to = aim(c), from = c.p;
-        c.p = from < 0 || Math.abs(to - from) < 0.002 ? to : from + (to - from) * 0.22;
-        if (c.p !== from) c.el.style.setProperty("--p", c.p.toFixed(4));
-        more = more || c.p !== to;
+        const on = top + c.y < vh * (c.on ? 0.98 : 0.84);
+        if (on !== c.on) { c.on = on; c.el.style.setProperty("--p", on ? 1 : 0); }
       });
-      const to = aimRow(), from = row.m;
-      row.m = from < 0 || Math.abs(to - from) < 0.002 ? to : from + (to - from) * 0.22;
-      if (row.m !== from) ap.style.setProperty("--m", row.m.toFixed(4));
-      if (more || row.m !== to) wake();
+      const y = top + apY, line = Math.max(vh * 0.3, Math.min(vh * 0.5, vh - rowH - 16));   // all of the row is in view
+      if (fresh) join(y < line);
+      else if (joined || timer) { if (y > vh * 0.8) join(false); else if (!joined && y + rowH < 0) join(true); }
+      else if (y < line) timer = setTimeout(join, PAUSE, true);
     };
-    const wake = function () { if (!raf) raf = requestAnimationFrame(step); };
-    const measure = function () {                        // layout position, which the cards' own movement does not change
-      if (innerWidth !== vw || Math.abs(innerHeight - vh) > 120) { vw = innerWidth; vh = innerHeight; }   // not for a phone's address bar
-      measureRow();
-      const base = sec.getBoundingClientRect().top + scrollY + ap.offsetTop - wrap.offsetTop + parseFloat(getComputedStyle(sec).paddingTop) - ap.offsetTop;
-      cards.forEach(function (c) { c.y = base + c.el.offsetTop; c.h = c.el.offsetHeight; });
-      wake();
+    const wake = function () { if (!raf) raf = requestAnimationFrame(look); };
+    const from = function (e) {                          // position in the section, which the movement does not change
+      let y = -sec.offsetTop;
+      while (e && e !== sec.offsetParent) { y += e.offsetTop; e = e.offsetParent; }
+      return y;
     };
+    const measure = function () {
+      apY = from(ap); rowH = draw.offsetHeight;
+      cards.forEach(function (c) { c.y = row.matches ? apY : from(c.el); });
+      look();
+    };
+    ap.classList.add("is-still");                        // the first state is there at once, also after a reload
+    measure();
+    setTimeout(function () { fresh = false; ap.classList.remove("is-still"); }, 400);
     addEventListener("scroll", wake, { passive: true });
     addEventListener("resize", measure);
     new ResizeObserver(measure).observe(document.body);  // content above may change height
-    measure();
   }
 
   // table rows as { name, ours, ablation, cells: [{ v, seen }] }
