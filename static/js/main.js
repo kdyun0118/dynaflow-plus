@@ -209,7 +209,8 @@
 
   /* ======================================================================
      Results along the main slider: all of them are on the page, tracking (t0 near 1) first, then generation (t0 = 0).
-     While they pass, the menu shows where the section in view stands (.nav-flow). The main slider never moves the page.
+     While they pass, the menu shows where the section in view stands (.nav-flow): the slider, or the condition c where
+     one is given. The main slider never moves the page.
      ====================================================================== */
   const tSlider = $("#mf-t");
   $$(".mf-end").forEach(function (b) {
@@ -217,6 +218,10 @@
       tSlider.value = b.dataset.mode === "gen" ? 0 : tSlider.max;
       tSlider.dispatchEvent(new Event("input"));
     });
+  });
+  $$("#cond-tabs button").forEach(function (b) { b.addEventListener("click", function () { nav.dataset.cond = b.dataset.panel; }); });
+  $$(".nav-c a[data-tab]").forEach(function (a) {
+    a.addEventListener("click", function () { $('#cond-tabs [data-panel="' + a.dataset.tab + '"]').click(); });
   });
   // Links inside the page scroll without leaving "#section" in the address: with it, a reload would jump back there.
   $$('a[href^="#"]').forEach(function (a) {

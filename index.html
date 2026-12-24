@@ -43,12 +43,20 @@
 <!-- ============================== NAV ============================== -->
 <nav class="nav" aria-label="Page sections">
   <a class="nav-brand" href="#top">DynaFlow+</a>
-  <!-- a small copy of the main slider with the inputs of each mode, as in the paper's Control Interface; it takes the place of the links while the results pass -->
+  <!-- a small copy of the main slider with the inputs of each mode, as in the paper's Control Interface; it takes the place of the links while the results pass,
+       and turns to the condition c where one is given -->
   <div class="nav-flow">
-    <a href="#unconditional">Generation</a>
-    <span class="nav-line" aria-hidden="true"><i></i></span>
-    <a href="#tracking">Tracking</a>
-    <span class="nav-c" aria-hidden="true"><em>c</em><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="nav-t">
+      <a href="#unconditional">Generation</a>
+      <span class="nav-line" aria-hidden="true"><i></i></span>
+      <a href="#tracking">Tracking</a>
+    </div>
+    <div class="nav-c">
+      <em aria-hidden="true">c</em>
+      <a class="c-kp" href="#sparse" aria-label="Keypoints"><i></i><i></i><i></i><i></i><i></i><span>Keypoints</span></a>
+      <a class="c-lang" href="#conditioning" data-tab="c-lang"><span>Language</span></a>
+      <a class="c-terrain" href="#conditioning" data-tab="c-terrain"><span>Terrain</span></a>
+    </div>
   </div>
   <div class="nav-links" id="nav-links">
     <a href="#tracking">Tracking</a>

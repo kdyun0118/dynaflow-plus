@@ -92,16 +92,29 @@ h3 { font-size: 1.25rem; font-weight: 660; letter-spacing: -.02em; line-height: 
 /* a small copy of the main slider in the middle of the bar, there only while the results pass (data-at is the section in view) */
 .nav-flow { position: absolute; inset: 0; width: fit-content; margin: auto; display: flex; align-items: center; justify-content: center; gap: 13px; visibility: hidden; opacity: 0; }
 .nav-flow, .nav-links, .nav-brand, .nav-cta { transition: opacity .3s, visibility .3s; }
-.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"]) .nav-flow { visibility: visible; opacity: 1; }
-.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; transition: color .3s; }
-.nav-flow a:hover, .nav:is([data-at="unconditional"], [data-at="sparse"]) .nav-flow a[href="#unconditional"], .nav[data-at="tracking"] .nav-flow a[href="#tracking"] { color: var(--teal); }
-.nav-line { position: relative; width: 84px; height: 5px; margin: 0 4px; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); }
+.nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-flow { visibility: visible; opacity: 1; }
+.nav-t { display: flex; align-items: center; gap: 13px; max-width: 290px; transition: opacity .4s, max-width .5s; }
+.nav-flow a { color: var(--muted); font-size: .87rem; font-weight: 600; letter-spacing: -.01em; padding: 8px 0; white-space: nowrap; transition: color .3s; }
+.nav-t a:hover, .nav:is([data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-t a[href="#unconditional"], .nav[data-at="tracking"] .nav-t a[href="#tracking"] { color: var(--teal); }
+.nav-line { position: relative; flex: none; width: 84px; height: 5px; margin: 0 4px; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); }
 .nav-line i { position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle, #14967f 2.8px, #fff 3.6px 5px, #2a7f78 5.8px); transition: left .6s cubic-bezier(.4, 0, .2, 1); }
 .nav:is(:not([data-at]), [data-at="top"], [data-at="tracking"]) .nav-line i { left: 100%; }
-.nav-c { display: flex; align-items: center; gap: 3px; padding-left: 13px; border-left: 1px solid #dfe5e3; }
-.nav-c em { margin-right: 4px; font: italic 1.08rem/1 KaTeX_Math, "Latin Modern Math", Georgia, serif; color: var(--ink); }
-.nav-c i { width: 9px; height: 9px; border-radius: 2.5px; border: 1px solid #aaa2c6; background: #f3f1f8; transition: background .4s; }
+.nav-c { display: flex; align-items: center; padding-left: 13px; border-left: 1px solid #dfe5e3; }
+.nav-c em { margin-right: 7px; font: italic 1.08rem/1 KaTeX_Math, "Latin Modern Math", Georgia, serif; color: var(--ink); transition: color .4s, transform .4s; }
+.nav-c a { display: flex; align-items: center; gap: 3px; padding: 5px 0; border-radius: 999px; transition: color .3s, background .3s, padding .5s; }
+.nav-c i { flex: none; width: 9px; height: 9px; border-radius: 2.5px; border: 1px solid #aaa2c6; background: #f3f1f8; transition: background .4s; }
 .nav:not([data-at="unconditional"]) .nav-c i:nth-of-type(odd), .nav:is(:not([data-at]), [data-at="top"], [data-at="tracking"]) .nav-c i { background: #a99fcb; }
+/* the names open up only where a condition is given; the slider steps back there */
+.nav-c span { max-width: 0; overflow: hidden; visibility: hidden; opacity: 0; transition: max-width .5s, opacity .4s, visibility .4s; }
+.nav:not(:is([data-at="sparse"], [data-at="conditioning"])) .nav-c a { pointer-events: none; }
+.nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-t { opacity: .4; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-t:is(:hover, :focus-within) { opacity: 1; }
+.nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c em { color: #574a86; transform: scale(1.25); }
+.nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c a { padding: 5px 10px; }
+.nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c span { max-width: 76px; visibility: visible; opacity: 1; }
+.nav:is([data-at="sparse"], [data-at="conditioning"]) .c-kp span { margin-left: 4px; }
+.nav-c a:hover { color: #574a86; }
+.nav[data-at="sparse"] .c-kp, .nav[data-at="conditioning"]:not([data-cond="c-terrain"]) .c-lang, .nav[data-at="conditioning"][data-cond="c-terrain"] .c-terrain { color: #574a86; background: #ece8f6; }
+.nav[data-at="conditioning"] .c-kp i { opacity: .5; }
 .nav-cta { background: var(--teal); color: #fff; font-size: .9rem; font-weight: 600; border-radius: 12px; padding: 8px 18px; margin-left: 6px; }
 .nav-cta:hover { background: var(--teal-dark); }
 .nav-menu { display: none; border: 0; background: var(--fill); border-radius: 12px; font-size: .9rem; font-weight: 550; padding: 8px 14px; }
@@ -432,7 +445,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 .lightbox-close { position: absolute; top: -52px; right: 0; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .2); color: #fff; font-size: 1.1rem; display: grid; place-items: center; }
 
 /* ------------------------------ Responsive ------------------------------ */
-@media (min-width: 1021px) { .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"]) .nav-links { visibility: hidden; opacity: 0; } }
+@media (min-width: 1021px) { .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) .nav-links { visibility: hidden; opacity: 0; } }
 @media (max-width: 1020px) {
   .nav-menu { display: block; }
   .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 12px 40px rgba(20, 50, 46, .18); }
@@ -442,10 +455,15 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 @media (max-width: 760px) {                              /* no room beside the slider: the name and Paper step back for it */
   .nav-menu { order: 1; margin-left: 6px; }
   .nav-flow { left: 18px; right: 102px; width: auto; margin: 0; gap: 9px; }
-  .nav-flow a { font-size: .8rem; } .nav-flow > * { flex: none; } .nav-flow .nav-line { flex: 0 1 84px; } .nav-c { gap: 2px; padding-left: 9px; } .nav-c i { width: 7px; height: 7px; }
-  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"]) :is(.nav-brand, .nav-cta) { visibility: hidden; opacity: 0; }
+  .nav-flow a { font-size: .8rem; } .nav-t { gap: 9px; flex: 0 1 auto; min-width: 0; } .nav-t a, .nav-c { flex: none; } .nav-line { flex: 0 1 84px; } .nav-c { padding-left: 9px; } .nav-c i { width: 7px; height: 7px; } .nav-c a { gap: 2px; }
+  .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c a { padding: 5px 6px; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c i { display: none; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .c-kp span { margin: 0; }
+  .nav:is([data-at="tracking"], [data-at="unconditional"], [data-at="sparse"], [data-at="conditioning"]) :is(.nav-brand, .nav-cta) { visibility: hidden; opacity: 0; }
 }
-@media (max-width: 374px) { .nav-c { display: none; } }
+@media (max-width: 1020px) {                             /* the condition alone; the slider comes back above it */
+  .nav-t { overflow: hidden; }
+  .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-flow { gap: 0; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-t { max-width: 0; opacity: 0; visibility: hidden; } .nav:is([data-at="sparse"], [data-at="conditioning"]) .nav-c { border: 0; padding: 0; }
+}
+@media (max-width: 374px) { .nav:not(:is([data-at="sparse"], [data-at="conditioning"])) .nav-c { display: none; } .nav[data-at="sparse"] .nav-c a:not(.c-kp), .nav[data-at="conditioning"] .c-kp { display: none; } }
 @media (max-width: 860px) {
   .flow-panel, .split { grid-template-columns: 1fr; }
   .kp-panel { grid-template-columns: 1fr; }
