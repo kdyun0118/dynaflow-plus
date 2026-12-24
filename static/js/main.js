@@ -37,12 +37,12 @@
   const groups = {};
 
   function tryPlay(slot) {
-    if (slot._paused || !slot._inview || slot.closest("[inert]")) return;
+    if (slot._paused || !slot._inview) return;
     const p = slot._v.play();
     if (p && p.catch) p.catch(function () {});
   }
   function request(slot) {
-    if (slot._requested || slot.closest("[inert]")) return;
+    if (slot._requested) return;
     slot._requested = true;
     slot._v.preload = "auto";
     slot._v.src = slot.dataset.src;
@@ -200,41 +200,45 @@
   links.forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
   const spy = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
-      if (!e.isIntersecting || e.target.inert) return;
+      if (!e.isIntersecting) return;
       links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + e.target.id); });
     });
   }, { rootMargin: "-40% 0px -55% 0px" });
   $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
 
   /* ======================================================================
-     Results under the main figure: the end nearer to the handle decides, once the handle is let go.
-     Nothing below changes while it is moving, so dragging back and forth never flips the results.
-     Only the visitor switches them; the figure's own opening sweep does not.
+     Results along the main slider: all of them are on the page, from t0 = 0 to t0 = 1. Once the main slider has left
+     the screen a small copy takes over. It shows where the section in view stands and which part of the condition c
+     it is given. It only follows the scroll; the main slider never moves the page.
      ====================================================================== */
-  const panels = { gen: $("#unconditional"), trk: $("#tracking") }, tSlider = $("#mf-t");
-  const markMode = pick($("#results-mode"), function (b) { goTo(b.dataset.mode); });
-  function showResults(mode) {
-    if (!panels[mode].inert) return;
-    Object.keys(panels).forEach(function (k) { panels[k].inert = k !== mode; });
-    markMode($('#results-mode [data-mode="' + mode + '"]'));
-    $$(".swap .vslot").forEach(function (s) {
-      if (s.closest("[inert]")) s._v.pause();
-      else if (s._inview) { request(s); if (s.classList.contains("is-loaded")) tryPlay(s); }
+  const tSlider = $("#mf-t");
+  $$(".mf-end").forEach(function (b) {
+    b.addEventListener("click", function () {
+      tSlider.value = b.dataset.mode === "gen" ? 0 : tSlider.max;
+      tSlider.dispatchEvent(new Event("input"));
     });
-    const from = mode === "gen" ? "#tracking" : "#unconditional";
-    if (links.some(function (a) { return a.hash === from && a.classList.contains("is-active"); })) {
-      links.forEach(function (a) { a.classList.toggle("is-active", a.hash === "#" + panels[mode].id); });
-    }
+  });
+  const flowbar = $("#flowbar"), given = { unconditional: "No condition", sparse: "Some keypoints given", tracking: "Full body given" };
+  const stops = Object.keys(given).map(function (id) { return document.getElementById(id); });
+  let flowRaf = 0;
+  function follow() {
+    flowRaf = 0;
+    const line = innerHeight * 0.45, tops = stops.map(function (s) { return s.getBoundingClientRect().top; });
+    let i = 0;
+    tops.forEach(function (y, k) { if (y <= line) i = k; });
+    flowbar.classList.toggle("is-on", tSlider.getBoundingClientRect().bottom < 70 && stops[2].getBoundingClientRect().bottom > line);
+    const id = stops[i].id;
+    if (flowbar.dataset.at === id && flowbar._set) return;
+    flowbar._set = true;
+    flowbar.dataset.at = id;
+    $(".fb-c", flowbar).setAttribute("aria-label", given[id]);
+    $$("button", flowbar).forEach(function (b) { b.classList.toggle("is-on", (b.dataset.go === "tracking") === (id === "tracking")); });
   }
-  function goTo(mode) {                                  // same as dragging the slider to that end
-    tSlider.value = mode === "gen" ? 0 : tSlider.max;
-    tSlider.dispatchEvent(new Event("input"));
-    settle();
-  }
-  function settle() { showResults(tSlider.value / tSlider.max >= 0.5 ? "trk" : "gen"); }
-  ["change", "pointercancel"].forEach(function (n) { tSlider.addEventListener(n, settle); });   // the handle is let go
-  $$(".mf-end").forEach(function (b) { b.addEventListener("click", function () { goTo(b.dataset.mode); }); });
-  const byHash = function (h) { if (h === "#unconditional") goTo("gen"); if (h === "#tracking") goTo("trk"); };
+  const followSoon = function () { if (!flowRaf) flowRaf = requestAnimationFrame(follow); };
+  addEventListener("scroll", followSoon, { passive: true });
+  addEventListener("resize", followSoon);
+  $$("button", flowbar).forEach(function (b) { b.addEventListener("click", function () { document.getElementById(b.dataset.go).scrollIntoView(); }); });
+  follow();
   // Links inside the page scroll without leaving "#section" in the address: with it, a reload would jump back there.
   $$('a[href^="#"]').forEach(function (a) {
     const to = a.hash.length > 1 && document.getElementById(a.hash.slice(1));
@@ -242,7 +246,6 @@
     a.addEventListener("click", function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // opened in another tab
       e.preventDefault();
-      byHash(a.hash);
       to.scrollIntoView();
       if (!to.hasAttribute("tabindex")) to.tabIndex = -1;  // the keyboard goes on from there
       to.focus({ preventScroll: true });
@@ -252,7 +255,6 @@
   if (location.hash) window.addEventListener("load", function () {
     setTimeout(function () { window.dropHash(); }, 1500);
   });
-  window.addEventListener("hashchange", function () { byHash(location.hash); });
 
   /* ======================================================================
      Flow-time dial
@@ -683,7 +685,7 @@
     const parts = $$("header[id], section[id]").filter(function (s) { return s.offsetHeight; });
     const topOf = function (e) { return e.getBoundingClientRect().top + scrollY; };
     addEventListener("pagehide", function () {
-      const at = parts.filter(function (s) { return !s.inert && topOf(s) <= scrollY + 1; }).pop();
+      const at = parts.filter(function (s) { return topOf(s) <= scrollY + 1; }).pop();
       try { sessionStorage.setItem(KEY, JSON.stringify(at ? [at.id, scrollY - topOf(at), Date.now()] : null)); } catch (e) { /* storage is off */ }
     });
     const visit = performance.getEntriesByType("navigation")[0];

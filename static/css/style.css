@@ -181,7 +181,6 @@ sup { font-size: .66em; line-height: 0; }
 .bar.left { justify-content: flex-start; margin: 0; }
 .seg-pill { display: flex; width: fit-content; max-width: 100%; gap: 2px; padding: 4px; border-radius: 999px; background: var(--fill); overflow-x: auto; scrollbar-width: none; }
 .seg-pill::-webkit-scrollbar { display: none; }
-.seg-pill.center { margin: 0 auto; }
 .seg-btn { flex: none; border: 0; background: none; border-radius: 999px; color: var(--text); font-size: .9rem; font-weight: 550; padding: 8px 16px; min-height: 38px; transition: background .2s, color .2s; }
 .seg-btn:hover { color: var(--ink); }
 .seg-pill .seg-btn.is-active { background: #fff; color: var(--teal); box-shadow: 0 1px 4px rgba(20, 50, 46, .16); }
@@ -458,14 +457,30 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* ------------------------------ Results that follow the main slider ------------------------------ */
-.results { padding-top: 44px; }
-.results .band { padding-top: 56px; }
-.swap { position: relative; overflow: clip; }
-.swap > * { transition: opacity .35s ease .12s; }          /* the old set leaves first, then the new one comes in */
-.swap > [inert] { position: absolute; inset: 0 0 auto; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
-#tracking, #unconditional { scroll-margin-top: 60px; }
+/* ------------------------------ Results along the main slider ------------------------------ */
+.mf-go { margin-top: 12px; font-size: .92rem; font-weight: 550; }
+.mf-go .ti { margin-left: 4px; font-size: 1em; vertical-align: -.1em; }
+.mf-go.gen { grid-column: 1; justify-self: start; opacity: calc(1 - .5 * var(--at, 0)); }
+.mf-go.trk { grid-column: 2; justify-self: end; opacity: calc(.5 + .5 * var(--at, 0)); }
+.mf-go:hover, .mf-go:focus-visible { opacity: 1; }
+/* takes no room in the page: it hangs under the menu while the results pass */
+.flowbar { position: sticky; z-index: 20; top: 74px; height: 0; pointer-events: none; }
+.fb { width: fit-content; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 5px 16px; border-radius: 999px; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 2px rgba(20, 50, 46, .08), 0 5px 18px rgba(20, 50, 46, .09); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.flowbar.is-on .fb { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s; }
+.fb button { border: 0; background: none; padding: 5px 0; font-size: .87rem; font-weight: 600; letter-spacing: -.01em; color: #6b7a77; transition: color .3s; }
+.fb button:hover, .fb button.is-on { color: var(--teal); }
+.fb-line { position: relative; margin: 0 5px; width: 120px; height: 5px; border-radius: 5px; background: linear-gradient(90deg, #a5dccd, #4fae98 45%, #1f5f66); }
+.fb-line i { position: absolute; top: 50%; left: 0; width: 15px; height: 15px; margin: -7.5px; border-radius: 50%; background: radial-gradient(circle, #14967f 2.8px, #fff 3.6px 5px, #2a7f78 5.8px); transition: left .6s cubic-bezier(.4, 0, .2, 1); }
+.flowbar[data-at="tracking"] .fb-line i { left: 100%; }
+.fb-c { display: flex; align-items: center; gap: 3px; padding-left: 12px; border-left: 1px solid #dfe5e3; }
+.fb-c em { margin-right: 4px; font: italic 1.08rem/1 KaTeX_Math, "Latin Modern Math", Georgia, serif; color: var(--ink); }
+.fb-c i { width: 9px; height: 9px; border-radius: 2.5px; border: 1px solid #aaa2c6; background: #f3f1f8; transition: background .4s; }
+.flowbar[data-at="sparse"] .fb-c i:nth-of-type(odd), .flowbar[data-at="tracking"] .fb-c i { background: #a99fcb; }
+@media (max-width: 700px) {
+  .fb { gap: 9px; padding: 3px 13px; } .fb button { font-size: .8rem; } .fb-line { width: 64px; } .fb-c { padding-left: 9px; gap: 2px; } .fb-c i { width: 7px; height: 7px; }
+}
 @media (max-width: 349px) {                              /* no room between the words: a line of its own */
+  .fb-line { width: 40px; }
   .mf-cap { grid-area: auto; grid-column: 1 / -1; font-size: 1rem; margin-bottom: 6px; order: -1; }
   .mf-end { grid-row: 2; }
 }

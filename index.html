@@ -44,9 +44,9 @@
 <nav class="nav" aria-label="Page sections">
   <a class="nav-brand" href="#top">DynaFlow</a>
   <div class="nav-links" id="nav-links">
-    <a href="#tracking">Tracking</a>
     <a href="#unconditional">Generation</a>
     <a href="#sparse">Sparse control</a>
+    <a href="#tracking">Tracking</a>
     <a href="#conditioning">Conditioning</a>
     <a href="#method">Method</a>
     <a href="#citation">Citation</a>
@@ -101,86 +101,25 @@
         <input type="range" id="mf-t" min="0" max="1000" value="0" aria-label="Flow time t" />
         <div class="mf-ticks"><i>t<b> = 0</b></i><span>Flow Time</span><i>t<b> = 1</b></i></div>
       </div>
+      <a class="mf-go gen" href="#unconditional">Generation results<i class="ti ti-arrow-down" aria-hidden="true"></i></a>
+      <a class="mf-go trk" href="#tracking">Tracking results<i class="ti ti-arrow-down" aria-hidden="true"></i></a>
     </div>
   </figure>
 </header>
 
-<!-- ============================== RESULTS: TRACKING ============================== -->
-<div class="results soft" id="results">
-<div class="seg-pill center" id="results-mode" aria-label="Results shown">
-  <button class="seg-btn" type="button" data-mode="gen">Generation</button>
-  <button class="seg-btn is-active" type="button" data-mode="trk">Tracking</button>
+<!-- ============================== RESULTS ============================== -->
+<div id="results">
+<!-- a small copy of the main slider with the inputs of each mode, as in the paper's Control Interface; it follows the scroll -->
+<div class="flowbar" id="flowbar" data-at="unconditional">
+  <div class="fb">
+    <button type="button" data-go="unconditional">Generation</button>
+    <span class="fb-line" aria-hidden="true"><i></i></span>
+    <button type="button" data-go="tracking">Tracking</button>
+    <span class="fb-c" role="img" aria-label="No condition"><em aria-hidden="true">c</em><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
 </div>
-<div class="swap">
-<section class="band" id="tracking">
-  <div class="wrap">
-    <div class="head">
-      <h2>Large-Scale Motion Tracking</h2>
-      <p>
-        Evaluated on a random 25% subset of BONES-SEED (32,446 clips, 65.9 h) and on LAFAN1, which our policy never sees
-        during training.
-      </p>
-    </div>
-
-    <div class="bar">
-      <div class="seg-pill" id="track-set" aria-label="Motions">
-        <button class="seg-btn is-active" type="button" data-set="hard">Versatile motor skills</button>
-        <button class="seg-btn" type="button" data-set="lafan">Unseen motions</button>
-      </div>
-    </div>
-    <div class="carousel">
-      <div class="car-track zoomable" id="track-list" tabindex="0" aria-label="Tracking clips"></div>
-      <button class="car-btn prev" type="button" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
-      <button class="car-btn next" type="button" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
-    </div>
-
-    <div class="card chart-card" data-chart="tracking">
-      <div class="chart-head">
-        <h3>Quantitative comparison</h3>
-        <div class="bar left">
-          <div class="seg-pill" data-key="group" aria-label="Dataset">
-            <button class="seg-btn is-active" type="button" data-v="0">BONES-SEED</button>
-            <button class="seg-btn" type="button" data-v="1">LAFAN1</button>
-          </div>
-          <div class="seg-pill" data-key="metric" aria-label="Metric">
-            <button class="seg-btn" type="button" data-v="0">Success</button>
-            <button class="seg-btn is-active" type="button" data-v="1">MPJPE</button>
-            <button class="seg-btn" type="button" data-v="2">G-MPJPE</button>
-          </div>
-        </div>
-      </div>
-      <div class="bars" aria-live="polite"></div>
-      <p class="fine left chart-note"></p>
-      <details class="more left">
-        <summary>Full table with ablations</summary>
-<div class="table-wrap">
-    <table class="results">
-      <thead>
-        <tr><th rowspan="2" class="l">Method</th><th rowspan="2">Root</th><th colspan="3">BONES-SEED</th><th colspan="3">LAFAN1</th></tr>
-        <tr><th>SR ↑</th><th>MPJPE ↓</th><th>G-MPJPE ↓</th><th>SR ↑</th><th>MPJPE ↓</th><th>G-MPJPE ↓</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="l">SONIC</td><td>✗</td><td class="seen">99.69</td><td class="seen">25.2</td><td class="seen">145.1</td><td><u>67.5</u></td><td><u>35.6</u></td><td>1938.6</td></tr>
-        <tr><td class="l">ScaleBFM-local</td><td>✗</td><td class="seen"><u>99.84</u></td><td class="seen">28.7</td><td class="seen">173.9</td><td class="seen"><b>77.5</b></td><td class="seen">36.2</td><td class="seen">1575.7</td></tr>
-        <tr><td class="l">ScaleBFM-global</td><td>✓</td><td class="seen">99.79</td><td class="seen">26.7</td><td class="seen"><u>52.5</u></td><td class="seen">45.0</td><td class="seen">37.3</td><td class="seen"><u>104.4</u></td></tr>
-        <tr><td class="l">Humanoid-GPT</td><td>✓</td><td>96.27</td><td>32.8</td><td>344.6</td><td class="seen">57.5</td><td class="seen">90.2</td><td class="seen">2485.6</td></tr>
-        <tr><td class="l">SuperMimic</td><td>✗</td><td class="seen">99.81</td><td class="seen"><u>21.0</u></td><td class="seen">138.3</td><td>65.0</td><td>36.6</td><td>1551.1</td></tr>
-        <tr><td class="l">ProtoMotions</td><td>✗</td><td class="seen">95.61</td><td class="seen">48.5</td><td class="seen">508.9</td><td>7.5</td><td>62.5</td><td>1997.8</td></tr>
-        <tr><td class="l">TWIST2</td><td>✗</td><td>91.41</td><td>108.2</td><td>822.5</td><td>5.0</td><td>184.5</td><td>4046.2</td></tr>
-        <tr class="ours"><td class="l">DynaFlow (ours)</td><td>✓</td><td class="seen"><b>99.85</b></td><td class="seen"><b>14.0</b></td><td class="seen"><b>30.1</b></td><td><u>67.5</u></td><td><b>30.5</b></td><td><b>85.2</b></td></tr>
-        <tr class="ablation"><td class="l">&ensp;w/o value bootstrapping</td><td>✓</td><td class="seen">97.58</td><td class="seen">19.0</td><td class="seen">449.7</td><td>17.5</td><td>37.1</td><td>563.3</td></tr>
-        <tr class="ablation"><td class="l">&ensp;w/o window continuation</td><td>✓</td><td class="seen">33.90</td><td class="seen">81.6</td><td class="seen">202.5</td><td>0.0</td><td>112.2</td><td>266.0</td></tr>
-      </tbody>
-    </table>
-    <p class="table-note">SR in %, errors in mm. Shaded cells: dataset included in that method's training data. Root: whether the controller observes its world-frame root position.</p>
-  </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== RESULTS: UNCONDITIONAL ============================== -->
-<section class="band" id="unconditional" inert>
+<!-- Generation, no condition -->
+<section class="band soft" id="unconditional">
   <div class="wrap">
     <div class="head">
       <h2>Unconditional Motion Generation</h2>
@@ -212,10 +151,8 @@
     </p>
   </div>
 </section>
-</div>
-</div>
 
-<!-- ============================== RESULTS: SPARSE ============================== -->
+<!-- Generation, some keypoints -->
 <section class="band" id="sparse">
   <div class="wrap">
     <div class="head">
@@ -339,7 +276,7 @@
     </div>
 
     <div class="card split">
-      <figure class="figure"><img src="static/images/error_decomposition_teal.svg" alt="Error decomposition of ARDY+SONIC" loading="lazy" /></figure>
+      <figure class="figure"><img src="static/images/error_decomposition_teal.svg" width="165" height="125" alt="Error decomposition of ARDY+SONIC" loading="lazy" /></figure>
       <div>
         <h3>Where the error comes from</h3>
         <p>
@@ -354,8 +291,77 @@
   </div>
 </section>
 
+<!-- Tracking, the full body -->
+<section class="band soft" id="tracking">
+  <div class="wrap">
+    <div class="head">
+      <h2>Large-Scale Motion Tracking</h2>
+      <p>
+        Evaluated on a random 25% subset of BONES-SEED (32,446 clips, 65.9 h) and on LAFAN1, which our policy never sees
+        during training.
+      </p>
+    </div>
+
+    <div class="bar">
+      <div class="seg-pill" id="track-set" aria-label="Motions">
+        <button class="seg-btn is-active" type="button" data-set="hard">Versatile motor skills</button>
+        <button class="seg-btn" type="button" data-set="lafan">Unseen motions</button>
+      </div>
+    </div>
+    <div class="carousel">
+      <div class="car-track zoomable" id="track-list" tabindex="0" aria-label="Tracking clips"></div>
+      <button class="car-btn prev" type="button" aria-label="Previous"><i class="ti ti-chevron-left"></i></button>
+      <button class="car-btn next" type="button" aria-label="Next"><i class="ti ti-chevron-right"></i></button>
+    </div>
+
+    <div class="card chart-card" data-chart="tracking">
+      <div class="chart-head">
+        <h3>Quantitative comparison</h3>
+        <div class="bar left">
+          <div class="seg-pill" data-key="group" aria-label="Dataset">
+            <button class="seg-btn is-active" type="button" data-v="0">BONES-SEED</button>
+            <button class="seg-btn" type="button" data-v="1">LAFAN1</button>
+          </div>
+          <div class="seg-pill" data-key="metric" aria-label="Metric">
+            <button class="seg-btn" type="button" data-v="0">Success</button>
+            <button class="seg-btn is-active" type="button" data-v="1">MPJPE</button>
+            <button class="seg-btn" type="button" data-v="2">G-MPJPE</button>
+          </div>
+        </div>
+      </div>
+      <div class="bars" aria-live="polite"></div>
+      <p class="fine left chart-note"></p>
+      <details class="more left">
+        <summary>Full table with ablations</summary>
+<div class="table-wrap">
+    <table class="results">
+      <thead>
+        <tr><th rowspan="2" class="l">Method</th><th rowspan="2">Root</th><th colspan="3">BONES-SEED</th><th colspan="3">LAFAN1</th></tr>
+        <tr><th>SR ↑</th><th>MPJPE ↓</th><th>G-MPJPE ↓</th><th>SR ↑</th><th>MPJPE ↓</th><th>G-MPJPE ↓</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">SONIC</td><td>✗</td><td class="seen">99.69</td><td class="seen">25.2</td><td class="seen">145.1</td><td><u>67.5</u></td><td><u>35.6</u></td><td>1938.6</td></tr>
+        <tr><td class="l">ScaleBFM-local</td><td>✗</td><td class="seen"><u>99.84</u></td><td class="seen">28.7</td><td class="seen">173.9</td><td class="seen"><b>77.5</b></td><td class="seen">36.2</td><td class="seen">1575.7</td></tr>
+        <tr><td class="l">ScaleBFM-global</td><td>✓</td><td class="seen">99.79</td><td class="seen">26.7</td><td class="seen"><u>52.5</u></td><td class="seen">45.0</td><td class="seen">37.3</td><td class="seen"><u>104.4</u></td></tr>
+        <tr><td class="l">Humanoid-GPT</td><td>✓</td><td>96.27</td><td>32.8</td><td>344.6</td><td class="seen">57.5</td><td class="seen">90.2</td><td class="seen">2485.6</td></tr>
+        <tr><td class="l">SuperMimic</td><td>✗</td><td class="seen">99.81</td><td class="seen"><u>21.0</u></td><td class="seen">138.3</td><td>65.0</td><td>36.6</td><td>1551.1</td></tr>
+        <tr><td class="l">ProtoMotions</td><td>✗</td><td class="seen">95.61</td><td class="seen">48.5</td><td class="seen">508.9</td><td>7.5</td><td>62.5</td><td>1997.8</td></tr>
+        <tr><td class="l">TWIST2</td><td>✗</td><td>91.41</td><td>108.2</td><td>822.5</td><td>5.0</td><td>184.5</td><td>4046.2</td></tr>
+        <tr class="ours"><td class="l">DynaFlow (ours)</td><td>✓</td><td class="seen"><b>99.85</b></td><td class="seen"><b>14.0</b></td><td class="seen"><b>30.1</b></td><td><u>67.5</u></td><td><b>30.5</b></td><td><b>85.2</b></td></tr>
+        <tr class="ablation"><td class="l">&ensp;w/o value bootstrapping</td><td>✓</td><td class="seen">97.58</td><td class="seen">19.0</td><td class="seen">449.7</td><td>17.5</td><td>37.1</td><td>563.3</td></tr>
+        <tr class="ablation"><td class="l">&ensp;w/o window continuation</td><td>✓</td><td class="seen">33.90</td><td class="seen">81.6</td><td class="seen">202.5</td><td>0.0</td><td>112.2</td><td>266.0</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">SR in %, errors in mm. Shaded cells: dataset included in that method's training data. Root: whether the controller observes its world-frame root position.</p>
+  </div>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
 <!-- ============================== RESULTS: FLEXIBLE CONDITIONING ============================== -->
-<section class="band soft" id="conditioning">
+<section class="band" id="conditioning">
   <div class="wrap">
     <div class="head">
       <h2>Flexible Conditioning</h2>
