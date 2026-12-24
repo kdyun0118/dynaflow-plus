@@ -309,10 +309,10 @@
       <tbody>
         <tr><td class="l"><span class="sq c-open"></span>ARDY+SONIC (open)</td><td>98.51</td><td>48.6</td><td>183.4</td><td>95.11</td><td>52.0</td><td>292.6</td><td>93.65</td><td>263.7</td></tr>
         <tr><td class="l"><span class="sq c-closed"></span>ARDY+SONIC (closed)</td><td>99.20</td><td>54.8</td><td>96.6</td><td>97.42</td><td>55.9</td><td>102.9</td><td>96.02</td><td>86.9</td></tr>
-        <tr><td class="l">MaskedMimic (BC)</td><td>90.15</td><td>127.3</td><td>308.3</td><td>89.02</td><td>141.8</td><td>305.8</td><td>91.95</td><td>339.2</td></tr>
-        <tr><td class="l">MaskedMimic (DAgger)</td><td>99.43</td><td>56.7</td><td>147.0</td><td>99.28</td><td>64.0</td><td>169.6</td><td>98.20</td><td>162.4</td></tr>
-        <tr><td class="l">ScaleBFM-local</td><td>99.83</td><td>43.8</td><td>170.0</td><td>99.57</td><td><u>34.5</u></td><td>240.1</td><td>98.34</td><td>336.0</td></tr>
-        <tr><td class="l">ScaleBFM-global</td><td><u>99.84</u></td><td><u>39.9</u></td><td><u>49.7</u></td><td><u>99.79</u></td><td>35.5</td><td><u>58.1</u></td><td><u>99.64</u></td><td><u>54.1</u></td></tr>
+        <tr><td class="l"><span class="sq c-mm-bc"></span>MaskedMimic (BC)</td><td>90.15</td><td>127.3</td><td>308.3</td><td>89.02</td><td>141.8</td><td>305.8</td><td>91.95</td><td>339.2</td></tr>
+        <tr><td class="l"><span class="sq c-mm"></span>MaskedMimic (DAgger)</td><td>99.43</td><td>56.7</td><td>147.0</td><td>99.28</td><td>64.0</td><td>169.6</td><td>98.20</td><td>162.4</td></tr>
+        <tr><td class="l"><span class="sq c-sbfml"></span>ScaleBFM-local</td><td>99.83</td><td>43.8</td><td>170.0</td><td>99.57</td><td><u>34.5</u></td><td>240.1</td><td>98.34</td><td>336.0</td></tr>
+        <tr><td class="l"><span class="sq c-sbfm"></span>ScaleBFM-global</td><td><u>99.84</u></td><td><u>39.9</u></td><td><u>49.7</u></td><td><u>99.79</u></td><td>35.5</td><td><u>58.1</u></td><td><u>99.64</u></td><td><u>54.1</u></td></tr>
         <tr class="ours"><td class="l"><span class="sq c-ours"></span>DynaFlow+ (ours)</td><td><b>99.85</b></td><td><b>33.2</b></td><td><b>38.2</b></td><td><b>99.85</b></td><td><b>29.0</b></td><td><b>35.8</b></td><td><b>99.78</b></td><td><b>25.2</b></td></tr>
       </tbody>
     </table>
@@ -565,7 +565,7 @@ Restore by removing this comment wrapper and adding its link to the navigation.
 </section>
 
 <!-- ============================== METHOD ============================== -->
-<section class="band soft" id="method">
+<section class="band" id="method">
   <div class="wrap">
     <div class="head">
       <h2>Method</h2>
@@ -610,9 +610,12 @@ Restore by removing this comment wrapper and adding its link to the navigation.
           <p>
             Four consecutive chunks are rolled out and the tail is bootstrapped with a learned value through a
             \(\lambda\)-return, giving foresight beyond the short execution horizon. Gradients flow back through the
-            whole rollout, but reach the policy only through the first chunk.
+            whole rollout, but reach the policy only through the first chunk (sg: stop-gradient).
           </p>
         </div>
+        <figure class="m-fig inner">
+          <img src="static/images/method_value.svg" width="829" height="354" loading="lazy" alt="n chunks are rolled out one after another through the dynamics, and a learned value of the future cost-to-go follows the last state. Gradients pass back along the whole rollout, but only the actions of chunk 1 carry them to the policy; the others are stop-gradient." />
+        </figure>
         <div class="equation">
           \[ \min_\theta\ \mathbb{E}_{t,\epsilon}\Big[\sum w_\lambda\Big(
              \underbrace{\colorbox{#e4ebe9}{$\|\hat{X}_1 - S^{\mathrm{ref}}\|_W^2$}}_{\text{Motion Reconstruction}} +
@@ -629,6 +632,9 @@ Restore by removing this comment wrapper and adding its link to the navigation.
             and the policy learns to recover from its own deviations. A rollout that fails is reset.
           </p>
         </div>
+        <figure class="m-fig inner">
+          <img src="static/images/method_window.svg" width="829" height="146" loading="lazy" alt="Policy rollouts in consecutive windows. Each window continues from the final state of the previous one, and the rollout is reset on fail." />
+        </figure>
       </div>
 
       <!-- keypoint masking -->

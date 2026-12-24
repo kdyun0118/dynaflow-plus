@@ -15,12 +15,14 @@
   --grad: linear-gradient(90deg, #3fb094, #1f5f66);
 
   --c-ours: var(--teal);
-  --c-open: #b5651d;
-  --c-closed: #5b6b80;
-  --c-mm: #7b7f87;
-  --c-sbfm: #4f46b8;
-  --c-sbfml: #c2185b;
-  --c-diff: #8b5a3c;
+  /* families as in the approaches schematic: planner + tracker amber, action generation purple; ScaleBFM, a tracker, grey */
+  --c-open: #a8690f;
+  --c-closed: #704507;
+  --c-mm: #5d3f91;
+  --c-mm-bc: #8a6cbf;
+  --c-diff: #5d3f91;
+  --c-sbfm: #5f6d6a;
+  --c-sbfml: #82908d;
 
   --ink: #15201f;
   --text: #40504e;
@@ -205,7 +207,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .steps .seg-btn { flex: 1; font-variant-numeric: tabular-nums; }
 
 /* ------------------------------ Video slots ------------------------------ */
-.vslot { position: relative; aspect-ratio: var(--ar, 16/9); border-radius: 20px; overflow: hidden; background: #fff; }
+.vslot { position: relative; aspect-ratio: var(--ar, 16/9); border-radius: 20px; overflow: hidden; background: #fff center / cover no-repeat; }
 .stage { border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 .vslot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
 .vslot.is-loaded video { opacity: 1; }
@@ -301,6 +303,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 /* the policy panel of the overview figure, exported as vectors from the paper's Illustrator file */
 .m-fig { overflow-x: auto; margin: 0 0 40px; }
 .m-fig img { display: block; width: 100%; height: auto; }
+.m-fig.inner { max-width: 660px; margin: 26px auto 8px; overflow: visible; }
 .m-parts { display: grid; gap: 40px; }
 .m-note { margin: 0; max-width: 780px; }
 .equation { overflow-x: auto; }
@@ -348,6 +351,8 @@ details.more summary { cursor: pointer; color: var(--teal); font-weight: 600; li
 .bar-row b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .bar-name { line-height: 1.2; }
 .bar-name[data-root]:not([data-root=""])::after { content: attr(data-root); display: block; font-size: .78rem; color: var(--muted); }
+.bar-row.f-open .track i { background: #dfae5c; } .bar-row.f-closed .track i { background: #b97c1f; }
+.bar-row.f-mm-bc .track i { background: #b9a3dd; } .bar-row.f-mm .track i { background: #8565bb; }
 .bar-row.ours, .bar-row.ours b { color: var(--teal); font-weight: 700; }
 .bar-row.ours .track i { background: var(--teal); }
 .bar-row.ours.unseen .track i { background: repeating-linear-gradient(115deg, var(--teal) 0 5px, #43a899 5px 10px); }
@@ -371,7 +376,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 
 /* ------------------------------ Push ------------------------------ */
 .c-ours { color: var(--c-ours); } .c-open { color: var(--c-open); } .c-closed { color: var(--c-closed); }
-.c-mm { color: var(--c-mm); } .c-sbfm { color: var(--c-sbfm); } .c-sbfml { color: var(--c-sbfml); } .c-diff { color: var(--c-diff); }
+.c-mm { color: var(--c-mm); } .c-mm-bc { color: var(--c-mm-bc); } .c-sbfm { color: var(--c-sbfm); } .c-sbfml { color: var(--c-sbfml); } .c-diff { color: var(--c-diff); }
 .push-card { background: #fff; padding: 0; margin-top: 0; }
 .push-matrix { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding-left: 18px; }
 .push-matrix .vslot { border-radius: 0; }
@@ -440,7 +445,7 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
   .bar-row { grid-template-columns: 1fr auto; grid-template-rows: auto 12px; gap: 4px 12px; align-content: center; }
   .bar-row .track { grid-row: 2; grid-column: 1 / -1; height: 10px; }
   .bar-name[data-root]:not([data-root=""])::after { display: inline; margin-left: 6px; }
-  .m-fig img { width: 600px; max-width: none; } /* keeps a readable text size and scrolls sideways */
+  .m-fig:not(.inner) img { width: 600px; max-width: none; } /* keeps a readable text size and scrolls sideways */
   .metric b { font-size: 1.15rem; } .metric span { font-size: .8rem; }
   .push-matrix { grid-template-columns: 88px 1fr; gap: 8px; padding-left: 10px; }
   .push-labels .down { display: none; } .push-labels b { font-size: .72rem; line-height: 1.2; } .push-labels small { display: none; } .push-labels span { font-size: .72rem; }
@@ -458,8 +463,8 @@ table.results { margin: 0 auto; border-collapse: collapse; font-size: .85rem; fo
 .results { padding-top: 44px; }
 .results .band { padding-top: 56px; }
 .swap { position: relative; overflow: clip; }
-.swap > * { transition: opacity .45s ease; }
-.swap > [inert] { position: absolute; inset: 0 0 auto; opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+.swap > * { transition: opacity .35s ease .12s; }          /* the old set leaves first, then the new one comes in */
+.swap > [inert] { position: absolute; inset: 0 0 auto; opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s .2s; }
 #tracking, #unconditional { scroll-margin-top: 60px; }
 @media (max-width: 349px) {                              /* no room between the words: a line of its own */
   .mf-cap { grid-area: auto; grid-column: 1 / -1; font-size: 1rem; margin-bottom: 6px; order: -1; }

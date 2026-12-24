@@ -59,8 +59,13 @@
       v.src = slot._url = URL.createObjectURL(b);
     }).catch(function () {});
   }
+  // the two result sets show the clip's first frame until its video is ready, so a switch never uncovers an empty box
+  function poster(slot) {
+    if (/videos\/(tracking|unconditional)\/[^/]*$/.test(slot.dataset.src)) slot.style.backgroundImage = 'url("static/images/posters/' + slot.dataset.src.split("/").pop().replace(".mp4", ".webp") + '")';
+  }
   function setSrc(slot, src, label) {
     slot.dataset.src = src;
+    poster(slot);
     if (label !== undefined) slot.dataset.label = label;
     slot._v.setAttribute("aria-label", slot.dataset.label || "");
     slot.classList.remove("is-loaded", "is-missing");
@@ -97,6 +102,7 @@
     slot._v = v;
     slot._paused = still;
     slot.prepend(v);
+    poster(slot);
 
     v.addEventListener("loadeddata", function () {
       slot.classList.add("is-loaded");
@@ -201,8 +207,8 @@
   $$("section[id], header[id]").forEach(function (s) { spy.observe(s); });
 
   /* ======================================================================
-     Results under the main figure: the nearer end of the slider decides.
-     There is a small margin around the middle so that a handle resting there does not flicker.
+     Results under the main figure: the end nearer to the handle decides, once the handle is let go.
+     Nothing below changes while it is moving, so dragging back and forth never flips the results.
      Only the visitor switches them; the figure's own opening sweep does not.
      ====================================================================== */
   const panels = { gen: $("#unconditional"), trk: $("#tracking") }, tSlider = $("#mf-t");
@@ -223,8 +229,10 @@
   function goTo(mode) {                                  // same as dragging the slider to that end
     tSlider.value = mode === "gen" ? 0 : tSlider.max;
     tSlider.dispatchEvent(new Event("input"));
+    settle();
   }
-  tSlider.addEventListener("input", function () { showResults(tSlider.value / tSlider.max >= (panels.gen.inert ? 0.485 : 0.515) ? "trk" : "gen"); });
+  function settle() { showResults(tSlider.value / tSlider.max >= 0.5 ? "trk" : "gen"); }
+  ["change", "pointercancel"].forEach(function (n) { tSlider.addEventListener(n, settle); });   // the handle is let go
   $$(".mf-end").forEach(function (b) { b.addEventListener("click", function () { goTo(b.dataset.mode); }); });
   const byHash = function (h) { if (h === "#unconditional") goTo("gen"); if (h === "#tracking") goTo("trk"); };
   $$('a[href="#tracking"], a[href="#unconditional"]').forEach(function (a) { a.addEventListener("click", function () { byHash(a.hash); }); });
@@ -423,7 +431,7 @@
     return $$("tbody tr", card).map(function (tr) {
       const td = Array.from(tr.cells);
       return {
-        name: td[0].textContent.trim(), ours: tr.classList.contains("ours"), ablation: tr.classList.contains("ablation"),
+        name: td[0].textContent.trim(), family: (/\bc-([\w-]+)/.exec(td[0].innerHTML) || [])[1], ours: tr.classList.contains("ours"), ablation: tr.classList.contains("ablation"),
         root: td[1].textContent.trim(),
         cells: td.slice(1).filter(function (c) { return /\d/.test(c.textContent); }).map(function (c) {
           return { v: parseFloat(c.textContent), s: c.textContent.trim(), seen: c.classList.contains("seen") };
@@ -495,7 +503,7 @@
     const st = { group: 0, metric: track ? 1 : 2 };
     const names = track ? ["Success rate", "MPJPE", "G-MPJPE"] : ["Success rate", "MPKPE", "G-MPKPE"];
     const els = rows.map(function (r) {
-      const e = el("div", "bar-row" + (r.ours ? " ours" : ""));
+      const e = el("div", "bar-row" + (r.ours ? " ours" : r.family ? " f-" + r.family : ""));
       e.append(el("span", "bar-name", r.name.replace(" (ours)", "")), el("div", "track"), el("b"));
       e.children[1].append(el("i"));
       box.append(e);
